@@ -1,0 +1,2426 @@
+<!-- NOTE: Built with Taste Skill 2.6 using the `playbill` typographic direction (dealt from manifest, spectrum, edition, catalogue, playbill via style.mjs --media type) paired with its `bricolage` (Bricolage Grotesque + Figtree) type system, `flour-terracotta` warm paper palette, sign.mjs wordmark, .ts-button wipe interaction, and 8-section .ts-flow story arc with a scroll-driven SVG draw transition. It prioritizes poster-scale typographic hierarchy, immediate above-the-fold clarity on 1440x900, honest plain-language copy without eyebrows, badges, card trios, or invented claims, and tactile craft-rendered coffee bag and schedule visuals in inline SVG. Skipped Taste Skill's local font-file installer (font.css swapped for Google Fonts), photo fetching (prohibited by the standalone no-photo brief), and the Stop-hook gate.mjs workflow per task rules. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlewick Coffee — Roasted Tuesday. In your cup by Friday.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    /* Taste Skill flour-terracotta palette + unbleached kraft paper ground */
+    --bg: #f6f1e7;
+    --surface: #ebe3d3;
+    --surface-deep: #dfd5c2;
+    --paper: #fffdf8;
+    --ink: #211a15;
+    --muted: #594f45;
+    --line: rgb(33 26 21 / 0.14);
+    --line-strong: rgb(33 26 21 / 0.28);
+    --accent: #a63b1c;
+    --accent-dark: #862c12;
+    --accent-soft: #f2dfd5;
+    --accent-ink: #fffdf8;
+    --inv-bg: #1c1612;
+    --inv-surface: #28201a;
+    --inv-ink: #f6f1e7;
+    --inv-muted: #c2b6a8;
+    --inv-line: rgb(246 241 231 / 0.14);
+
+    /* Roast tones derived from ink + terracotta */
+    --roast-light: #c2783c;
+    --roast-medium: #864522;
+    --roast-dark: #3d2318;
+
+    --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+    --font-text: "Figtree", system-ui, -apple-system, sans-serif;
+    --button-color: var(--accent);
+    --button-text: var(--accent-ink);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    font-family: var(--font-text);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(70% 55% at 82% 18%, rgb(255 253 248 / 0.72), transparent 70%),
+      radial-gradient(60% 45% at 15% 88%, rgb(223 213 194 / 0.48), transparent 72%);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle unbleached paper-fibre grain layer (taste-skill paper ground) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  a {
+    color: var(--ink);
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1.5px;
+    transition: color 160ms ease, text-decoration-color 160ms ease;
+  }
+  a:hover { color: var(--accent); }
+  :focus-visible {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 12px;
+    z-index: 200;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip-link:focus { left: 16px; }
+
+  /* Drawn wordmark (taste-skill sign.mjs stamp) */
+  .ts-sign {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    line-height: 1;
+  }
+  .ts-sign > .ts-sign-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ts-sign > svg {
+    display: block;
+    width: auto;
+    height: 100%;
+  }
+
+  /* Taste Skill .ts-button with wipe inversion hover */
+  .ts-button {
+    --ts-fill: var(--button-color, var(--accent));
+    --ts-label: var(--button-text, var(--paper));
+    display: inline-block;
+    align-content: center;
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-inline-size: 2.75rem;
+    min-block-size: 3.15em;
+    padding: 0.8em 1.55em;
+    appearance: none;
+    border: 0;
+    border-radius: 0.36em;
+    color: var(--ts-label);
+    background: var(--ts-fill);
+    text-decoration: none;
+    font-family: var(--font-text);
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .ts-button::before {
+    content: "";
+    position: absolute;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1.5px var(--ts-fill);
+  }
+  .ts-button:focus-visible {
+    outline: 2.5px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--paper);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ts-button::before { transition: box-shadow 180ms ease-out; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ts-button:not(:disabled):hover::before {
+      box-shadow: inset 0 0 0 2px var(--ts-fill), inset 0 0 0 3px var(--ts-label);
+    }
+  }
+  .ts-button:not(:disabled):active::before {
+    transition-duration: 90ms;
+    box-shadow: inset 0 0 0 0.19em var(--ts-fill), inset 0 0.22em 0.1em 0.14em rgb(0 0 0 / 0.2);
+  }
+  @supports (background-clip: text) and (-webkit-text-fill-color: transparent) {
+    @media screen and (forced-colors: none) and (hover: hover) and (pointer: fine) {
+      .ts-button:not(:disabled):has(> span:only-child) {
+        padding: 0;
+        background-image: linear-gradient(var(--ts-label) 0 0);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 0% 100%;
+      }
+      .ts-button:not(:disabled):has(> span:only-child) > span {
+        display: block;
+        min-block-size: inherit;
+        align-content: center;
+        box-sizing: border-box;
+        padding: 0.8em 1.55em;
+        border: 0;
+        pointer-events: none;
+        background-color: var(--ts-label);
+        background-image: linear-gradient(var(--ts-fill) 0 0);
+        background-repeat: no-repeat;
+        background-size: inherit;
+        background-position: inherit;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .ts-button:not(:disabled):has(> span:only-child):hover {
+        background-size: 100% 100%;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .ts-button:not(:disabled):has(> span:only-child) {
+          transition: background-size 230ms cubic-bezier(.36, .1, .17, 1);
+        }
+      }
+    }
+  }
+  .ts-button--ink {
+    --button-color: var(--ink);
+    --button-text: var(--paper);
+  }
+  .ts-button--light {
+    --button-color: var(--paper);
+    --button-text: var(--ink);
+  }
+  .ts-button--light:focus-visible {
+    outline-color: var(--paper);
+    box-shadow: 0 0 0 3px var(--inv-bg);
+  }
+
+  /* =====================================================================
+     SECTION 1: OPENING — .ts-playbill (Taste Skill Playbill direction)
+     Designed to fit cleanly inside 1440 x 900 on load with zero hiding.
+     ===================================================================== */
+  .ts-playbill {
+    box-sizing: border-box;
+    display: grid;
+    isolation: isolate;
+    --space: clamp(1.25rem, 3.2vw, 3.5rem);
+    min-block-size: min(100svh, 900px);
+    max-inline-size: 1520px;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 2.8vw, 2.75rem) var(--space) clamp(1.1rem, 2vw, 1.9rem);
+    column-gap: clamp(1.25rem, 3vw, 3.25rem);
+    row-gap: clamp(1.25rem, 2.2vw, 2.25rem);
+    align-items: end;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto auto;
+    grid-template-areas:
+      "context title specimen"
+      "context work action"
+      "context menu menu";
+  }
+  .ts-playbill > * {
+    margin: 0;
+    min-inline-size: 0;
+  }
+
+  /* Organizer running up the vertical spine */
+  .ts-playbill > .context {
+    grid-area: context;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-self: stretch;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.75rem;
+    border-block-end: 1px solid var(--line);
+    padding-block-end: clamp(0.85rem, 1.3vw, 1.25rem);
+  }
+  .spine-brand {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.75vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .spine-facts {
+    font-size: clamp(0.875rem, 1vw, 0.975rem);
+    color: var(--muted);
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+  }
+
+  /* Poster-scale headline: scale contrast ~6:1 against body, two crisp lines with stepped gesture */
+  .ts-playbill > .title {
+    grid-area: title;
+    font-family: var(--font-display);
+    font-size: clamp(2.85rem, 6.2vw, 5.75rem);
+    font-weight: 720;
+    font-variation-settings: "opsz" 96, "wdth" 94;
+    letter-spacing: -0.038em;
+    line-height: 0.94;
+    align-self: center;
+    padding-block: clamp(0.5rem, 1.5vw, 1.5rem);
+  }
+  .ts-playbill > .title .line-a {
+    display: block;
+    text-indent: -0.04em; /* optical left alignment for R */
+  }
+  .ts-playbill > .title .line-b {
+    display: block;
+    margin-block-start: 0.12em;
+    padding-inline-start: clamp(0rem, 2.2vw, 2.2rem);
+  }
+  .ts-playbill > .title .accent-word {
+    color: var(--accent);
+  }
+
+  /* Tactile upright coffee bag specimen anchoring the right of the playbill */
+  .ts-playbill > .specimen {
+    grid-area: specimen;
+    align-self: center;
+    justify-self: end;
+    width: clamp(250px, 26vw, 372px);
+    position: relative;
+  }
+  .ts-playbill > .specimen svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Foot details grouped under the title */
+  .ts-playbill > .work {
+    grid-area: work;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    align-self: end;
+    max-inline-size: 46ch;
+  }
+  .playbill-lead {
+    margin: 0;
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    line-height: 1.44;
+    color: var(--ink);
+  }
+  .playbill-lead strong {
+    font-weight: 600;
+  }
+  .playbill-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: flex-start;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
+    padding-block: 0.2rem;
+  }
+  .playbill-secondary:hover {
+    color: var(--ink);
+  }
+
+  /* Primary action */
+  .ts-playbill > .action {
+    grid-area: action;
+    align-self: end;
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+  .action-terms {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-align: end;
+  }
+
+  /* Playbill foot menu ("Let the title identify the page. Put links at the choice.") */
+  .ts-playbill > .menu {
+    grid-area: menu;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.75rem;
+    padding-block-start: 1.15rem;
+    border-top: 1px solid var(--line);
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  .ts-playbill > .menu a {
+    text-decoration: none;
+    padding-block: 0.25rem;
+  }
+  .ts-playbill > .menu a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    color: var(--accent);
+  }
+  .ts-playbill > .menu a[rel="home"] {
+    display: inline-flex;
+    align-items: center;
+    height: 1.55rem;
+    color: var(--ink);
+  }
+  .menu-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.75rem;
+  }
+
+  /* =====================================================================
+     SECTIONS 2–8: .ts-flow (Taste Skill Playbill story grid)
+     ===================================================================== */
+  .ts-flow {
+    --side: clamp(1.25rem, 3.6vw, 4.5rem);
+    --gap: clamp(1.1rem, 1.8vw, 2.25rem);
+    max-inline-size: 1520px;
+    margin-inline: auto;
+  }
+  .ts-flow > * {
+    box-sizing: border-box;
+    display: grid;
+    padding-inline: var(--side);
+    gap: var(--gap);
+    align-items: center;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .ts-flow > * > * {
+    min-inline-size: 0;
+    margin: 0;
+  }
+  .ts-flow > * > .heading {
+    grid-area: heading;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.7vw, 3.65rem);
+    font-weight: 700;
+    font-variation-settings: "opsz" 72, "wdth" 96;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .ts-flow > * > .context {
+    grid-area: context;
+    max-inline-size: 46ch;
+    font-size: 1.0625rem;
+    line-height: 1.52;
+    color: var(--muted);
+  }
+  .ts-flow > * > .work { grid-area: work; }
+  .ts-flow > * > .other { grid-area: other; }
+  .ts-flow > * > .records { grid-area: records; }
+  .ts-flow > * > .action { grid-area: action; }
+
+  /* Piece 2: Use — Step the title in from one edge */
+  .ts-flow > .piece-2 {
+    margin-block-start: clamp(3.5rem, 7vw, 7rem);
+    grid-template-areas:
+      ". . heading heading heading ."
+      "work work work work work work";
+    align-items: start;
+  }
+
+  /* Piece 3: Movement — Place a note at the edge of the result */
+  .ts-flow > .piece-3 {
+    margin-block-start: clamp(4.5rem, 8.5vw, 8.5rem);
+    grid-template-areas:
+      ". . heading heading heading heading"
+      "context context work work work work";
+    align-items: start;
+  }
+
+  /* Piece 4: Construction — Enlarge one detail under its source (scale change midway) */
+  .ts-flow > .piece-4 {
+    margin-block-start: clamp(4rem, 7vw, 7rem);
+    grid-template-areas:
+      ". other other other . ."
+      "work work work work work work"
+      ". context context context . .";
+  }
+
+  /* Piece 5: Fit — Use the full width. Pull the action in. */
+  .ts-flow > .piece-5 {
+    margin-block-start: clamp(4.5rem, 8.5vw, 8.5rem);
+    grid-template-areas:
+      "heading heading heading heading . ."
+      "work work work work work work"
+      ". . action action action action";
+    align-items: start;
+  }
+
+  /* Piece 6: Context — Stagger the prints. Caption the larger one. */
+  .ts-flow > .piece-6 {
+    margin-block-start: clamp(4.5rem, 8.5vw, 8.5rem);
+    grid-template-areas:
+      ". . work work work work"
+      "other other work work work work"
+      "other other context context . .";
+    align-items: start;
+  }
+
+  /* Piece 7: Contents — Compare across the page under a short heading */
+  .ts-flow > .piece-7 {
+    margin-block-start: clamp(4.5rem, 8vw, 8rem);
+    grid-template-areas:
+      ". heading heading heading heading ."
+      "records records records records records records";
+    align-items: start;
+  }
+
+  /* Piece 8: Order — Keep the terms beside the action */
+  .ts-flow > .piece-8 {
+    margin-block-start: clamp(4.5rem, 8.5vw, 8.5rem);
+    margin-block-end: clamp(4rem, 7vw, 6.5rem);
+    grid-template-areas: "action action action context context context";
+    align-items: center;
+    padding-block: clamp(2.25rem, 4vw, 3.75rem);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* =====================================================================
+     PIECE 2: THIS WEEK'S THREE COFFEES (Asymmetric Specimen + List)
+     No card trio! One large specimen stage beside three full-width rows.
+     ===================================================================== */
+  .coffees-spread {
+    display: grid;
+    grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr);
+    gap: clamp(1.5rem, 3.5vw, 3.75rem);
+    align-items: stretch;
+  }
+  .coffee-stage {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: clamp(1.5rem, 2.8vw, 2.5rem);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1.25rem;
+    position: relative;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .coffee-stage-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .coffee-stage-meta strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .coffee-stage-bag {
+    display: grid;
+    place-items: center;
+    min-block-size: 270px;
+  }
+  .coffee-stage-bag svg {
+    width: min(260px, 82%);
+    height: auto;
+  }
+  .roast-meter {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .roast-meter-track {
+    position: relative;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--roast-light) 0%, var(--roast-medium) 50%, var(--roast-dark) 100%);
+  }
+  .roast-meter-pin {
+    position: absolute;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 6px rgb(33 26 21 / 0.25);
+    transition: left 260ms cubic-bezier(.22, 1, .36, 1);
+  }
+  @media (prefers-reduced-motion: reduce) { .roast-meter-pin { transition: none; } }
+  .roast-meter-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .coffee-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+  }
+  .coffee-row {
+    width: 100%;
+    text-align: left;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: clamp(1.25rem, 2vw, 1.85rem) clamp(0.75rem, 1.4vw, 1.25rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.45rem 1.5rem;
+    align-items: baseline;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: inherit;
+    position: relative;
+    transition: background-color 180ms ease;
+  }
+  .coffee-row:hover {
+    background: rgb(235 227 211 / 0.55);
+  }
+  .coffee-row[aria-pressed="true"] {
+    background: var(--paper);
+    box-shadow: inset 4px 0 0 var(--accent);
+  }
+  .coffee-row-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+  .coffee-row-roast {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .coffee-row-origin {
+    grid-column: 1 / -1;
+    font-size: 1rem;
+    color: var(--muted);
+    margin-top: 0.1rem;
+  }
+  .coffee-row-notes {
+    grid-column: 1 / -1;
+    font-size: 1.0625rem;
+    color: var(--ink);
+    margin-top: 0.25rem;
+  }
+  .coffee-row-notes span {
+    color: var(--muted);
+  }
+
+  /* =====================================================================
+     PIECE 3: MOVEMENT — Tuesday to Friday + data-taste-shift="draw"
+     ===================================================================== */
+  .schedule-wrap {
+    display: grid;
+    gap: 1.75rem;
+  }
+  [data-taste-shift="draw"] {
+    --shift-ratio: 2.15;
+    container-type: inline-size;
+    background: var(--paper);
+    border-radius: 16px;
+    padding: clamp(1.25rem, 2.5vw, 2.25rem);
+    box-shadow: inset 0 0 0 1px var(--line), 0 18px 40px -24px rgb(33 26 21 / 0.22);
+  }
+  [data-taste-shift="draw"] .ts-scene {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    inline-size: 100%;
+    aspect-ratio: var(--shift-ratio);
+  }
+  [data-taste-shift="draw"] .ts-scene > svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+  }
+  [data-taste-shift="draw"] .ts-trail path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: var(--shift-offset, 0);
+  }
+
+  .steps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-block-start: 1.5rem;
+  }
+  .steps-list li {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+  }
+  .steps-list strong {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .steps-list p {
+    margin: 0;
+    font-size: 0.975rem;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+
+  /* =====================================================================
+     PIECE 4: CONSTRUCTION — Roast-Date Stamp & 3-Week Brew Window (Data Picture)
+     ===================================================================== */
+  .construction-kicker {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .window-picture {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    border-radius: 18px;
+    padding: clamp(1.75rem, 3.8vw, 3.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+    gap: clamp(1.5rem, 3.5vw, 3.5rem);
+    align-items: center;
+    box-shadow: 0 28px 60px -24px rgb(28 22 18 / 0.45);
+  }
+  .window-figure {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .window-headline-stat {
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 6.2vw, 5.75rem);
+    font-weight: 720;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+  }
+  .window-headline-note {
+    font-family: var(--font-text);
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--inv-muted);
+    margin: 0;
+    max-inline-size: 44ch;
+  }
+  .window-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Enlarged stamp detail from front of bag */
+  .stamp-card {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: clamp(1.4rem, 2.2vw, 2rem);
+    display: grid;
+    gap: 1.1rem;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.25), 0 24px 48px rgb(0 0 0 / 0.4);
+  }
+  .stamp-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .stamp-imprint {
+    border: 2.5px solid var(--accent);
+    border-radius: 6px;
+    padding: 0.9rem 1.1rem;
+    color: var(--accent);
+    display: grid;
+    gap: 0.2rem;
+  }
+  .stamp-imprint small {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .stamp-imprint strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+    font-weight: 760;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .stamp-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1rem;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+  .stamp-meta dt { color: var(--muted); font-size: 0.85rem; }
+  .stamp-meta dd { margin: 0.15rem 0 0; font-weight: 600; color: var(--ink); }
+
+  /* =====================================================================
+     PIECE 5: FIT — Plans as Objects + Working Rhythm Toggle
+     Follows craft/pairs/pricing.html: focal plan larger, dark, raised.
+     ===================================================================== */
+  .plans-stage {
+    display: grid;
+    gap: clamp(1.75rem, 3vw, 2.75rem);
+  }
+  .rhythm-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .rhythm-toggle {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    gap: 4px;
+  }
+  .rhythm-toggle button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-text);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.65rem 1.25rem;
+    min-block-size: 44px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  }
+  .rhythm-toggle button:hover {
+    color: var(--ink);
+  }
+  .rhythm-toggle button[aria-pressed="true"] {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgb(33 26 21 / 0.14), inset 0 0 0 1px var(--line);
+  }
+  .rhythm-note {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  .rhythm-note strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    align-items: end;
+  }
+  .plan-object {
+    border-radius: 18px;
+    padding: clamp(1.5rem, 2.8vw, 2.35rem);
+    display: grid;
+    gap: 1.35rem;
+    position: relative;
+  }
+  .plan-one {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line), 0 14px 32px -18px rgb(33 26 21 / 0.16);
+  }
+  .plan-two {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    padding: clamp(1.85rem, 3.2vw, 2.75rem);
+    box-shadow:
+      inset 0 1px 0 rgb(255 253 248 / 0.14),
+      0 6px 14px rgb(28 22 18 / 0.22),
+      0 34px 64px -20px rgb(28 22 18 / 0.48);
+  }
+  .plan-object[data-selected="true"].plan-one {
+    box-shadow: inset 0 0 0 2px var(--accent), 0 18px 36px -18px rgb(166 59 28 / 0.24);
+  }
+  .plan-object[data-selected="true"].plan-two {
+    box-shadow:
+      inset 0 0 0 1.5px rgb(240 137 98 / 0.72),
+      0 6px 14px rgb(28 22 18 / 0.22),
+      0 34px 64px -20px rgb(28 22 18 / 0.55);
+  }
+  .plan-pic {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .plan-two .plan-pic {
+    background: var(--inv-surface);
+  }
+  .plan-pic svg {
+    height: 92px;
+    width: auto;
+    flex: none;
+  }
+  .plan-two .plan-pic svg {
+    height: 112px;
+  }
+  .plan-pic-copy {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .plan-two .plan-pic-copy {
+    color: var(--inv-muted);
+  }
+  .plan-pic-copy strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .plan-two .plan-pic-copy strong {
+    color: var(--inv-ink);
+  }
+  .plan-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .plan-head h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .plan-popular {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #f08962;
+  }
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+  .plan-price b {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 5vw, 4.5rem);
+    font-weight: 720;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+  }
+  .plan-two .plan-price b {
+    font-size: clamp(4.25rem, 6.2vw, 5.5rem);
+  }
+  .plan-price span {
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  .plan-two .plan-price span {
+    color: var(--inv-muted);
+  }
+
+  /* Measured comparison bars to one scale (craft/pairs/pricing.html) */
+  .plan-bars {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 96px 1fr auto;
+    gap: 0.7rem 0.9rem;
+    align-items: center;
+    font-size: 0.9375rem;
+  }
+  .plan-bars dt { color: var(--muted); }
+  .plan-two .plan-bars dt { color: var(--inv-muted); }
+  .plan-bars dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .scale-track {
+    height: 7px;
+    border-radius: 4px;
+    background: rgb(33 26 21 / 0.1);
+    overflow: hidden;
+  }
+  .plan-two .scale-track {
+    background: rgb(246 241 231 / 0.14);
+  }
+  .scale-fill {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--ink);
+  }
+  .plan-two .scale-fill {
+    background: #e57a52;
+  }
+
+  .plan-select-btn {
+    width: 100%;
+  }
+
+  .plans-terms-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .plans-terms-row p {
+    margin: 0;
+    font-size: 1.0625rem;
+    color: var(--ink);
+  }
+  .plans-selection-status {
+    font-size: 0.975rem;
+    color: var(--muted);
+  }
+  .plans-selection-status strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* =====================================================================
+     PIECE 6: CONTEXT — Quote with visual context (craft/pairs/quote.html)
+     ===================================================================== */
+  .quote-block {
+    margin: 0;
+    position: relative;
+    padding-inline-start: 0.35em;
+  }
+  .quote-block p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 4.3vw, 4rem);
+    font-weight: 650;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    position: relative;
+  }
+  .quote-block p::before {
+    content: "\201C";
+    position: absolute;
+    left: -0.46em;
+    top: -0.04em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .quote-mark-claim {
+    white-space: nowrap;
+    background: linear-gradient(transparent 62%, var(--accent-soft) 62%, var(--accent-soft) 94%, transparent 94%);
+    padding-inline: 0.06em;
+    margin-inline: -0.06em;
+  }
+  .quote-attribution {
+    display: grid;
+    gap: 0.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .quote-attribution strong {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .quote-attribution span {
+    font-size: 0.975rem;
+    color: var(--muted);
+  }
+
+  /* Staggered print: continuous roast-delivery stamp card (2022–2026) */
+  .roast-log-card {
+    background: var(--paper);
+    border-radius: 14px;
+    padding: 1.45rem;
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 4px 10px rgb(33 26 21 / 0.07),
+      0 22px 44px -18px rgb(33 26 21 / 0.18);
+    display: grid;
+    gap: 1rem;
+  }
+  .roast-log-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.875rem;
+    color: var(--muted);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .roast-log-head strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .roast-log-card svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* =====================================================================
+     PIECE 7: CONTENTS — Roastery Ledger (Compare across the page)
+     ===================================================================== */
+  .ledger-wrap {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .roastery-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 0;
+  }
+  .roastery-facts div {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .roastery-facts dt {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .roastery-facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.3vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ledger-table-wrap {
+    overflow-x: auto;
+  }
+  .ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 1rem;
+  }
+  .ledger-table th {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 0.85rem 1rem 0.85rem 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .ledger-table td {
+    padding: 1.15rem 1rem 1.15rem 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  .ledger-table td:first-child {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .roast-bar-cell {
+    min-width: 165px;
+  }
+  .roast-bar-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .roast-bar-swatch {
+    width: 72px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--surface-deep);
+    overflow: hidden;
+    flex: none;
+  }
+  .roast-bar-swatch span {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  /* =====================================================================
+     PIECE 8: ORDER — Carry-through summary beside terms
+     ===================================================================== */
+  .order-action-stack {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .order-summary-line {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.7vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .order-summary-sub {
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  .order-feedback {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.48;
+    color: var(--ink);
+    background: var(--paper);
+    border-left: 3px solid var(--accent);
+    padding: 0.85rem 1rem;
+    border-radius: 0 8px 8px 0;
+    max-inline-size: 46ch;
+  }
+  .order-feedback[hidden] { display: none; }
+
+  /* =====================================================================
+     FOOTER (excluded from the 8-section count)
+     ===================================================================== */
+  .site-footer {
+    max-inline-size: 1520px;
+    margin-inline: auto;
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 3.6vw, 4.5rem) clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 440px);
+    gap: 2rem 3rem;
+    align-items: end;
+  }
+  .footer-brand {
+    display: grid;
+    gap: 0.85rem;
+    align-content: end;
+  }
+  .footer-wordmark {
+    height: 1.85rem;
+    color: var(--ink);
+  }
+  .footer-meta {
+    margin: 0;
+    font-size: 0.975rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    align-items: center;
+  }
+  .footer-meta a {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .footer-meta a:is(:hover, :focus-visible) {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .newsletter-form {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .newsletter-form label {
+    font-size: 0.975rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .newsletter-row {
+    display: flex;
+    gap: 0.55rem;
+    align-items: stretch;
+  }
+  .newsletter-row input[type="email"] {
+    flex: 1 1 200px;
+    min-width: 0;
+    min-block-size: 48px;
+    padding: 0.7rem 0.95rem;
+    font-family: var(--font-text);
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 0.36em;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+  .newsletter-row input[type="email"]::placeholder {
+    color: #786d62;
+  }
+  .newsletter-row input[type="email"]:hover {
+    border-color: var(--ink);
+  }
+  .newsletter-row input[type="email"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgb(166 59 28 / 0.22);
+  }
+  .newsletter-row input[type="email"]:focus-visible {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .newsletter-row .ts-button {
+    min-block-size: 48px;
+    font-size: 1rem;
+  }
+  .newsletter-status {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+    min-block-size: 1.3em;
+  }
+
+  /* =====================================================================
+     RESPONSIVE: TABLET & MOBILE (390 x 844 verified)
+     ===================================================================== */
+  @media (max-width: 1020px) {
+    .ts-playbill {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: auto auto auto auto;
+      grid-template-areas:
+        "context title"
+        "context specimen"
+        "context work"
+        "context action"
+        "context menu";
+      min-block-size: auto;
+    }
+    .ts-playbill > .specimen {
+      justify-self: start;
+      width: clamp(210px, 42vw, 300px);
+    }
+    .ts-playbill > .action {
+      justify-self: start;
+      align-items: flex-start;
+    }
+    .action-terms { text-align: start; }
+    .coffees-spread,
+    .window-picture,
+    .plans-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .roastery-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .ts-playbill {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      grid-template-areas:
+        "context"
+        "title"
+        "work"
+        "action"
+        "specimen"
+        "menu";
+      max-inline-size: 100%;
+      padding: 1.15rem 1.15rem 1.5rem;
+      row-gap: 1.1rem;
+    }
+    .ts-playbill > * {
+      max-inline-size: 100%;
+    }
+    /* Lay the spine flat on phones (Taste Skill playbill rule) */
+    .ts-playbill > .context {
+      writing-mode: horizontal-tb;
+      transform: none;
+      border-block-end: 0;
+      padding-block-end: 0.7rem;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 0.3rem 0.9rem;
+    }
+    .ts-playbill > .title {
+      font-size: clamp(2.15rem, 10vw, 3.15rem);
+      line-height: 0.94;
+      padding-block: 0.2rem;
+      overflow-wrap: break-word;
+    }
+    .ts-playbill > .title .line-a { text-indent: 0; }
+    .ts-playbill > .title .line-b { padding-inline-start: 0; margin-block-start: 0.14em; }
+    .ts-playbill > .specimen {
+      width: min(215px, 64vw);
+      justify-self: center;
+      margin-block: 0.15rem;
+    }
+    .ts-playbill > .work {
+      max-inline-size: 100%;
+    }
+    .ts-playbill > .action {
+      justify-self: stretch;
+      align-items: stretch;
+    }
+    .ts-playbill > .action .ts-button {
+      width: 100%;
+    }
+    .ts-playbill > .menu {
+      gap: 0.5rem 1rem;
+      font-size: 0.9375rem;
+    }
+    .menu-links {
+      gap: 0.35rem 1rem;
+    }
+    .ts-playbill > .menu a {
+      min-block-size: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .quote-mark-claim {
+      white-space: normal;
+    }
+
+    .ts-flow {
+      --side: 1.15rem;
+      --gap: 1.15rem;
+    }
+    .ts-flow > .piece-2 {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "heading" "work";
+    }
+    .ts-flow > .piece-3 {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "heading" "work" "context";
+    }
+    .ts-flow > .piece-4 {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "other" "work" "context";
+    }
+    .ts-flow > .piece-5 {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "heading" "work" "action";
+    }
+    .ts-flow > .piece-6 {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "work" "context" "other";
+    }
+    .ts-flow > .piece-7 {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "heading" "records";
+    }
+    .ts-flow > .piece-8 {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "context" "action";
+    }
+
+    .steps-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    [data-taste-shift="draw"] {
+      --shift-ratio: 1.45;
+    }
+    .quote-block {
+      padding-inline-start: 0;
+    }
+    .quote-block p::before {
+      position: static;
+      margin-inline-end: 0.06em;
+    }
+    .rhythm-toggle {
+      width: 100%;
+    }
+    .rhythm-toggle button {
+      flex: 1;
+      padding-inline: 0.75rem;
+    }
+    .site-footer {
+      grid-template-columns: minmax(0, 1fr);
+      padding-inline: 1.15rem;
+    }
+    .newsletter-row {
+      flex-direction: column;
+    }
+    .newsletter-row .ts-button {
+      width: 100%;
+    }
+    .order-action-stack .ts-button {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#coffees">Skip to this week’s coffees</a>
+
+<main>
+  <!-- ===================================================================
+       SECTION 1: OBJECT — PLAYBILL OPENING
+       =================================================================== -->
+  <section class="ts-playbill" id="top" aria-labelledby="hero-title">
+    <div class="context">
+      <span class="spine-brand">Kettlewick Coffee</span>
+      <span class="spine-facts">Roasting since 2019 · Two people, one 12-kilo roaster</span>
+    </div>
+
+    <h1 class="title" id="hero-title">
+      <span class="line-a">Roasted Tuesday.</span>
+      <span class="line-b">In your cup by <span class="accent-word">Friday.</span></span>
+    </h1>
+
+    <!-- Craft-rendered kraft coffee bag with roast-date stamp on the front -->
+    <figure class="specimen" aria-label="A kraft coffee bag from Kettlewick Coffee stamped Roasted Tuesday, shipped Wednesday morning">
+      <svg viewBox="0 0 340 420" role="img" aria-label="Standing kraft coffee bag with a front paper label reading Kettlewick, Huila Colombia, and a red rubber stamp reading Roasted Tuesday">
+        <defs>
+          <!-- Upper-left light source: three warm kraft tones -->
+          <linearGradient id="hero-bag-face" x1="0" y1="0" x2="1" y2="0.15">
+            <stop offset="0%" stop-color="#e3d6c0"/>
+            <stop offset="56%" stop-color="#d2c2a7"/>
+            <stop offset="100%" stop-color="#baa789"/>
+          </linearGradient>
+          <linearGradient id="hero-bag-side" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#a89477"/>
+            <stop offset="100%" stop-color="#8b785c"/>
+          </linearGradient>
+          <linearGradient id="hero-bag-top" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ece1ce"/>
+            <stop offset="100%" stop-color="#cbbba0"/>
+          </linearGradient>
+          <linearGradient id="hero-label-paper" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fffdf8"/>
+            <stop offset="100%" stop-color="#f5efe2"/>
+          </linearGradient>
+          <filter id="hero-ambient" x="-20%" y="-10%" width="150%" height="140%">
+            <feGaussianBlur stdDeviation="14"/>
+          </filter>
+          <filter id="hero-contact" x="-15%" y="-15%" width="130%" height="140%">
+            <feGaussianBlur stdDeviation="3.5"/>
+          </filter>
+          <filter id="label-shadow" x="-10%" y="-10%" width="125%" height="125%">
+            <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#211a15" flood-opacity="0.18"/>
+          </filter>
+        </defs>
+
+        <!-- Grounded ambient and tight contact shadows -->
+        <ellipse cx="182" cy="392" rx="118" ry="18" fill="#211a15" opacity="0.22" filter="url(#hero-ambient)"/>
+        <ellipse cx="168" cy="384" rx="98" ry="8" fill="#211a15" opacity="0.34" filter="url(#hero-contact)"/>
+
+        <!-- Right side gusset (shaded face away from upper-left light) -->
+        <path d="M250 76 L278 92 L274 374 L244 384 Z" fill="url(#hero-bag-side)"/>
+        <path d="M262 84 L260 378" stroke="#211a15" stroke-opacity="0.18" stroke-width="1.2"/>
+
+        <!-- Main front kraft body -->
+        <path d="M62 76 L250 76 L246 384 Q154 391 66 384 Z" fill="url(#hero-bag-face)"/>
+        <!-- Lit left edge rim + far dark rim -->
+        <path d="M63 76 L67 383" stroke="#fffdf8" stroke-opacity="0.52" stroke-width="1.6"/>
+        <path d="M249 76 L245 383" stroke="#211a15" stroke-opacity="0.28" stroke-width="1.5"/>
+
+        <!-- Shoulder fold + crimped top heat-seal flap -->
+        <path d="M68 24 L244 24 L250 76 L62 76 Z" fill="url(#hero-bag-top)"/>
+        <path d="M68 24 L244 24 L246 44 L66 44 Z" fill="#dfd2bc"/>
+        <!-- Fine crimp ridges at close-up detail scale -->
+        <g stroke="#211a15" stroke-opacity="0.14" stroke-width="1">
+          <path d="M72 24V44M82 24V44M92 24V44M102 24V44M112 24V44M122 24V44M132 24V44M142 24V44M152 24V44M162 24V44M172 24V44M182 24V44M192 24V44M202 24V44M212 24V44M222 24V44M232 24V44M240 24V44"/>
+        </g>
+        <path d="M66 44 H246" stroke="#211a15" stroke-opacity="0.24" stroke-width="1.2"/>
+        <path d="M62 76 H250" stroke="#211a15" stroke-opacity="0.16" stroke-width="1"/>
+        <!-- Tear notches -->
+        <path d="M67 34 L73 37 L67 40 Z" fill="#f6f1e7"/>
+        <path d="M245 34 L239 37 L245 40 Z" fill="#f6f1e7"/>
+
+        <!-- One-way degassing valve -->
+        <circle cx="156" cy="98" r="9.5" fill="#b7a487" stroke="#211a15" stroke-opacity="0.22" stroke-width="1"/>
+        <circle cx="156" cy="98" r="4.5" fill="#8b785c"/>
+        <circle cx="154" cy="96" r="1.2" fill="#fffdf8" fill-opacity="0.5"/>
+
+        <!-- Pasted paper front label -->
+        <g filter="url(#label-shadow)">
+          <rect x="82" y="122" width="148" height="228" rx="3" fill="url(#hero-label-paper)" stroke="#211a15" stroke-opacity="0.12" stroke-width="1"/>
+          <!-- Mini Kettlewick stamp wordmark (from sign.mjs) -->
+          <g transform="translate(96 138) scale(0.158)" fill="#211a15" fill-rule="evenodd">
+            <g transform="translate(0 0)"><path d="M1 5L34 3L33 42L56 1L94 6L62 47L95 96L57 101L34 60L36 96L3 101Z"/></g>
+            <g transform="translate(87.39 0)"><path d="M30 67C31 81 45 84 50 73L79 75Q73 101 39 101Q1 101 1 63Q0 22 42 21Q83 20 80 67Z M30 53L52 52Q50 41 41 41Q31 41 30 53Z"/></g>
+            <g transform="translate(169.34 0)"><path d="M11 11L42 6L41 25L61 23L61 46L42 47L43 65Q43 75 51 75L62 71L63 93Q55 100 39 100Q12 99 12 77L12 51L2 52L1 29L11 27Z"/></g>
+            <g transform="translate(233.54 0)"><path d="M11 11L42 6L41 25L61 23L61 46L42 47L43 65Q43 75 51 75L62 71L63 93Q55 100 39 100Q12 99 12 77L12 51L2 52L1 29L11 27Z"/></g>
+            <g transform="translate(296.2 0)"><path d="M2 5L35 1L34 64Q34 78 48 73L49 97Q3 110 4 72Z"/></g>
+            <g transform="translate(346.7 0)"><path d="M30 67C31 81 45 84 50 73L79 75Q73 101 39 101Q1 101 1 63Q0 22 42 21Q83 20 80 67Z M30 53L52 52Q50 41 41 41Q31 41 30 53Z"/></g>
+            <g transform="translate(423.55 0)"><path d="M1 24L34 22L39 66L48 25L72 23L82 64L86 21L117 24L100 99L69 101L60 66L53 98L19 101Z"/></g>
+            <g transform="translate(542.12 0)"><path d="M2 35L35 31L37 98L3 100Q6 59 2 35Z M1 16Q1 1 19 1Q37 0 37 13Q37 27 19 28Q1 29 1 16Z"/></g>
+            <g transform="translate(581.33 0)"><path d="M78 53L50 56Q48 43 41 44Q31 44 31 61Q31 78 40 78Q48 79 50 65L79 69Q76 101 39 101Q0 100 1 61Q2 21 42 21Q75 21 78 53Z"/></g>
+            <g transform="translate(662.19 0)"><path d="M1 4L33 1L32 52L49 22L83 26L56 58L87 96L52 101L32 69L35 98L3 101Z"/></g>
+          </g>
+          <path d="M96 164 H216" stroke="#211a15" stroke-opacity="0.16" stroke-width="1"/>
+          <g font-family="Figtree, system-ui, sans-serif" fill="#211a15">
+            <text x="96" y="186" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.4">Huila, Colombia</text>
+            <text x="96" y="204" font-size="11.5" fill="#594f45">Washed · Medium roast</text>
+            <text x="96" y="228" font-size="11.5" fill="#211a15">Red apple, panela, cocoa</text>
+          </g>
+          <!-- Medium roast indicator bar on bag -->
+          <rect x="96" y="242" width="120" height="5" rx="2.5" fill="#ebe3d3"/>
+          <rect x="96" y="242" width="64" height="5" rx="2.5" fill="#864522"/>
+
+          <!-- Terracotta rubber roast-date stamp on front of bag -->
+          <g transform="translate(96 266)">
+            <rect width="120" height="52" rx="4" fill="none" stroke="#a63b1c" stroke-width="2" stroke-dasharray="116 2 48 2"/>
+            <text x="10" y="20" font-family="Figtree, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#a63b1c">Roast date</text>
+            <text x="10" y="40" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="17" font-weight="700" fill="#a63b1c" letter-spacing="-0.3">Tuesday</text>
+          </g>
+          <text x="96" y="336" font-family="Figtree, system-ui, sans-serif" font-size="10" fill="#594f45">Shipped Wednesday morning</text>
+        </g>
+
+        <!-- Bottom gusset crease -->
+        <path d="M68 374 Q156 381 244 374" fill="none" stroke="#211a15" stroke-opacity="0.16" stroke-width="1"/>
+      </svg>
+    </figure>
+
+    <div class="work">
+      <p class="playbill-lead">
+        <strong>Small-batch coffee subscription.</strong> We’re a two-person roastery. We roast about 40 pounds a week, ship it the next morning, and send you whatever we’re most excited about.
+      </p>
+      <a class="playbill-secondary" href="#coffees">See this week’s coffees</a>
+    </div>
+
+    <div class="action">
+      <a class="ts-button" href="#plans"><span>Start a subscription</span></a>
+      <p class="action-terms">$19 one bag · $36 two bags · Free shipping</p>
+    </div>
+
+    <nav class="menu" aria-label="Primary">
+      <a href="#top" rel="home">
+        <span class="ts-sign" style="height: 1.35rem;">
+          <span class="ts-sign-name">Kettlewick Coffee</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 754.19 104" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false"><g fill="currentColor" fill-rule="evenodd"><g transform="matrix(1 0 0 1 2 1)"><g transform="translate(0 0)"><path d="M1 5L34 3L33 42L56 1L94 6L62 47L95 96L57 101L34 60L36 96L3 101Z"/></g><g transform="translate(87.39 0)"><path d="M30 67C31 81 45 84 50 73L79 75Q73 101 39 101Q1 101 1 63Q0 22 42 21Q83 20 80 67Z M30 53L52 52Q50 41 41 41Q31 41 30 53Z"/></g><g transform="translate(169.34 0)"><path d="M11 11L42 6L41 25L61 23L61 46L42 47L43 65Q43 75 51 75L62 71L63 93Q55 100 39 100Q12 99 12 77L12 51L2 52L1 29L11 27Z"/></g><g transform="translate(233.54 0)"><path d="M11 11L42 6L41 25L61 23L61 46L42 47L43 65Q43 75 51 75L62 71L63 93Q55 100 39 100Q12 99 12 77L12 51L2 52L1 29L11 27Z"/></g><g transform="translate(296.2 0)"><path d="M2 5L35 1L34 64Q34 78 48 73L49 97Q3 110 4 72Z"/></g><g transform="translate(346.7 0)"><path d="M30 67C31 81 45 84 50 73L79 75Q73 101 39 101Q1 101 1 63Q0 22 42 21Q83 20 80 67Z M30 53L52 52Q50 41 41 41Q31 41 30 53Z"/></g><g transform="translate(423.55 0)"><path d="M1 24L34 22L39 66L48 25L72 23L82 64L86 21L117 24L100 99L69 101L60 66L53 98L19 101Z"/></g><g transform="translate(542.12 0)"><path d="M2 35L35 31L37 98L3 100Q6 59 2 35Z M1 16Q1 1 19 1Q37 0 37 13Q37 27 19 28Q1 29 1 16Z"/></g><g transform="translate(581.33 0)"><path d="M78 53L50 56Q48 43 41 44Q31 44 31 61Q31 78 40 78Q48 79 50 65L79 69Q76 101 39 101Q0 100 1 61Q2 21 42 21Q75 21 78 53Z"/></g><g transform="translate(662.19 0)"><path d="M1 4L33 1L32 52L49 22L83 26L56 58L87 96L52 101L32 69L35 98L3 101Z"/></g></g></g></svg>
+        </span>
+      </a>
+      <div class="menu-links">
+        <a href="#coffees">This week’s coffees</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#plans">Plans</a>
+        <a href="#roastery">Roastery</a>
+        <a href="#newsletter">Newsletter</a>
+      </div>
+    </nav>
+  </section>
+
+  <div class="ts-flow">
+    <!-- =================================================================
+         SECTION 2: USE (piece-2) — This week's three coffees
+         Asymmetric specimen stage + selectable list (no card trio).
+         ================================================================= -->
+    <section class="piece-2" id="coffees" aria-labelledby="coffees-heading">
+      <h2 class="heading" id="coffees-heading">This week’s three coffees</h2>
+      <div class="work coffees-spread">
+        <!-- Live bag preview reflecting the selected coffee -->
+        <div class="coffee-stage" aria-live="polite">
+          <div class="coffee-stage-meta">
+            <strong id="stage-name">Huila, Colombia</strong>
+            <span id="stage-process">Washed</span>
+          </div>
+          <div class="coffee-stage-bag">
+            <svg viewBox="0 0 280 330" role="img" id="specimen-svg" aria-label="Bag label preview for the selected coffee">
+              <defs>
+                <linearGradient id="spec-kraft" x1="0" y1="0" x2="1" y2="0.15">
+                  <stop offset="0%" stop-color="#dfd2bc"/>
+                  <stop offset="60%" stop-color="#cdbda2"/>
+                  <stop offset="100%" stop-color="#b4a081"/>
+                </linearGradient>
+                <linearGradient id="spec-side" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#9e8a6d"/>
+                  <stop offset="100%" stop-color="#847156"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="144" cy="312" rx="94" ry="11" fill="#211a15" opacity="0.2"/>
+              <path d="M214 54 L236 66 L232 302 L208 310 Z" fill="url(#spec-side)"/>
+              <path d="M48 54 L214 54 L210 310 Q129 316 52 310 Z" fill="url(#spec-kraft)"/>
+              <path d="M54 14 L208 14 L214 54 L48 54 Z" fill="#e7dcc8"/>
+              <path d="M52 32 H210" stroke="#211a15" stroke-opacity="0.2" stroke-width="1"/>
+              <circle cx="131" cy="72" r="7.5" fill="#b4a081" stroke="#211a15" stroke-opacity="0.2"/>
+              <circle cx="131" cy="72" r="3.5" fill="#847156"/>
+
+              <!-- Dynamic bag label -->
+              <rect x="66" y="92" width="130" height="190" rx="3" fill="#fffdf8" stroke="#211a15" stroke-opacity="0.14"/>
+              <rect id="svg-roast-band" x="66" y="92" width="130" height="10" rx="2" fill="#864522"/>
+              <text x="78" y="124" font-family="Figtree, system-ui, sans-serif" font-size="11" fill="#594f45">Kettlewick Coffee</text>
+              <text id="svg-coffee-title" x="78" y="150" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="17" font-weight="700" fill="#211a15">Huila, Colombia</text>
+              <text id="svg-coffee-sub" x="78" y="168" font-family="Figtree, system-ui, sans-serif" font-size="11.5" fill="#594f45">Washed · Medium roast</text>
+              <path d="M78 182 H184" stroke="#211a15" stroke-opacity="0.14"/>
+              <text x="78" y="200" font-family="Figtree, system-ui, sans-serif" font-size="10.5" fill="#594f45">Tasting notes</text>
+              <text id="svg-coffee-notes-1" x="78" y="218" font-family="Figtree, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#211a15">Red apple, panela,</text>
+              <text id="svg-coffee-notes-2" x="78" y="234" font-family="Figtree, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#211a15">cocoa</text>
+              <rect x="78" y="248" width="106" height="22" rx="3" fill="none" stroke="#a63b1c" stroke-width="1.5"/>
+              <text x="86" y="263" font-family="Figtree, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#a63b1c">Roasted Tuesday</text>
+            </svg>
+          </div>
+          <div class="roast-meter">
+            <div class="roast-meter-track">
+              <span class="roast-meter-pin" id="roast-pin" style="left: 50%;" aria-hidden="true"></span>
+            </div>
+            <div class="roast-meter-labels">
+              <span>Light</span>
+              <span>Medium</span>
+              <span>Medium-dark</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- All three coffees visible and selectable -->
+        <div class="coffee-list" role="group" aria-label="Select a coffee to inspect its roast profile">
+          <button type="button" class="coffee-row" data-coffee="huila" aria-pressed="true">
+            <span class="coffee-row-name">Huila, Colombia</span>
+            <span class="coffee-row-roast">Medium roast</span>
+            <span class="coffee-row-origin">Washed</span>
+            <span class="coffee-row-notes"><span>Notes:</span> red apple, panela, cocoa</span>
+          </button>
+
+          <button type="button" class="coffee-row" data-coffee="guji" aria-pressed="false">
+            <span class="coffee-row-name">Guji, Ethiopia</span>
+            <span class="coffee-row-roast">Light roast</span>
+            <span class="coffee-row-origin">Natural</span>
+            <span class="coffee-row-notes"><span>Notes:</span> blueberry, jasmine, lemon curd</span>
+          </button>
+
+          <button type="button" class="coffee-row" data-coffee="kettle" aria-pressed="false">
+            <span class="coffee-row-name">Kettle Blend</span>
+            <span class="coffee-row-roast">Medium-dark roast</span>
+            <span class="coffee-row-origin">Brazil and Guatemala</span>
+            <span class="coffee-row-notes"><span>Notes:</span> hazelnut, milk chocolate, toffee</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 3: MOVEMENT (piece-3) — How it works + SVG draw transition
+         ================================================================= -->
+    <section class="piece-3" id="how-it-works" aria-labelledby="how-heading">
+      <h2 class="heading" id="how-heading">How a week of coffee moves</h2>
+
+      <p class="context">
+        We roast once a week in small batches on one 12-kilo roaster and ship everything the next morning, so your beans arrive ready to grind.
+      </p>
+
+      <div class="work schedule-wrap">
+        <!-- Taste Skill draw transition: SVG route across Tuesday -> Wednesday -> Friday -> 3 weeks -->
+        <div data-taste-shift="draw" aria-hidden="true">
+          <div class="ts-scene">
+            <svg viewBox="0 0 860 400" preserveAspectRatio="xMidYMid meet">
+              <!-- Quiet week gridlines (felt, not a cage) -->
+              <g stroke="#211a15" stroke-opacity="0.1" stroke-width="1">
+                <line x1="88" y1="68" x2="88" y2="332"/>
+                <line x1="308" y1="68" x2="308" y2="332"/>
+                <line x1="528" y1="68" x2="528" y2="332"/>
+                <line x1="772" y1="68" x2="772" y2="332"/>
+                <line x1="56" y1="226" x2="804" y2="226" stroke-opacity="0.22"/>
+              </g>
+
+              <!-- Day labels directly on the diagram -->
+              <g font-family="Figtree, system-ui, sans-serif" fill="#594f45" font-size="14">
+                <text x="88" y="48" text-anchor="middle">Day 0</text>
+                <text x="308" y="48" text-anchor="middle">Next morning</text>
+                <text x="528" y="48" text-anchor="middle">Day 3</text>
+                <text x="772" y="48" text-anchor="middle">Within 3 weeks</text>
+              </g>
+
+              <!-- Resting baseline route -->
+              <path d="M88 226 C165 226, 215 148, 308 148 C395 148, 435 226, 528 226 L772 226" fill="none" stroke="#dfd5c2" stroke-width="6" stroke-linecap="round"/>
+
+              <!-- Milestone circles & direct captions -->
+              <g font-family="Bricolage Grotesque, system-ui, sans-serif" fill="#211a15">
+                <circle cx="88" cy="226" r="10" fill="#a63b1c"/>
+                <text x="88" y="272" text-anchor="middle" font-size="22" font-weight="700">Tuesday</text>
+                <text x="88" y="296" text-anchor="middle" font-family="Figtree, system-ui, sans-serif" font-size="14" fill="#594f45">Roasted (~40 lb)</text>
+
+                <circle cx="308" cy="148" r="10" fill="#211a15"/>
+                <text x="308" y="108" text-anchor="middle" font-size="22" font-weight="700">Wednesday</text>
+                <text x="308" y="128" text-anchor="middle" font-family="Figtree, system-ui, sans-serif" font-size="14" fill="#594f45">Shipped in the morning</text>
+
+                <circle cx="528" cy="226" r="10" fill="#a63b1c"/>
+                <text x="528" y="272" text-anchor="middle" font-size="22" font-weight="700">Friday</text>
+                <text x="528" y="296" text-anchor="middle" font-family="Figtree, system-ui, sans-serif" font-size="14" fill="#594f45">In your cup</text>
+
+                <circle cx="772" cy="226" r="11" fill="#fffdf8" stroke="#a63b1c" stroke-width="4"/>
+                <text x="772" y="272" text-anchor="middle" font-size="22" font-weight="700">3 weeks</text>
+                <text x="772" y="296" text-anchor="middle" font-family="Figtree, system-ui, sans-serif" font-size="14" fill="#594f45">Brew window</text>
+              </g>
+            </svg>
+
+            <!-- Scroll-drawn active terracotta path -->
+            <svg class="ts-trail" viewBox="0 0 860 400" preserveAspectRatio="xMidYMid meet">
+              <path pathLength="1" d="M88 226 C165 226, 215 148, 308 148 C395 148, 435 226, 528 226 L772 226" fill="none" stroke="#a63b1c" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Accessible text equivalent: the brief's exact three steps (no 01/02/03) -->
+        <ol class="steps-list">
+          <li>
+            <strong>Pick your rhythm</strong>
+            <p>Every 2 weeks or every 4 weeks.</p>
+          </li>
+          <li>
+            <strong>Roast and ship</strong>
+            <p>We roast on Tuesday and ship Wednesday morning.</p>
+          </li>
+          <li>
+            <strong>Brew fresh</strong>
+            <p>Brew within three weeks. Every bag has its roast date on the front.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 4: CONSTRUCTION (piece-4) — Enlarged roast-date stamp & 3-week window
+         Scale change midway across all 6 columns.
+         ================================================================= -->
+    <section class="piece-4" id="freshness" aria-labelledby="freshness-heading">
+      <h2 class="other construction-kicker" id="freshness-heading">Every bag has its roast date on the front.</h2>
+
+      <div class="work window-picture">
+        <div class="window-figure">
+          <p class="window-headline-stat">3 weeks</p>
+          <p class="window-headline-note">From Tuesday’s roaster to your grinder — the brew window every bag is dated for.</p>
+          <div class="window-chart">
+            <svg viewBox="0 0 600 186" role="img" aria-label="Freshness timeline showing Tuesday roast on day 0, Wednesday morning ship on day 1, Friday cup on day 3, and the brew window through day 21">
+              <!-- Subtle day grid -->
+              <g stroke="#f6f1e7" stroke-opacity="0.1" stroke-width="1">
+                <line x1="20" y1="36" x2="20" y2="146"/>
+                <line x1="154" y1="36" x2="154" y2="146"/>
+                <line x1="296" y1="36" x2="296" y2="146"/>
+                <line x1="438" y1="36" x2="438" y2="146"/>
+                <line x1="580" y1="36" x2="580" y2="146"/>
+              </g>
+              <!-- Full 21-day track -->
+              <rect x="20" y="76" width="560" height="24" rx="5" fill="#2d241e"/>
+              <!-- Roast to cup transit segment (Days 0-3) -->
+              <rect x="20" y="76" width="134" height="24" rx="5" fill="#c2b6a8" fill-opacity="0.34"/>
+              <!-- Emphasised brew window (Days 3-21) -->
+              <rect x="154" y="76" width="426" height="24" rx="5" fill="#a63b1c"/>
+
+              <!-- Direct annotations with leaders (no legend, zero text overlap) -->
+              <g font-family="Figtree, system-ui, sans-serif" font-size="13" fill="#f6f1e7">
+                <circle cx="20" cy="88" r="5" fill="#f6f1e7"/>
+                <text x="20" y="24" font-weight="600">Tue · Roasted</text>
+                <line x1="20" y1="32" x2="20" y2="76" stroke="#f6f1e7" stroke-opacity="0.45"/>
+
+                <circle cx="82" cy="88" r="4" fill="#c2b6a8"/>
+                <text x="82" y="142" text-anchor="middle" fill="#c2b6a8">Wed AM · Shipped</text>
+                <line x1="82" y1="100" x2="82" y2="124" stroke="#c2b6a8" stroke-opacity="0.5"/>
+
+                <circle cx="154" cy="88" r="6" fill="#f6f1e7" stroke="#a63b1c" stroke-width="2.5"/>
+                <text x="154" y="24" font-weight="600" fill="#f08962">Fri · In your cup</text>
+                <line x1="154" y1="32" x2="154" y2="76" stroke="#f08962" stroke-opacity="0.65"/>
+
+                <text x="367" y="92" text-anchor="middle" font-weight="600" fill="#fffdf8">Brew within three weeks</text>
+
+                <circle cx="580" cy="88" r="5" fill="#f6f1e7"/>
+                <text x="580" y="142" text-anchor="end" fill="#c2b6a8">Day 21</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Enlarged front-of-bag stamp detail -->
+        <div class="stamp-card" aria-label="Close-up of the front-of-bag roast date stamp">
+          <div class="stamp-card-head">
+            <strong>Front of every bag</strong>
+            <span>12-kilo roaster</span>
+          </div>
+          <div class="stamp-imprint">
+            <strong>Tuesday</strong>
+            <small>Roast date stamped on front</small>
+          </div>
+          <dl class="stamp-meta">
+            <div>
+              <dt>Dispatched</dt>
+              <dd>Wednesday AM</dd>
+            </div>
+            <div>
+              <dt>Weekly batch</dt>
+              <dd>About 40 lb</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <p class="context">
+        We don’t hold roasted inventory. When your bag lands on Friday, it left the roaster three days earlier.
+      </p>
+    </section>
+
+    <!-- =================================================================
+         SECTION 5: FIT (piece-5) — Plans as Objects + Working Rhythm Toggle
+         ================================================================= -->
+    <section class="piece-5" id="plans" aria-labelledby="plans-heading">
+      <h2 class="heading" id="plans-heading">Pick your rhythm and bag count</h2>
+
+      <div class="work plans-stage">
+        <div class="rhythm-bar">
+          <div class="rhythm-toggle" role="group" aria-label="Delivery rhythm">
+            <button type="button" id="btn-2w" data-rhythm="Every 2 weeks" aria-pressed="true">Every 2 weeks</button>
+            <button type="button" id="btn-4w" data-rhythm="Every 4 weeks" aria-pressed="false">Every 4 weeks</button>
+          </div>
+          <p class="rhythm-note" id="rhythm-live" aria-live="polite">
+            Delivering <strong>every 2 weeks</strong> · Prices stay the same per delivery.
+          </p>
+        </div>
+
+        <div class="plans-grid">
+          <!-- Plan 1: One bag -->
+          <article class="plan-object plan-one" id="card-one" data-selected="false" aria-labelledby="plan-one-title">
+            <div class="plan-pic">
+              <svg viewBox="0 0 92 108" aria-hidden="true">
+                <ellipse cx="47" cy="100" rx="31" ry="5" fill="#211a15" opacity="0.18"/>
+                <path d="M68 20 L76 25 L75 96 L66 99 Z" fill="#a28f72"/>
+                <path d="M18 20 L68 20 L66 99 Q42 102 20 99 Z" fill="#d8c8ae"/>
+                <path d="M20 8 L66 8 L68 20 L18 20 Z" fill="#e8dcc8"/>
+                <rect x="25" y="34" width="36" height="52" rx="2" fill="#fffdf8"/>
+                <rect x="29" y="64" width="28" height="12" rx="1.5" fill="none" stroke="#a63b1c" stroke-width="1.4"/>
+              </svg>
+              <div class="plan-pic-copy">
+                <strong>One bag per delivery</strong>
+                Whatever we’re most excited about that Tuesday.
+              </div>
+            </div>
+
+            <div class="plan-head">
+              <h3 id="plan-one-title">One bag</h3>
+            </div>
+
+            <div class="plan-price">
+              <b>$19</b>
+              <span data-cadence-label>per delivery · every 2 weeks</span>
+            </div>
+
+            <dl class="plan-bars">
+              <dt>Bags</dt>
+              <div class="scale-track"><span class="scale-fill" style="width: 50%;"></span></div>
+              <dd>1 bag</dd>
+
+              <dt>Per bag</dt>
+              <div class="scale-track"><span class="scale-fill" style="width: 100%;"></span></div>
+              <dd>$19</dd>
+            </dl>
+
+            <button type="button" class="ts-button ts-button--ink plan-select-btn" data-plan="One bag" data-price="$19">
+              <span>Choose one bag</span>
+            </button>
+          </article>
+
+          <!-- Plan 2: Two bags (Focal point — larger, dark espresso surface, raised) -->
+          <article class="plan-object plan-two" id="card-two" data-selected="true" aria-labelledby="plan-two-title">
+            <div class="plan-pic">
+              <svg viewBox="0 0 154 114" aria-hidden="true">
+                <ellipse cx="48" cy="105" rx="31" ry="5" fill="#000" opacity="0.35"/>
+                <ellipse cx="106" cy="105" rx="31" ry="5" fill="#000" opacity="0.35"/>
+                <!-- Back bag -->
+                <g transform="translate(56 0)">
+                  <path d="M68 20 L76 25 L75 98 L66 101 Z" fill="#8b785c"/>
+                  <path d="M18 20 L68 20 L66 101 Q42 104 20 101 Z" fill="#cbb99c"/>
+                  <path d="M20 8 L66 8 L68 20 L18 20 Z" fill="#dfd2bc"/>
+                  <rect x="25" y="34" width="36" height="54" rx="2" fill="#f6f1e7"/>
+                  <rect x="29" y="65" width="28" height="12" rx="1.5" fill="none" stroke="#a63b1c" stroke-width="1.4"/>
+                </g>
+                <!-- Front bag -->
+                <g transform="translate(0 4)">
+                  <path d="M68 20 L76 25 L75 98 L66 101 Z" fill="#a28f72"/>
+                  <path d="M18 20 L68 20 L66 101 Q42 104 20 101 Z" fill="#e1d3bc"/>
+                  <path d="M20 8 L66 8 L68 20 L18 20 Z" fill="#efe4d2"/>
+                  <rect x="25" y="34" width="36" height="54" rx="2" fill="#fffdf8"/>
+                  <rect x="29" y="65" width="28" height="12" rx="1.5" fill="none" stroke="#a63b1c" stroke-width="1.4"/>
+                </g>
+              </svg>
+              <div class="plan-pic-copy">
+                <strong>Two bags per delivery</strong>
+                Two different coffees from Tuesday’s roast, shipped together.
+              </div>
+            </div>
+
+            <div class="plan-head">
+              <h3 id="plan-two-title">Two bags</h3>
+              <span class="plan-popular">Most popular</span>
+            </div>
+
+            <div class="plan-price">
+              <b>$36</b>
+              <span data-cadence-label>per delivery · every 2 weeks</span>
+            </div>
+
+            <dl class="plan-bars">
+              <dt>Bags</dt>
+              <div class="scale-track"><span class="scale-fill" style="width: 100%;"></span></div>
+              <dd>2 bags</dd>
+
+              <dt>Per bag</dt>
+              <div class="scale-track"><span class="scale-fill" style="width: 94.7%;"></span></div>
+              <dd>$18</dd>
+            </dl>
+
+            <button type="button" class="ts-button plan-select-btn" data-plan="Two bags" data-price="$36">
+              <span>Choose two bags</span>
+            </button>
+          </article>
+        </div>
+      </div>
+
+      <div class="action plans-terms-row">
+        <p>Shipping is free. Skip, pause, or cancel anytime.</p>
+        <p class="plans-selection-status" id="plans-status" aria-live="polite">
+          Selected: <strong>Two bags · $36 per delivery · Every 2 weeks</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 6: CONTEXT (piece-6) — Quote with staggered visual artifact
+         ================================================================= -->
+    <section class="piece-6" id="subscriber" aria-labelledby="quote-text">
+      <blockquote class="work quote-block" id="quote-text">
+        <p>The only subscription I’ve <span class="quote-mark-claim">never paused.</span></p>
+      </blockquote>
+
+      <div class="context quote-attribution">
+        <strong>Maya R.</strong>
+        <span>Subscriber since 2022</span>
+      </div>
+
+      <!-- Staggered print: visual continuous delivery stamp log (2022–2026) -->
+      <figure class="other roast-log-card" aria-label="Visual delivery log from 2022 through 2026 showing continuous unbroken Tuesday roast marks">
+        <div class="roast-log-head">
+          <strong>Maya R.</strong>
+          <span>Since 2022 · Unpaused</span>
+        </div>
+        <svg viewBox="0 0 280 156" role="img" aria-label="Five rows of steady terracotta stamp marks representing uninterrupted deliveries from 2022 to 2026">
+          <g font-family="Figtree, system-ui, sans-serif" font-size="11.5" fill="#594f45">
+            <text x="0" y="20">2022</text>
+            <text x="0" y="50">2023</text>
+            <text x="0" y="80">2024</text>
+            <text x="0" y="110">2025</text>
+            <text x="0" y="140">2026</text>
+          </g>
+          <!-- Continuous unbroken Tuesday roast marks -->
+          <g fill="#a63b1c">
+            <!-- 2022 -->
+            <rect x="44" y="10" width="12" height="12" rx="2.5" opacity="0.65"/>
+            <rect x="64" y="10" width="12" height="12" rx="2.5" opacity="0.8"/>
+            <rect x="84" y="10" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <rect x="104" y="10" width="12" height="12" rx="2.5" opacity="0.75"/>
+            <rect x="124" y="10" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="144" y="10" width="12" height="12" rx="2.5" opacity="0.85"/>
+            <rect x="164" y="10" width="12" height="12" rx="2.5" opacity="0.7"/>
+            <rect x="184" y="10" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="204" y="10" width="12" height="12" rx="2.5" opacity="0.8"/>
+            <rect x="224" y="10" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <rect x="244" y="10" width="12" height="12" rx="2.5" opacity="0.85"/>
+            <rect x="264" y="10" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <!-- 2023 -->
+            <rect x="44" y="40" width="12" height="12" rx="2.5" opacity="0.85"/>
+            <rect x="64" y="40" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <rect x="84" y="40" width="12" height="12" rx="2.5" opacity="0.75"/>
+            <rect x="104" y="40" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="124" y="40" width="12" height="12" rx="2.5" opacity="0.8"/>
+            <rect x="144" y="40" width="12" height="12" rx="2.5" opacity="0.7"/>
+            <rect x="164" y="40" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <rect x="184" y="40" width="12" height="12" rx="2.5" opacity="0.85"/>
+            <rect x="204" y="40" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="224" y="40" width="12" height="12" rx="2.5" opacity="0.75"/>
+            <rect x="244" y="40" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <rect x="264" y="40" width="12" height="12" rx="2.5" opacity="0.85"/>
+            <!-- 2024 -->
+            <rect x="44" y="70" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="64" y="70" width="12" height="12" rx="2.5" opacity="0.8"/>
+            <rect x="84" y="70" width="12" height="12" rx="2.5" opacity="0.85"/>
+            <rect x="104" y="70" width="12" height="12" rx="2.5" opacity="0.7"/>
+            <rect x="124" y="70" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <rect x="144" y="70" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="164" y="70" width="12" height="12" rx="2.5" opacity="0.8"/>
+            <rect x="184" y="70" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <rect x="204" y="70" width="12" height="12" rx="2.5" opacity="0.75"/>
+            <rect x="224" y="70" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="244" y="70" width="12" height="12" rx="2.5" opacity="0.85"/>
+            <rect x="264" y="70" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <!-- 2025 -->
+            <rect x="44" y="100" width="12" height="12" rx="2.5" opacity="0.8"/>
+            <rect x="64" y="100" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="84" y="100" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <rect x="104" y="100" width="12" height="12" rx="2.5" opacity="0.85"/>
+            <rect x="124" y="100" width="12" height="12" rx="2.5" opacity="0.75"/>
+            <rect x="144" y="100" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="164" y="100" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <rect x="184" y="100" width="12" height="12" rx="2.5" opacity="0.8"/>
+            <rect x="204" y="100" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="224" y="100" width="12" height="12" rx="2.5" opacity="0.85"/>
+            <rect x="244" y="100" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <rect x="264" y="100" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <!-- 2026 -->
+            <rect x="44" y="130" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <rect x="64" y="130" width="12" height="12" rx="2.5" opacity="0.85"/>
+            <rect x="84" y="130" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="104" y="130" width="12" height="12" rx="2.5" opacity="0.8"/>
+            <rect x="124" y="130" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="144" y="130" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <rect x="164" y="130" width="12" height="12" rx="2.5" opacity="0.85"/>
+            <rect x="184" y="130" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="204" y="130" width="12" height="12" rx="2.5" opacity="0.9"/>
+            <rect x="224" y="130" width="12" height="12" rx="2.5" opacity="0.85"/>
+            <rect x="244" y="130" width="12" height="12" rx="2.5" opacity="0.95"/>
+            <rect x="264" y="130" width="12" height="12" rx="2.5" opacity="1"/>
+          </g>
+        </svg>
+      </figure>
+    </section>
+
+    <!-- =================================================================
+         SECTION 7: CONTENTS (piece-7) — Compare across the page
+         ================================================================= -->
+    <section class="piece-7" id="roastery" aria-labelledby="roastery-heading">
+      <h2 class="heading" id="roastery-heading">Two people, one 12-kilo roaster</h2>
+
+      <div class="records ledger-wrap">
+        <dl class="roastery-facts">
+          <div>
+            <dt>Roasting since</dt>
+            <dd>2019</dd>
+          </div>
+          <div>
+            <dt>Team</dt>
+            <dd>Two people</dd>
+          </div>
+          <div>
+            <dt>Equipment</dt>
+            <dd>One 12-kilo roaster</dd>
+          </div>
+          <div>
+            <dt>Weekly output</dt>
+            <dd>About 40 pounds</dd>
+          </div>
+        </dl>
+
+        <div class="ledger-table-wrap">
+          <table class="ledger-table">
+            <caption class="sr-only">This week’s three coffees compared by origin, process, roast level, and tasting notes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Coffee</th>
+                <th scope="col">Process or blend</th>
+                <th scope="col">Roast level</th>
+                <th scope="col">Tasting notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Huila, Colombia</td>
+                <td>Washed</td>
+                <td class="roast-bar-cell">
+                  <div class="roast-bar-inline">
+                    <span class="roast-bar-swatch" aria-hidden="true"><span style="width: 56%; background: var(--roast-medium);"></span></span>
+                    <span>Medium</span>
+                  </div>
+                </td>
+                <td>Red apple, panela, cocoa</td>
+              </tr>
+              <tr>
+                <td>Guji, Ethiopia</td>
+                <td>Natural</td>
+                <td class="roast-bar-cell">
+                  <div class="roast-bar-inline">
+                    <span class="roast-bar-swatch" aria-hidden="true"><span style="width: 28%; background: var(--roast-light);"></span></span>
+                    <span>Light</span>
+                  </div>
+                </td>
+                <td>Blueberry, jasmine, lemon curd</td>
+              </tr>
+              <tr>
+                <td>Kettle Blend</td>
+                <td>Brazil and Guatemala</td>
+                <td class="roast-bar-cell">
+                  <div class="roast-bar-inline">
+                    <span class="roast-bar-swatch" aria-hidden="true"><span style="width: 84%; background: var(--roast-dark);"></span></span>
+                    <span>Medium-dark</span>
+                  </div>
+                </td>
+                <td>Hazelnut, milk chocolate, toffee</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 8: ORDER (piece-8) — Carry chosen plan & terms into next step
+         ================================================================= -->
+    <section class="piece-8" id="start" aria-labelledby="order-summary">
+      <div class="action order-action-stack">
+        <div class="order-summary-line" id="order-summary">Two bags · $36 per delivery</div>
+        <div class="order-summary-sub" id="order-cadence">Every 2 weeks · Roasted Tuesday, shipped Wednesday morning</div>
+        <button type="button" class="ts-button" id="start-sub-btn"><span>Start a subscription</span></button>
+        <p class="order-feedback" id="order-feedback" hidden role="status"></p>
+      </div>
+
+      <p class="context">
+        Shipping is free. Skip, pause, or cancel anytime. We send you whatever we’re most excited about from Tuesday’s roast, with the roast date stamped on the front of every bag.
+      </p>
+    </section>
+  </div>
+</main>
+
+<!-- ===================================================================
+     FOOTER (excluded from the 8-section count)
+     =================================================================== -->
+<footer class="site-footer" id="newsletter">
+  <div class="footer-brand">
+    <span class="ts-sign footer-wordmark">
+      <span class="ts-sign-name">Kettlewick Coffee</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 754.19 104" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false"><g fill="currentColor" fill-rule="evenodd"><g transform="matrix(1 0 0 1 2 1)"><g transform="translate(0 0)"><path d="M1 5L34 3L33 42L56 1L94 6L62 47L95 96L57 101L34 60L36 96L3 101Z"/></g><g transform="translate(87.39 0)"><path d="M30 67C31 81 45 84 50 73L79 75Q73 101 39 101Q1 101 1 63Q0 22 42 21Q83 20 80 67Z M30 53L52 52Q50 41 41 41Q31 41 30 53Z"/></g><g transform="translate(169.34 0)"><path d="M11 11L42 6L41 25L61 23L61 46L42 47L43 65Q43 75 51 75L62 71L63 93Q55 100 39 100Q12 99 12 77L12 51L2 52L1 29L11 27Z"/></g><g transform="translate(233.54 0)"><path d="M11 11L42 6L41 25L61 23L61 46L42 47L43 65Q43 75 51 75L62 71L63 93Q55 100 39 100Q12 99 12 77L12 51L2 52L1 29L11 27Z"/></g><g transform="translate(296.2 0)"><path d="M2 5L35 1L34 64Q34 78 48 73L49 97Q3 110 4 72Z"/></g><g transform="translate(346.7 0)"><path d="M30 67C31 81 45 84 50 73L79 75Q73 101 39 101Q1 101 1 63Q0 22 42 21Q83 20 80 67Z M30 53L52 52Q50 41 41 41Q31 41 30 53Z"/></g><g transform="translate(423.55 0)"><path d="M1 24L34 22L39 66L48 25L72 23L82 64L86 21L117 24L100 99L69 101L60 66L53 98L19 101Z"/></g><g transform="translate(542.12 0)"><path d="M2 35L35 31L37 98L3 100Q6 59 2 35Z M1 16Q1 1 19 1Q37 0 37 13Q37 27 19 28Q1 29 1 16Z"/></g><g transform="translate(581.33 0)"><path d="M78 53L50 56Q48 43 41 44Q31 44 31 61Q31 78 40 78Q48 79 50 65L79 69Q76 101 39 101Q0 100 1 61Q2 21 42 21Q75 21 78 53Z"/></g><g transform="translate(662.19 0)"><path d="M1 4L33 1L32 52L49 22L83 26L56 58L87 96L52 101L32 69L35 98L3 101Z"/></g></g></g></svg>
+    </span>
+    <p class="footer-meta">
+      <span>Kettlewick Coffee · Roasting since 2019</span>
+      <a href="#top">Instagram</a>
+      <a href="#start">Wholesale</a>
+    </p>
+  </div>
+
+  <form class="newsletter-form" id="newsletter-form" novalidate>
+    <label for="newsletter-email">Newsletter</label>
+    <div class="newsletter-row">
+      <input
+        type="email"
+        id="newsletter-email"
+        name="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        required
+      >
+      <button type="submit" class="ts-button ts-button--ink"><span>Subscribe</span></button>
+    </div>
+    <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite"></p>
+  </form>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  /* 1. Coffee specimen selector (Section 2) */
+  const coffees = {
+    huila: {
+      name: 'Huila, Colombia',
+      process: 'Washed',
+      sub: 'Washed · Medium roast',
+      notes1: 'Red apple, panela,',
+      notes2: 'cocoa',
+      band: '#864522',
+      pin: '50%'
+    },
+    guji: {
+      name: 'Guji, Ethiopia',
+      process: 'Natural',
+      sub: 'Natural · Light roast',
+      notes1: 'Blueberry, jasmine,',
+      notes2: 'lemon curd',
+      band: '#c2783c',
+      pin: '16%'
+    },
+    kettle: {
+      name: 'Kettle Blend',
+      process: 'Brazil and Guatemala',
+      sub: 'Brazil & Guatemala · Medium-dark',
+      notes1: 'Hazelnut, milk chocolate,',
+      notes2: 'toffee',
+      band: '#3d2318',
+      pin: '84%'
+    }
+  };
+
+  const coffeeButtons = document.querySelectorAll('.coffee-row[data-coffee]');
+  const stageName = document.getElementById('stage-name');
+  const stageProcess = document.getElementById('stage-process');
+  const roastPin = document.getElementById('roast-pin');
+  const svgBand = document.getElementById('svg-roast-band');
+  const svgTitle = document.getElementById('svg-coffee-title');
+  const svgSub = document.getElementById('svg-coffee-sub');
+  const svgNotes1 = document.getElementById('svg-coffee-notes-1');
+  const svgNotes2 = document.getElementById('svg-coffee-notes-2');
+
+  coffeeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const data = coffees[btn.dataset.coffee];
+      if (!data) return;
+      coffeeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      stageName.textContent = data.name;
+      stageProcess.textContent = data.process;
+      roastPin.style.left = data.pin;
+      svgBand.setAttribute('fill', data.band);
+      svgTitle.textContent = data.name;
+      svgSub.textContent = data.sub;
+      svgNotes1.textContent = data.notes1;
+      svgNotes2.textContent = data.notes2;
+    });
+  });
+
+  /* 2. Plan rhythm toggle + bag selection carry-through (Sections 5 & 8) */
+  let state = {
+    rhythm: 'Every 2 weeks',
+    plan: 'Two bags',
+    price: '$36'
+  };
+
+  const rhythmButtons = document.querySelectorAll('.rhythm-toggle button');
+  const rhythmLive = document.getElementById('rhythm-live');
+  const cadenceLabels = document.querySelectorAll('[data-cadence-label]');
+  const planButtons = document.querySelectorAll('.plan-select-btn');
+  const cardOne = document.getElementById('card-one');
+  const cardTwo = document.getElementById('card-two');
+  const plansStatus = document.getElementById('plans-status');
+  const orderSummary = document.getElementById('order-summary');
+  const orderCadence = document.getElementById('order-cadence');
+  const orderFeedback = document.getElementById('order-feedback');
+  const startSubBtn = document.getElementById('start-sub-btn');
+
+  function syncPlanUI() {
+    const lowerRhythm = state.rhythm.toLowerCase();
+    rhythmLive.innerHTML = 'Delivering <strong>' + lowerRhythm + '</strong> · Prices stay the same per delivery.';
+    cadenceLabels.forEach((el) => {
+      el.textContent = 'per delivery · ' + lowerRhythm;
+    });
+    cardOne.setAttribute('data-selected', String(state.plan === 'One bag'));
+    cardTwo.setAttribute('data-selected', String(state.plan === 'Two bags'));
+    plansStatus.innerHTML = 'Selected: <strong>' + state.plan + ' · ' + state.price + ' per delivery · ' + state.rhythm + '</strong>';
+    orderSummary.textContent = state.plan + ' · ' + state.price + ' per delivery';
+    orderCadence.textContent = state.rhythm + ' · Roasted Tuesday, shipped Wednesday morning';
+  }
+
+  rhythmButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.rhythm = btn.dataset.rhythm;
+      rhythmButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      syncPlanUI();
+      if (!orderFeedback.hidden) {
+        orderFeedback.textContent = 'Demo preview — ready to configure ' + state.plan + ' (' + state.price + ' per delivery, ' + state.rhythm.toLowerCase() + ', free shipping). No order has been placed.';
+      }
+    });
+  });
+
+  planButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.plan = btn.dataset.plan;
+      state.price = btn.dataset.price;
+      syncPlanUI();
+      const startSection = document.getElementById('start');
+      if (startSection) {
+        startSection.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      }
+    });
+  });
+
+  startSubBtn.addEventListener('click', () => {
+    orderFeedback.hidden = false;
+    orderFeedback.textContent = 'Demo preview — selected ' + state.plan + ' (' + state.price + ' per delivery, ' + state.rhythm.toLowerCase() + ', free shipping). Checkout is disabled in this demo.';
+  });
+
+  /* 3. Newsletter form validation & honest demo feedback */
+  const newsletterForm = document.getElementById('newsletter-form');
+  const newsletterEmail = document.getElementById('newsletter-email');
+  const newsletterStatus = document.getElementById('newsletter-status');
+
+  newsletterForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = newsletterEmail.value.trim();
+    if (!val || !newsletterEmail.checkValidity()) {
+      newsletterStatus.textContent = 'Enter an email address to preview newsletter signup.';
+      newsletterEmail.focus();
+      return;
+    }
+    newsletterStatus.textContent = 'Demo preview — no email was sent for ' + val + '.';
+    newsletterEmail.value = '';
+  });
+
+  /* 4. Taste Skill scroll-linked SVG draw transition (Section 3) */
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const drawRoot = document.querySelector('[data-taste-shift="draw"]');
+  if (drawRoot && !reduced.matches) {
+    const scene = drawRoot.querySelector('.ts-scene');
+    let raf = 0;
+    const updateDraw = () => {
+      raf = 0;
+      const rect = drawRoot.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const start = vh * 0.88;
+      const end = vh * 0.28;
+      const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
+      const eased = progress * progress * (3 - 2 * progress);
+      scene.style.setProperty('--shift-offset', String(1 - eased));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(updateDraw); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    updateDraw();
+  }
+})();
+</script>
+</body>
+</html>

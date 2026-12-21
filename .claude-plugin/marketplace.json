@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "taste-test",
+  "description": "Taste Test: compare a dozen AI design skills on one brief, side by side, with a blind mode.",
+  "owner": {
+    "name": "Dylan Tarre",
+    "url": "https://github.com/dylantarre"
+  },
+  "plugins": [
+    {
+      "name": "taste-test",
+      "description": "Routes a design brief to about 12 of 90 reviewed design skills, runs each in its own subagent on the newest Claude, GPT, or Gemini model, and builds a gallery with a blind mode for picking a direction.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Dylan Tarre",
+        "url": "https://github.com/dylantarre"
+      },
+      "category": "design",
+      "source": "./",
+      "homepage": "https://github.com/dylantarre/taste-test"
+    }
+  ]
+}

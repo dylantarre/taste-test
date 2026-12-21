@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.0.0 (2026-12-21)
+
+First public release.
+
+- 90 reviewed design skills from 86 repositories: 74 popular skills and 16 gems, covering pages, products, dashboards, slides, diagrams, logos, icons, posters, motion, and video.
+- `fetch.py` installs them from pinned upstream commits and verifies every file's SHA-256.
+- `compare.py route` picks about 12 skills per brief (best fits, modern skills, gems, and wildcards) and assigns each the model family it was written for, with an optional Jev classifier on OpenRouter.
+- `compare.py build` writes a gallery with designer notes, desktop and phone previews, picks, and a blind mode.
+- A live demo: 13 designs of one coffee-subscription landing page.

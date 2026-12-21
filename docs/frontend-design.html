@@ -1,0 +1,439 @@
+<!-- NOTE: Kettlewick’s two-person roastery needs to turn home brewers into subscribers, so a cup pedaling a parcel makes the short trip from Tuesday’s roast to Friday’s brew memorable. The print palette pairs ink #152D65 and butter #FFEB97 with poppy #EB482C, porcelain #FFFBEC and coffee #763D28, with Caprasimo for the chunky sign lettering and DM Sans for reading and controls. I compared [centered pitch / bag lineup] with [wordmark     navigation] [left-aligned pitch + action | cycling cup] [coffees / steps / plans] and dropped the interchangeable bag lineup to let the delivery promise lead. I skipped client confirmation for this single assigned entry and kept the forms local for the standalone demo. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlewick Coffee | Small-batch coffee subscription</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+:root{--ink:#152d65;--butter:#ffeb97;--poppy:#eb482c;--porcelain:#fffbec;--coffee:#763d28;--type:Caprasimo,Georgia,serif;--sans:"DM Sans","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color:var(--ink);background:var(--porcelain);font:500 18px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,blockquote,figure{margin:0}
+h1,h2,h3,blockquote,.brand,.price{font:400 1em/1 var(--type);letter-spacing:-.045em}
+a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.23em}
+button,input{font:inherit;color:inherit}
+button,a,label{cursor:pointer;touch-action:manipulation}
+button{border:none}
+a:hover{text-decoration-thickness:3px}
+a:focus-visible,button:focus-visible,input:focus-visible, label:has(input:focus-visible){outline:3px solid currentColor;outline-offset:5px}
+svg{display:block}
+.wrap{width:min(87.5%,1380px);margin-inline:auto}
+.top{background:var(--butter);position:relative;isolation:isolate}
+header{display:flex;align-items:center;justify-content:space-between;padding-block:35px 22px}
+.brand{font-size:clamp(29px,2.95vw,48px);text-decoration:none;letter-spacing:-.045em;display:inline-block;white-space:nowrap}
+.brand:hover{transform:rotate(-2deg)}
+nav{display:flex;align-items:center;gap:clamp(22px,3.2vw,60px);font-size:17px;font-weight:700}
+nav a{text-decoration:none}
+nav a:hover,footer a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.hero{display:flex;position:relative;align-items:center;min-height:clamp(660px,51.5vw,845px);padding-block:60px 90px}
+.pitch{position:relative;z-index:1;pointer-events:none}
+.pitch>*{pointer-events:auto;width:fit-content}
+.eyebrow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:clamp(16px,1.28vw,20px);margin-bottom:24px;letter-spacing:-.02em}
+.bean{width:27px;height:25px}
+h1{font-size:clamp(56px,5.27vw,83px);line-height:.985;letter-spacing:-.042em;margin-left:-.045em}
+h1 span{display:block}
+.intro{text-wrap:balance;max-width:25em;font-size:clamp(18px,1.42vw,23px);line-height:1.45;letter-spacing:-.016em;margin:26px 0 34px}
+.actions{display:flex;gap:clamp(20px,2.1vw,36px);align-items:center;font-size:clamp(16px,1.22vw,19px);font-weight:700;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--porcelain);padding:1.03em 1.65em;border-radius:99px;text-decoration:none;font-weight:700;letter-spacing:-.015em;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 4px 0 var(--poppy)}
+.btn:active{transform:translateY(0);box-shadow:none}
+.btn:focus-visible{outline-color:var(--poppy)}
+.art{position:absolute;width:54%;right:-3%;top:48.8%;transform:translateY(-50%);pointer-events:none}
+.art svg{width:100%;overflow:visible}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:32px;color:var(--porcelain)}
+.grain{position:absolute;inset:0;width:100%;height:100%;opacity:.13;pointer-events:none;mix-blend-mode:multiply}
+h2{font-size:clamp(42px,5vw,85px);line-height:1.05;text-align:center}
+.block{padding-block:92px 110px}
+.coffees{padding-top:73px}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:62px}
+.list article{text-align:center}
+h3{font-size:clamp(27px,2.5vw,45px);line-height:1.1}
+.bag{width:min(65%,212px);margin:0 auto 32px;overflow:visible;transform:rotate(-4deg)}
+article:nth-child(2) .bag{transform:rotate(3deg)}
+article:nth-child(3) .bag{transform:rotate(-2deg)}
+article p{margin-top:10px}
+article .roast{font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.roast svg{width:20px;height:20px}
+.steps{background:var(--ink);color:var(--porcelain)}
+.steps h2{color:var(--butter)}
+.steps ol{padding:0;list-style:none;counter-reset:step;margin-bottom:0}
+.steps li{counter-increment:step;font-size:clamp(19px,1.6vw,26px);line-height:1.4;letter-spacing:-.02em;text-align:center;max-width:15em;justify-self:center}
+.steps li:before{display:block;content:counter(step);font:400 2.7em/1 var(--type);margin-bottom:20px;color:var(--butter)}
+#plans{background:var(--butter);text-align:center}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.switch{display:inline-flex;margin:38px auto 50px;padding:4px;border:2px solid;border-radius:40px}
+.switch label{border-radius:40px;padding:12px 24px;font-weight:700}
+.switch label:hover{text-decoration:underline}
+.switch label:has(:checked){color:var(--porcelain);background:var(--ink)}
+.switch label:has(:focus-visible),.amount:has(:focus-visible){outline-color:var(--poppy)}
+.amounts{max-width:750px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.amount{position:relative;display:flex;flex-direction:column;align-items:center;padding:36px 12px 32px;border:2px solid var(--ink);border-radius:24px}
+.amount:has(:checked){background:var(--porcelain);box-shadow:0 5px 0 var(--ink)}
+.amount:hover .qty{text-decoration:underline}
+.qty{font-weight:800;font-size:22px;display:flex;align-items:center;gap:9px}
+.qty:before{content:'';width:14px;height:14px;border:2px solid;border-radius:50%}
+.amount:has(:checked) .qty:before{background:var(--ink);box-shadow:inset 0 0 0 3px var(--porcelain)}
+.price{font-size:68px;margin-block:14px 4px}
+.popular{position:absolute;top:0;transform:translateY(-50%) rotate(-3deg);background:var(--ink);color:var(--porcelain);border-radius:40px;padding:5px 16px;font-size:15px;font-weight:700}
+#plans .btn{margin:40px 0 20px}
+.summary{font-weight:700;margin-top:18px}
+blockquote,.steps li,#plans p{text-wrap:balance}
+blockquote{max-width:18em;font-size:clamp(39px,4.7vw,78px);line-height:1.09;text-align:center;margin:auto}
+figcaption{text-align:center;margin-top:26px}
+footer{background:var(--ink);color:var(--porcelain);padding-block:74px}
+.foot{display:flex;justify-content:space-between;gap:40px;align-items:flex-start}
+.foot p{margin:14px 0 26px}
+.foot a+a{margin-left:24px}
+form label{display:block;font-weight:700;margin-bottom:14px}
+.mail{display:flex;gap:10px}
+.mail input{width:270px;background:transparent;border:2px solid;border-radius:40px;padding:14px 22px;min-width:0}
+.mail input::placeholder{color:inherit;opacity:.85}
+.mail input:focus{outline:3px solid var(--butter);outline-offset:3px}
+.mail button{background:var(--butter);color:var(--ink)}
+output{display:block;margin-top:14px;font-size:16px}
+dialog{background:var(--porcelain);color:var(--ink);border:0;border-radius:24px;width:min(440px,90vw);padding:44px 30px;text-align:center}
+dialog::backdrop{background:rgb(21 45 101/.56)}
+dialog h2{font-size:39px}
+dialog p{margin:18px 0}
+@media(max-width:1100px){
+.hero{min-height:600px}
+.art{width:53%;right:-4%}
+h1{font-size:5.3vw}
+.intro{max-width:42vw}
+.actions{gap:18px;font-size:15px}
+.actions .btn{padding:16px 20px}
+.foot{flex-wrap:wrap}
+}
+@media(max-width:940px){
+header{padding:26px 0 18px}
+nav{gap:22px;font-size:15px}
+nav a:first-child{display:none}
+.hero{min-height:0;padding:52px 0 36px;flex-direction:column;align-items:center}
+.pitch{text-align:center}
+.pitch>*{margin-inline:auto}
+.eyebrow{justify-content:center;margin-bottom:16px}
+h1{font-size:clamp(46px,9.0vw,72px)}
+.intro{max-width:26em;margin-block:21px 24px}
+.actions{justify-content:center;gap:22px;font-size:16px}
+.art{position:static;transform:none;width:min(86%,510px);margin-top:14px}
+.list{grid-template-columns:1fr;gap:56px;margin-top:42px}
+.steps li:before{margin-bottom:12px}
+.bag{width:160px;margin-bottom:18px}
+.block{padding-block:65px 72px}
+.wave{height:16px}
+}
+@media(max-width:560px){
+.wrap{width:89%}
+header{padding:23px 0 8px}
+.brand{font-size:clamp(23px,6.2vw,32px)}
+nav a:nth-child(2){display:none}
+nav a:last-child{text-decoration:underline}
+.hero{padding:38px 0 24px}
+.eyebrow{font-size:14px;gap:6px}
+.bean{width:21px;height:20px}
+h1{font-size:9.85vw;line-height:1.02}
+h1 span{display:inline}
+h1 span:first-child{display:block}
+h1 span:last-child{white-space:nowrap}
+.intro{font-size:16px;line-height:1.42;margin:18px auto 20px;max-width:22em}
+.actions{flex-direction:column;gap:12px;font-size:15px}
+.actions .btn{padding:14px 28px;font-size:16px}
+.art{width:min(102%,400px);margin-top:21px}
+h2{font-size:39px}
+.switch{font-size:15px;margin-block:30px 40px}
+.switch label{padding:12px 14px}
+.amounts{gap:12px}
+.amount{padding:32px 4px 20px;font-size:15px;border-radius:18px}
+.qty{font-size:17px;gap:6px}
+article .roast{font-size:14px;gap:6px}
+.popular{font-size:13px;width:max-content;padding:4px 10px}
+.price{font-size:46px}
+#plans p,.foot{font-size:16px}
+.mail{width:89vw}
+.mail input{width:0;flex:1;padding-inline:14px}
+.mail .btn{padding:14px 16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body id="home">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="bean" viewBox="0 0 36 32">
+<path fill="currentColor" d="M2 21C2 10 15-1 26 2c3 .8 5 3 6 5-9-6-15 2-17 9C12 25 7 28 3 25l-1-4Zm2 6c7 3 12-2 16-12 3-7 9-10 13-5 5 13-17 28-29 17Z"/>
+</symbol>
+</defs></svg>
+<main><div class="top">
+<header class="wrap">
+<a class="brand" href="#home">Kettlewick Coffee</a>
+<nav aria-label="Main"><a href="#coffees">This week’s coffees</a><a href="#how">How it works</a><a href="#plans">Plans</a></nav>
+</header>
+<div class="wrap hero">
+<div class="pitch">
+<p class="eyebrow"><svg class="bean" aria-hidden="true"><use href="#bean"/></svg> Small-batch coffee subscription</p>
+<h1><span>Roasted Tuesday.</span> <span>In your cup</span> <span>by Friday.</span></h1>
+<p class="intro">We’re a two-person roastery. We roast about 40 pounds a week, ship it the next morning, and send you whatever we’re most excited about.</p>
+<div class="actions"><a href="#plans" class="btn">Start a subscription</a><a href="#coffees">See this week’s coffees</a></div>
+</div>
+<div class="art">
+<svg viewBox="0 0 720 680" role="img" aria-label="A smiling coffee cup in a cap and scarf pedals a bicycle with a parcel on the back." fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M0 0V6" stroke-width="2.3"/></pattern>
+<g id="wheel">
+<g stroke-width="2.5">
+<path id="spoke" d="M0-116 0 116M-116 0H116"/>
+<use href="#spoke" transform="rotate(15)"/><use href="#spoke" transform="rotate(30)"/><use href="#spoke" transform="rotate(45)"/><use href="#spoke" transform="rotate(60)"/><use href="#spoke" transform="rotate(75)"/>
+</g>
+<circle r="126" stroke-width="20"/>
+<circle r="117" stroke-width="6" stroke="var(--porcelain)"/>
+<circle r="113" stroke-width="3.5"/>
+<path d="M-124-26A127 127 0 0 1-20-125m13-1 9 0M52 115A126 126 0 0 0 120 40" stroke="var(--porcelain)" stroke-width="2.4"/>
+<circle r="12" fill="var(--porcelain)"/>
+<circle r="5" fill="currentColor"/>
+</g>
+<g id="dust"><path d="M0 0q18-2 42-1M59-2l6-1m-36-9 20-1" stroke-width="3.5"/></g>
+</defs>
+<!-- The two wheels and the ground -->
+<path d="M38 628Q88 618 312 622Q659 618 696 627Q630 639 355 637Q87 639 38 628Z" fill="currentColor" stroke="none"/>
+<path d="M112 643q54 3 119 0m14 1h25m208 0q39 2 95 0m-162-32 73-2M21 614l73-3" stroke-width="3.3"/>
+<use href="#wheel" x="177" y="492"/><use href="#wheel" x="563" y="492"/>
+<use href="#dust" x="0" y="393"/><use href="#dust" x="10" y="562"/><use href="#dust" x="413" y="596"/>
+<path d="M7 423l55-4M-11 458l38-3m8 0h11m-18 61 36-3M26 365l63-7" stroke-width="4"/>
+<!-- Far pedal and leg -->
+<path d="M354 496l61-35m-29 2 65-4" stroke-width="12"/>
+<path d="M353 285Q494 324 456 373l-55 44" stroke-width="30"/>
+<path d="m412 385 27 30-28 25-28-33Z" fill="var(--porcelain)"/>
+<path d="m401 395 25 28m-31-22 24 28" stroke-width="4" stroke="var(--poppy)"/>
+<path d="M386 400q12 16 27 20l6-10q21 5 37 12 26 14 10 31l-80 3q-15-2-15-14z" fill="var(--poppy)"/>
+<path d="M437 449q-1-24 17-28 24 4 17 30M372 443l98-5 0 13-93 6Z" fill="var(--porcelain)" stroke-width="4"/>
+<!-- Roadster frame -->
+<path d="M65 350h214L177 492 97 351m183-6 9-41" stroke-width="8"/>
+<path id="frame" d="M278 297 355 498 177 492 298 349 483 318 498 365 355 498M495 360l38 103q7 23 30 29" stroke-width="19"/>
+<use href="#frame" stroke="var(--poppy)" stroke-width="9"/>
+<path d="M302 342l176-29M364 495l124-116M504 371l27 76" stroke="var(--porcelain)" stroke-width="2.5"/>
+<path d="M458 342q38-83 96-34 18 16 14 47" stroke-width="3.5"/>
+<path d="M481 315l-14-43 55-13q49-11 42 22c-1 13-12 21-28 23" stroke-width="15"/>
+<path d="M481 315l-14-43 55-13q49-11 42 22c-1 13-12 21-28 23" stroke="var(--porcelain)" stroke-width="6"/>
+<path d="M498 264l-36 9M550 299l-20 6" stroke-width="20"/>
+<path d="M252 299q14-7 70-4l14 9q3 11-48 13-35 8-42-7Z" fill="currentColor"/>
+<path d="M259 309q12 4 44-2" stroke="var(--porcelain)" stroke-width="3"/>
+<path d="M179 469 355 459a38 38 0 1 1-3 76l-176-20a23 23 0 1 1 3-46Z" fill="var(--poppy)"/>
+<path d="M189 476 307 470m-44 9 25-1" stroke="var(--porcelain)" stroke-width="3"/>
+<path d="m213 508 108 10-11-13Z" fill="currentColor" stroke-width="2"/>
+<circle cx="177" cy="492" r="9" fill="var(--porcelain)"/>
+<circle cx="355" cy="497" r="28" fill="var(--porcelain)"/>
+<circle cx="355" cy="497" r="17" fill="currentColor"/>
+<path d="M355 497l-62 37m-25 3 56-3" stroke-width="12"/>
+<path d="M355 497l-58 34" stroke-width="4" stroke="var(--porcelain)"/>
+<circle cx="563" cy="492" r="8" fill="var(--porcelain)"/>
+<!-- Parcel tied to the rack -->
+<g transform="rotate(-3 140 290)">
+<path d="M47 246l35-19 143 3-30 19Z" fill="var(--porcelain)"/>
+<path d="M48 246l146 3 4 94-148-2Z" fill="var(--porcelain)"/>
+<path d="M194 249l31-19 4 94-31 19Z" fill="var(--poppy)"/>
+<path d="M194 249l31-19 4 94-31 19Z" fill="url(#hatch)"/>
+<path d="m71 247 32-19 3 2-26 18 2 94h-9Zm85 1 33-19h10l-33 20 4 94h-10Z" fill="var(--poppy)" stroke-width="3.5"/>
+<use href="#bean" x="95" y="273" width="48" height="42" stroke="none"/>
+<path d="M59 255v20m1 7v5m120 34v12" stroke-width="3"/>
+</g>
+<path d="M43 349q85-4 200-3" stroke-width="10"/>
+<path d="M-6 295l39-4m-50 31 54-3M8 263l22-2" stroke-width="4"/>
+<!-- Near leg with ribbed sock and sneaker -->
+<path d="M310 301q-49 33-61 69-7 24 27 100" stroke-width="33"/>
+<path d="M248 366q-4 14 3 34" stroke="var(--porcelain)" stroke-width="3"/>
+<path d="m242 430 40-16 19 60-41 13Z" fill="var(--porcelain)"/>
+<path d="m250 441 34-13m-31 22 34-13" stroke="var(--poppy)" stroke-width="5"/>
+<g transform="rotate(-6 294 499)">
+<path d="M247 481q15-15 45-17l10 18q7-19 14-17l11 21q46 5 42 32l-2 10-119-1q-9-7-1-46Z" fill="var(--poppy)"/>
+<path d="M332 518q0-23 12-27 27 6 25 28Z" fill="var(--porcelain)" stroke-width="4"/>
+<path d="M244 514q50 5 124 1 5 7-1 15-78 2-121-3Z" fill="var(--porcelain)" stroke-width="4"/>
+<path d="m309 484-7 11m18-9-6 10m16-7-5 8" stroke="var(--porcelain)" stroke-width="5"/>
+<circle cx="269" cy="491" r="10" fill="var(--porcelain)" stroke-width="3.5"/>
+</g>
+<!-- Scarf -->
+<path d="M274 245C203 215 196 134 116 162q31 6 36 22l-51 12q61 23 103 4l59 61Z" fill="var(--poppy)"/>
+<path d="M246 236q-40-42-88-19-43 18-87-1 15 23 58 22l-38 12q40 10 83-8 33-15 66 7Z" fill="var(--poppy)"/>
+<path d="M132 196q24 6 54-5m-51 42q20-1 39-10" stroke-width="3.5" stroke="var(--porcelain)"/>
+<path d="M55 187l42-5m-35 22 14-1M47 165l46-6m24-22 64-5" stroke-width="4"/>
+<!-- Cup, handle and coffee -->
+<g transform="rotate(-8 330 205)">
+<path d="M251 162c-49-62-115 50-17 84l44 6-6-28c-100 0-55-80-20-29Z" fill="var(--porcelain)" stroke-width="7"/>
+<path d="M206 214q14 21 43 22l10 10q-49-8-53-32Z" fill="currentColor" stroke-width="3"/>
+<path d="M231 131q-2 143 66 173 24 12 85 2 54-10 71-173Z" fill="var(--porcelain)" stroke-width="7"/>
+<path d="M240 152q10 132 75 149l-12-58q-35-19-42-84Z" fill="url(#hatch)" stroke="none"/>
+<path d="M244 164q14 106 50 121-42-45-38-117Z" fill="currentColor" stroke-width="2"/>
+<ellipse cx="342" cy="130" rx="111" ry="27" fill="var(--porcelain)" stroke-width="7"/>
+<path d="M249 137Q259 120 328 120q87 0 109 18-31 17-97 17-65 0-91-18Z" fill="var(--coffee)" stroke-width="4"/>
+<path d="M347 130q42-3 60 4m-72-3-9 1" stroke="var(--porcelain)" stroke-width="3.5"/>
+<!-- Expression -->
+<path d="M350 181q8-12 20-8m31-1q11-7 19 7" stroke-width="6"/>
+<g fill="currentColor" stroke="none">
+<ellipse cx="367" cy="204" rx="10" ry="20"/><ellipse cx="411" cy="201" rx="9" ry="19"/>
+<path d="M355 198l13 5-13 4m46-13 12 6-13 3" fill="var(--porcelain)"/>
+</g>
+<path d="M344 229q30 16 67-1-8 29-33 30-23-2-34-29Z" fill="currentColor"/>
+<path d="M366 251q8-12 26-5-9 14-26 5Z" fill="var(--poppy)" stroke="none"/>
+<path d="M339 232q1-7 9-8" stroke-width="4"/>
+<path d="m323 213-6 9m15-8-6 10m14-8-5 8m88-10-4 6m11-5-3 5" stroke="var(--poppy)" stroke-width="3.5"/>
+</g>
+<!-- Steam and delivery cap -->
+<path d="M390 81C362 53 422 51 404 12q26 26-1 44-18 14-13 25Zm35 9q-12-14 8-28 11-8 13-20 13 18-8 32-9 6-13 16Z" fill="var(--porcelain)" stroke="none"/>
+<g transform="rotate(-12 283 112)">
+<path d="M187 101q-9-89 98-87 66 1 72 85Z" fill="var(--poppy)" stroke-width="7"/>
+<path d="M188 101q-5-64 62-81-50 38-32 85Z" fill="currentColor"/>
+<path d="M252 94q2-63 40-77" stroke-width="4"/>
+<path d="M273 12q3-16 24-5l1 9Z" fill="currentColor"/>
+<path d="M185 96q76-13 173-5l44 13q-31 19-103 8l-108 7Z" fill="currentColor"/>
+<path d="M194 101q96-11 161-5l24 6q-88-3-182 7Z" fill="var(--poppy)" stroke="none"/>
+<path d="M290 42h20v6l-4 2-1 12 14-12-4-2v-6h18v6l-5 1-11 12 12 15 5 1v6h-22v-6l4-1-9-12-2 2v10l4 1v6h-21v-6l5-1 2-26-5-2Z" fill="var(--porcelain)" stroke="none"/>
+</g>
+<!-- Bell, arms and gloves -->
+<path d="M503 239q-16-11-6-23 12-14 29 6Z" fill="var(--poppy)" stroke-width="4"/>
+<path d="M499 239l32-18m-17 13 6 9" stroke-width="5"/>
+<path d="M509 195l5-17m16 28 13-16m1 28 20-7" stroke-width="4.5"/>
+<path d="M423 240q10 13 46 12" stroke-width="22"/>
+<path d="M463 265q-10-16-4-28t25-6q17-1 18 18l-3 13-12 6q-8-22-24-3Z" fill="var(--porcelain)"/>
+<path d="M473 232q11 3 12 16m2-16q9 4 9 12" stroke-width="3.5"/>
+<path d="M284 233C303 332 426 327 495 282" stroke-width="29"/>
+<path d="M291 253q8 17 25 31" stroke="var(--porcelain)" stroke-width="3.5"/>
+<path d="M478 274q-6 8 10 27 11 12 20 6l5-12q22 2 29-17 6-15-6-28-11-11-32-5-24-12-26 7 0 8 13 14Z" fill="var(--porcelain)"/>
+<path d="M485 270q19-4 27 27m-8-51q14 7 14 19m-1-22q12 5 14 18m-43 10q7-5 13-4" stroke-width="4"/>
+</svg>
+</div>
+</div>
+<svg class="grain" aria-hidden="true"><filter id="paper"><feTurbulence baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#paper)"/></svg>
+<svg aria-hidden="true" class="wave" preserveAspectRatio="none" viewBox="0 0 1440 32"><path fill="currentColor" d="M0 15Q60-8 120 15T240 15T360 15T480 15T600 15T720 15T840 15T960 15T1080 15T1200 15T1320 15T1440 15V32H0Z"/></svg>
+</div>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="pouch" viewBox="0 0 200 234">
+<g stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path fill="var(--ink)" d="M15 219q89-8 178 1-24 8-168 5Z"/>
+<path d="M37 13h136l-3 35 16 153-21 17H20l18-170Z"/>
+<path fill="url(#hatch)" d="m170 48 16 153-21 17-5-163Z"/>
+<path fill="none" d="m38 48 132-1 2-13-135 1m124 14 4 169m-137-8 10-13m118 10-10-13M45 56l-3 20"/>
+<path fill="var(--porcelain)" d="M52 77q44-4 91-2l2 99-105 1Z"/>
+<path fill="none" stroke-width="2.5" d="M48 23h105m-64 81q-7-9 4-16m10 17q-5-7 3-12M65 149q30 6 56 0"/>
+<path fill="var(--butter)" d="M111 117q19-10 17 5t-20 14Zm-43-3q2 36 25 35t25-35Z"/>
+<ellipse fill="var(--coffee)" cx="93" cy="114" rx="25" ry="4"/>
+<path d="M85 126v2m16-2v2m-12 6q5 6 11 0m-20 28h27" fill="none" stroke-width="3"/>
+</g>
+</symbol>
+</defs>
+</svg>
+<section class="wrap block coffees" id="coffees">
+<h2>This week’s coffees</h2>
+<div class="list">
+<article>
+<svg class="bag" viewBox="0 0 200 234" aria-hidden="true" fill="var(--poppy)"><use href="#pouch"/></svg>
+<h3>Huila, Colombia</h3>
+<p>Red apple, panela, cocoa</p>
+<p class="roast">Washed <svg aria-hidden="true"><use href="#bean"/></svg> Medium roast</p>
+</article>
+<article>
+<svg class="bag" viewBox="0 0 200 234" aria-hidden="true" fill="var(--butter)"><use href="#pouch"/></svg>
+<h3>Guji, Ethiopia</h3>
+<p>Blueberry, jasmine, lemon curd</p>
+<p class="roast">Natural <svg aria-hidden="true"><use href="#bean"/></svg> Light roast</p>
+</article>
+<article>
+<svg class="bag" viewBox="0 0 200 234" aria-hidden="true" fill="var(--porcelain)"><use href="#pouch"/></svg>
+<h3>Kettle Blend</h3>
+<p>Hazelnut, milk chocolate, toffee</p>
+<p class="roast">Brazil and Guatemala <svg aria-hidden="true"><use href="#bean"/></svg> Medium-dark roast</p>
+</article>
+</div>
+</section>
+<section id="how" class="steps block">
+<div class="wrap">
+<h2>How it works</h2>
+<ol class="list">
+<li>Pick your rhythm. Every 2 weeks or every 4 weeks.</li>
+<li>We roast on Tuesday and ship Wednesday morning.</li>
+<li>Brew within three weeks. Every bag has its roast date on the front.</li>
+</ol>
+</div>
+</section>
+<section id="plans" class="block">
+<div class="wrap">
+<h2>Pick your rhythm</h2>
+<fieldset class="switch">
+<legend class="visually-hidden">Delivery frequency</legend>
+<label><input class="visually-hidden" type="radio" name="interval" value="2" checked>Every 2 weeks</label>
+<label><input class="visually-hidden" type="radio" name="interval" value="4">Every 4 weeks</label>
+</fieldset>
+<fieldset class="amounts">
+<legend class="visually-hidden">Bags per delivery</legend>
+<label class="amount">
+<input class="visually-hidden" type="radio" name="bags" value="One bag">
+<span class="qty">One bag</span>
+<span class="price">$19</span>per delivery
+</label>
+<label class="amount">
+<input class="visually-hidden" type="radio" name="bags" value="Two bags" checked>
+<span class="popular">Most popular</span>
+<span class="qty">Two bags</span>
+<span class="price">$36</span>per delivery
+</label>
+</fieldset>
+<button class="btn" id="start" type="button" aria-haspopup="dialog">Start a subscription</button>
+<p>Shipping is free. Skip, pause, or cancel anytime.</p>
+</div>
+</section>
+<figure class="wrap block">
+<blockquote>“The only subscription I’ve never paused.”</blockquote>
+<figcaption>Maya R., subscriber since 2022</figcaption>
+</figure>
+</main>
+<footer>
+<div class="wrap foot">
+<div>
+<a class="brand" href="#home">Kettlewick Coffee</a>
+<p>Roasting since 2019<br>Two people, one 12-kilo roaster.</p>
+<div><a href="#demo" data-demo>Instagram</a><a href="#demo" data-demo>Wholesale</a></div>
+</div>
+<form id="newsletter">
+<label for="email">Newsletter</label>
+<div class="mail">
+<input id="email" name="email" type="email" autocomplete="email" required placeholder="Email address">
+<button class="btn" type="submit">Subscribe</button>
+</div>
+<output aria-live="polite"></output>
+</form>
+</div>
+</footer>
+<dialog id="demo" aria-labelledby="dialog-title">
+<h2 id="dialog-title"></h2>
+<p class="summary"></p>
+<p class="notice"></p>
+<form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+<script>
+const dialog = document.querySelector('dialog');
+function showDemo(title, details, message) {
+  dialog.querySelector('h2').textContent = title;
+  dialog.querySelector('.summary').textContent = details;
+  dialog.querySelector('.notice').textContent = message;
+  dialog.showModal();
+}
+document.querySelector('#start').addEventListener('click', () => {
+  const bags = document.querySelector('[name=bags]:checked');
+  const price = bags.closest('label').querySelector('.price').textContent;
+  const interval = document.querySelector('[name=interval]:checked').value;
+  showDemo('Your subscription', bags.value + ' every ' + interval + ' weeks, ' + price + ' per delivery.', 'This is a demo. No order has been placed.');
+});
+document.querySelector('#newsletter').addEventListener('submit', event => {
+  event.preventDefault();
+  event.currentTarget.querySelector('output').textContent = 'Demo only. Your email wasn’t saved.';
+});
+document.querySelectorAll('[data-demo]').forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  showDemo(link.textContent, '', 'This is a demo for a fictional roastery.');
+}));
+</script>
+</body>
+</html>

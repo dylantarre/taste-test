@@ -1,0 +1,479 @@
+<!-- NOTE: This option applies the Basecamp DESIGN.md from the awesome-design-md collection, chosen because its memo-like plainness suits a two-person roastery that sells on honesty, and because it needs no photography. It puts the delivery promise first: the roasting week is drawn on a stacked paper sheet with that system's date badges and dotted route, one blue is used only for actions, and the yellow marker is spent only on the customer's words. Three departures: the headline is set larger than the file's 42px display step so it survives as a thumbnail, small text on the red and orange signals is adjusted for contrast, and a coffee brown appears on beans and brewed coffee only. Skipped: the file's dark mode (so the page always matches its thumbnail), its npx lint step, and Graphik, Monaspace and Berkeley Mono, which are replaced by its suggested Inter and IBM Plex Mono. Other systems considered: PlanetScale's plain-text manual and Figma's color blocks. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlewick Coffee: small-batch coffee subscription</title>
+<meta name="description" content="Roasted Tuesday. In your cup by Friday. A coffee subscription from a two-person roastery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#2377d2; --primary-down:#1a5fab; --on-primary:#fff;
+  --highlight:#ffdc74; --orange:#ff5229; --red:#c8452f;
+  --mint:#f5faf6; --lilac:#fcf7ff; --peach:#fff9f5; --sky:#f5f9ff; --rose:#fef3f3;
+  --surface:#fff; --surface-tint:#f4f5f5; --selected:#eff5fc; --off-white:#e1e5e8; --hairline:#eaebec;
+  --ink:#29353c; --ink-muted:#5e686d; --ink-deepest:#0b151b;
+  --roast-light:#b07a45; --roast-medium:#7f4e2b; --roast-dark:#54321e; --raw:#d8cdb2;
+  --gutter:clamp(1.25rem,6.35vw,9rem);
+  --section:clamp(6rem,11vw,14rem);
+  --ring:inset 0 0 0 1px rgba(0,0,0,.065);
+  --ramp4:0 .15em .3em -.05em rgba(0,0,0,.04),0 .4em .7em -.15em rgba(0,0,0,.04),0 .9em 1.5em -.4em rgba(0,0,0,.04),0 1.8em 2.8em -.8em rgba(0,0,0,.04),0 3.2em 5em -1.6em rgba(0,0,0,.04);
+  --ramp10:0 .1em .2em -.05em rgba(0,0,0,.1),0 .25em .5em -.12em rgba(0,0,0,.1),0 .5em .9em -.25em rgba(0,0,0,.1),0 .9em 1.5em -.5em rgba(0,0,0,.1),0 1.5em 2.4em -.9em rgba(0,0,0,.1);
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:max(100%,1.0582vw);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--peach);color:var(--ink);font:400 1rem/1.5 Inter,sans-serif;letter-spacing:-.018em;transition:background-color .7s ease;overflow-x:hidden}
+body[data-paper=rose]{background:var(--rose)}
+body[data-paper=mint]{background:var(--mint)}
+body[data-paper=sky]{background:var(--sky)}
+body[data-paper=lilac]{background:var(--lilac)}
+svg{display:block}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+button,input{font:inherit;letter-spacing:inherit;color:inherit}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+h2{font-size:max(1.875rem,2.6455vw);line-height:1.15;letter-spacing:-.0275em}
+strong{font-weight:600}
+.wrap{padding-inline:var(--gutter)}
+section{scroll-margin-top:2rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* links and buttons */
+a{color:var(--primary);text-decoration:underline;text-decoration-thickness:max(1px,.07em);text-underline-offset:.14em}
+a:hover{text-decoration-thickness:max(2px,.14em)}
+a.ink{color:var(--ink);font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:.2em}
+.btn{display:inline-flex;align-items:center;gap:.7em;background:var(--primary);color:var(--on-primary);font-weight:500;font-size:1.125rem;line-height:1.5;letter-spacing:-.0188em;min-height:3.25rem;padding:.6em 1.25em .6em 1em;border:0;border-radius:.5em;box-shadow:var(--ramp10);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,transform .15s}
+.btn:hover{background:var(--primary-down);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{border-radius:.5em}
+.btn svg{width:1.35em;height:1.35em;flex:none}
+
+/* nav */
+.nav{height:4.75rem;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:600;font-size:1.19rem;letter-spacing:-.025em;color:var(--ink);text-decoration:none}
+.brand svg{width:2.1rem;height:2.1rem}
+.nav p{color:var(--ink-muted);font-weight:500;font-size:.9375rem}
+
+/* hero */
+.hero-top{display:grid;grid-template-columns:1.62fr 1fr;column-gap:3.5rem;align-items:end;padding-top:1.5rem}
+.eyebrow{font-weight:600;font-size:1rem;margin-bottom:.8rem;color:var(--ink-muted)}
+h1{font-size:max(2.45rem,5.05vw);line-height:1.06;letter-spacing:-.036em}
+h1 span{display:block}
+.hero-copy p{font-size:1.0625rem;line-height:1.5;text-wrap:pretty}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.5rem;margin-top:1.15rem}
+
+/* date badge */
+.badge{display:inline-block;flex:none;width:3.6rem;border-radius:.5rem;background:var(--surface);overflow:hidden;text-align:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),var(--ramp4);position:relative}
+.badge b{display:block;background:var(--red);color:#fff;font-weight:600;font-size:.8125rem;line-height:1;padding:.4em 0;letter-spacing:-.011em}
+.badge i{display:block;font-style:normal;font-size:1.65rem;line-height:1;padding:.36em 0 .4em;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* week sheet with paper stack */
+.sheet{position:relative;background:var(--surface);border-radius:.8rem;box-shadow:var(--ring),var(--ramp4);padding:1.6rem 2.25rem 1.5rem;isolation:isolate}
+.stack{position:relative;margin-top:2.5rem;isolation:isolate}
+.stack::before,.stack::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--surface);border-radius:.8rem;box-shadow:var(--ring),var(--ramp4)}
+.stack::before{transform:translate(.55rem,.6rem) rotate(.35deg)}
+.stack::after{transform:translate(-.35rem,.35rem) rotate(-.3deg)}
+.week{display:grid;grid-template-columns:340fr 230fr 208fr 408fr}
+.week li{display:flex;gap:.8rem;align-items:center;line-height:1.35}
+.week li>.say{font-size:1.0625rem}
+.week .say strong{display:block}
+.week .mini{display:none}
+.scene{width:100%;height:auto;margin-top:-.4rem}
+.quote{position:absolute;right:1.1rem;bottom:4.1rem;width:18.6%}
+.quote p{font-size:max(1.5rem,1.9vw);line-height:1.34;letter-spacing:-.027em;font-weight:400}
+mark{background:var(--highlight);color:var(--ink);font-weight:600;padding:.04em .16em;margin-inline:-.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.quote footer{font-family:var(--mono);letter-spacing:0;font-size:.8125rem;line-height:1.5;margin-top:.8rem}
+.quote footer b{display:block;font-weight:500;text-transform:uppercase}
+
+/* scene drawing */
+.k{fill:none;stroke:var(--ink);stroke-width:var(--sw,3);stroke-linecap:round;stroke-linejoin:round}
+.w{fill:#fff}.t{fill:var(--off-white)}.tt{fill:var(--surface-tint)}.i{fill:var(--ink)}.ro{fill:var(--roast-medium)}.rd{fill:var(--roast-dark)}
+@keyframes steam{50%{transform:translateY(-5px) scaleX(.86)}}
+.steam{transform-box:fill-box;transform-origin:50% 100%;animation:steam 3.4s ease-in-out infinite}
+
+/* coffees */
+.coffees{padding-top:var(--section)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:4.5rem;margin-top:3rem}
+.bag{position:relative;aspect-ratio:300/342;margin-inline:-4%}
+.bag>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1.1rem 1rem rgba(0,0,0,.07))}
+.face{position:absolute;inset:23% 14.5% 7.5% 15.5%;display:flex;flex-direction:column}
+.face .top{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
+.face h3{font-size:max(1.65rem,2.3vw);line-height:1.08;letter-spacing:-.033em}
+.face h3 small{display:block;font-size:.6em;font-weight:400;letter-spacing:-.02em;line-height:1.3;margin-top:.25em}
+.stamp{text-align:center;flex:none}
+.stamp .badge{width:3.3rem;display:block}
+.stamp .badge i{font-size:1.5rem}
+.notes{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;text-align:center;font-weight:500;font-size:.875rem;line-height:1.25;letter-spacing:-.011em}
+.notes svg{fill:#fff;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;width:100%;max-width:5.4rem;margin:0 auto .3rem;height:auto}
+.spec{margin-top:1.1rem;font-size:1.0625rem;line-height:1.5}
+.spec span{display:flex;align-items:center;gap:.5rem}
+.spec svg{width:1.6rem;height:1.2rem;flex:none}
+
+/* how: heading left, prose right */
+.how{padding-top:var(--section);display:grid;grid-template-columns:1fr 1.62fr;column-gap:3.5rem}
+.how>div p{margin-top:1rem;max-width:20rem;font-size:1.0625rem}
+.steps{display:grid;gap:2.9rem}
+.steps li{display:grid;grid-template-columns:8.6rem 1fr;gap:1.75rem;align-items:center}
+.steps .pair{display:flex;gap:.6rem}
+.steps .badge{width:4rem}
+.steps .badge i{font-size:1.5rem;padding:.42em 0 .5em}
+.steps p{font-size:max(1.1875rem,1.52vw);line-height:1.42;letter-spacing:-.022em;max-width:34rem;text-wrap:pretty}
+
+/* plans: one sheet, list left + panel right */
+.plans{padding-top:var(--section)}
+.plans header{text-align:center}
+.plans header p{margin-top:.7rem;font-size:1.0625rem}
+.picker{max-width:66rem;margin:2.6rem auto 0;display:grid;grid-template-columns:1.12fr 1fr;border-radius:.8rem;box-shadow:var(--ramp4)}
+.list{background:var(--surface);border-radius:.8rem 0 0 .8rem;box-shadow:var(--ring);padding:2.25rem}
+.list legend{font-weight:600;font-size:1.19rem;letter-spacing:-.024em;margin-bottom:.8rem}
+.list fieldset+fieldset{margin-top:2.1rem}
+.toggle{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-tint);border-radius:.6rem;padding:.3rem;box-shadow:var(--ring)}
+.toggle label{position:relative;text-align:center;font-weight:500;padding:.68rem .4rem;border-radius:.45rem;cursor:pointer;transition:background-color .15s}
+.toggle input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.toggle label:hover{background:rgba(255,255,255,.75)}
+.toggle label:has(:checked){background:var(--surface);font-weight:600;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),0 .1em .3em rgba(0,0,0,.09)}
+.toggle label:has(:focus-visible),.row:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.row{position:relative;display:flex;align-items:center;gap:.7rem;padding:1.05rem 1.1rem 1.05rem 2.9rem;border-radius:.5rem;cursor:pointer;box-shadow:inset 0 0 0 1px transparent;transition:background-color .15s}
+.row+.row{margin-top:.35rem}
+.row:hover{background:var(--surface-tint)}
+.row:has(:checked){background:var(--selected);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+.row input{position:absolute;left:1.05rem;top:50%;width:1.15rem;height:1.15rem;margin-top:-.575rem;accent-color:var(--primary);cursor:pointer}
+.row input:focus-visible,.toggle input:focus-visible{outline:none}
+.row .n{font-weight:600;font-size:1.19rem;letter-spacing:-.022em}
+.row .p{margin-left:auto;white-space:nowrap}
+.row .p strong{font-size:1.19rem}
+.flag{background:var(--orange);color:var(--ink-deepest);font-weight:500;font-size:.8125rem;line-height:1.5;letter-spacing:-.011em;border-radius:.2em;padding:.02em .4em;white-space:nowrap}
+.panel{background:var(--off-white);border-radius:0 .8rem .8rem 0;padding:2.25rem;display:flex;flex-direction:column}
+.sum{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.sum .price{font-size:max(3rem,4vw);font-weight:600;letter-spacing:-.045em;line-height:1}
+.sum p span{display:block;margin-top:.55rem;font-size:1.0625rem}
+.sum>svg{--sw:6;width:8.4rem;height:auto;margin-block:-.25rem}
+.two{transition:opacity .2s,transform .25s}
+.one-bag .two{opacity:0;transform:translateX(24px)}
+.cal{margin-top:1.7rem}
+.cal h3{font-size:.9375rem;letter-spacing:-.015em;margin-bottom:.6rem}
+.cal ol{display:grid;grid-template-columns:repeat(8,1fr);gap:.35rem}
+.cal li{border-radius:.35rem;text-align:center;overflow:hidden;color:var(--ink-muted);transition:background-color .2s}
+.cal li b{display:block;height:.7rem;transition:background-color .2s}
+.cal li i{display:block;font-style:normal;font-size:1.0625rem;line-height:1;padding:.5em 0 .6em;font-variant-numeric:tabular-nums}
+.cal li.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.cal li.on b{background:var(--red)}
+.cal li.on i{font-weight:600}
+.panel .btn{margin-top:auto;justify-content:center;width:100%}
+.panel .gap{height:1.8rem}
+.said{font-size:.9375rem;margin-top:.8rem;min-height:1.5em}
+
+/* footer */
+.foot{padding-block:var(--section) 5.7rem;display:grid;grid-template-columns:1.25fr 1fr;gap:3.5rem;align-items:end}
+.foot>*{min-width:0}
+.mesh{margin-bottom:.5rem;font-size:1.125rem;font-weight:600;line-height:1.75;letter-spacing:-.022em}
+.mesh span{font-weight:400}
+.news{position:relative}
+.news .said{position:absolute;top:100%}
+.news label{display:block;font-weight:600;font-size:1.19rem;letter-spacing:-.022em;margin-bottom:.7rem}
+.news div{display:flex;gap:.6rem}
+.news input{flex:1;min-width:0;background:var(--surface);border:0;border-radius:.5rem;box-shadow:inset 0 0 0 1px rgba(41,53,60,.5),var(--ramp4);padding:0 1rem;min-height:3.25rem;font-size:1.0625rem;transition:box-shadow .15s,background-color .15s}
+.news input::placeholder{color:var(--ink-muted);opacity:1}
+.news input:hover{box-shadow:inset 0 0 0 1px var(--ink),var(--ramp4)}
+.news input:focus{outline:none;background:var(--selected);box-shadow:inset 0 0 0 2px var(--primary),0 0 0 4px rgba(35,119,210,.22)}
+.news .btn{padding-inline:1.25em}
+
+@media (max-width:64em){
+  .trio{gap:1.6rem}
+  .bag{aspect-ratio:300/500}
+  .face h3{font-size:1.4rem}
+  .face .top{gap:.3rem}
+  .stamp .badge{width:2.8rem}
+  .row{flex-wrap:wrap;column-gap:.6rem;row-gap:.1rem}
+  .row .n{white-space:nowrap}
+  .row .p{margin-left:0;flex-basis:100%}
+  .face{inset:22% 13% 6% 13%}
+  .notes{font-size:.75rem;gap:.2rem}
+  .hero-top{column-gap:2rem}
+  .quote p{font-size:1.15rem}
+  .quote{bottom:3rem}
+  .week li{flex-direction:column;align-items:flex-start}
+  .foot{gap:2rem}
+}
+@media (max-width:48em){
+  .nav{height:4rem}
+  .nav p{font-size:.8125rem}
+  .hero-top,.how,.foot,.picker{grid-template-columns:minmax(0,1fr)}
+  .hero-top{row-gap:1.1rem;padding-top:.75rem}
+  .eyebrow{margin-bottom:.55rem}
+  .acts{margin-top:1.4rem}
+  .sheet{padding:1.4rem 1.25rem 1.7rem}
+  .scene{display:none}
+  .week{grid-template-columns:1fr;gap:1.6rem}
+  .week li{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:center}
+  .week .mini{display:block;grid-column:1/-1;width:100%;height:auto;overflow:hidden}
+  .quote{position:static;width:auto;margin-top:1.3rem}
+  .quote p{font-size:1.6rem}
+  .trio{grid-template-columns:1fr;gap:3.4rem;margin-top:2rem}
+  .bag{max-width:21rem;margin-inline:auto;aspect-ratio:300/342}
+  .face h3{font-size:1.65rem}
+  .stamp .badge{width:3.3rem}
+  .face{inset:23% 14.5% 7.5% 15.5%}
+  .notes{font-size:.875rem;gap:.4rem}
+  .how{row-gap:2.4rem}
+  .steps{gap:2.4rem}
+  .steps li{grid-template-columns:1fr;gap:.9rem}
+  .list{border-radius:.8rem .8rem 0 0;padding:1.4rem 1.1rem}
+  .panel{border-radius:0 0 .8rem .8rem;padding:1.6rem 1.25rem}
+  .row{padding-left:2.7rem;padding-right:.8rem}
+  .foot{gap:3rem;padding-bottom:3.5rem}
+  .foot .mesh{order:2}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="bean" viewBox="-9 -7 18 14" overflow="visible"><ellipse rx="8" ry="5.6" fill="currentColor"/><path d="M-7 .8C-3-2.6 2 3 7-.8" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="bagicon" viewBox="0 0 24 24"><path d="M6 7.5h12l1.2 12a1.5 1.5 0 0 1-1.5 1.7H6.3a1.5 1.5 0 0 1-1.5-1.7zM6.5 7.5V3.2h11v4.3M9 12.2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="kettle" viewBox="0 0 44 44"><g fill="none" stroke="#29353c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17h17l4 17a2.5 2.5 0 0 1-2.500 3H12.500A2.500 2.500 0 0 1 10 34z" fill="#29353c"/><path d="M11 31C4 30 8 15 3 13"/><path d="M31 19c10-3 11 9 4.500 12"/><path d="M17 17c0-4 11-4 11 0"/></g><path d="M22.500 3c3 3.500 3.600 5 3.600 6.200a3.600 3.600 0 0 1-7.200 0C18.900 8 19.500 6.500 22.500 3z" fill="#29353c"/></symbol>
+
+  <!-- the roasting week, one drawing; phones crop into it day by day -->
+  <symbol id="week-scene" viewBox="0 0 1186 400" overflow="visible">
+    <!-- TUESDAY -->
+    <path class="k" d="M2 374H566M764 374h420"/>
+    <!-- chimney -->
+    <path class="k w" d="M236 214h26V34h-22v156h-4z"/><path class="k t" d="M232 34h38l-7-14h-24z"/>
+    <!-- roaster body -->
+    <path class="k w" d="M122 236h116v120H122z"/><path class="k" d="M134 356v18M226 356v18M140 326h50M140 338h50"/>
+    <circle class="k w" cx="216" cy="332" r="9"/><path class="k" d="M216 332l4-4"/>
+    <!-- raw beans + hopper -->
+    <g style="color:var(--raw)">
+      <use href="#bean" x="146" y="82" width="18" height="14"/><use href="#bean" x="162" y="77" width="18" height="14"/><use href="#bean" x="178" y="75" width="18" height="14"/><use href="#bean" x="194" y="81" width="18" height="14"/><use href="#bean" x="170" y="67" width="18" height="14"/><use href="#bean" x="185" y="69" width="18" height="14"/>
+    </g>
+    <path class="k t" d="M132 92h96l-28 42v26h-40v-26z"/>
+    <!-- drum -->
+    <circle class="i" cx="180" cy="216" r="66"/>
+    <circle cx="180" cy="216" r="49" fill="none" stroke="#fff" stroke-width="2.500"/>
+    <circle cx="180" cy="204" r="19" fill="#fff"/><circle class="ro" cx="180" cy="204" r="15"/>
+    <g style="color:var(--roast-dark)"><use href="#bean" x="167" y="196" width="15" height="12"/><use href="#bean" x="179" y="203" width="15" height="12"/><use href="#bean" x="172" y="209" width="13" height="10"/></g>
+    <path d="M160 240h40" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <!-- chute + cooling tray -->
+    <path class="k t" d="M222 262l30 26-10 12-34-22z"/>
+    <path class="k w" d="M228 300v14c0 9 25 16 57 16s57-7 57-16v-14"/>
+    <ellipse class="k t" cx="285" cy="300" rx="57" ry="15"/>
+    <ellipse class="ro" cx="285" cy="298" rx="46" ry="10"/>
+    <g style="color:var(--roast-dark)"><use href="#bean" x="246" y="290" width="17" height="13"/><use href="#bean" x="262" y="285" width="17" height="13"/><use href="#bean" x="280" y="283" width="17" height="13"/><use href="#bean" x="297" y="287" width="17" height="13"/><use href="#bean" x="310" y="292" width="17" height="13"/><use href="#bean" x="272" y="294" width="17" height="13"/><use href="#bean" x="290" y="296" width="17" height="13"/></g>
+    <path class="k" d="M285 330v44M262 374h46"/>
+    <!-- person one -->
+    <path class="i" d="M38 280h52l-3 92H68l-4-66-5 66H40z"/>
+    <path class="k w" d="M40 206c4-12 14-16 25-16s22 5 26 18l4 84H36z"/>
+    <path class="k t" d="M50 222h30l5 76H45z"/><path class="k" d="M50 222l4-31M80 222l-4-31"/>
+    <path class="k w" d="M84 208c12 20 24 24 40 16l4 9c-20 16-40 10-50-6"/>
+    <circle class="k w" cx="130" cy="226" r="6.500"/><path class="k" d="M135 226h12" stroke="#fff"/>
+    <path class="k w" d="M44 212c-10 22-12 44-4 62"/>
+    <circle class="k w" cx="67" cy="160" r="25"/>
+    <path class="i" d="M42 164c-6-26 12-40 30-36 12 2 20 12 20 22-12 2-24-2-30-8-4 8-10 16-20 22z"/><circle class="i" cx="50" cy="125" r="11"/>
+    <circle class="i" cx="74" cy="160" r="2.400"/><circle class="i" cx="86" cy="160" r="2.400"/><path class="k" d="M76 171c3 3 7 3 9 0" stroke-width="2.500"/>
+
+    <!-- WEDNESDAY -->
+    <path class="k w" d="M468 210c4-14 18-20 32-20s29 7 33 21l3 83h-70z"/>
+    <path class="k t" d="M484 226h33l3 68h-40z"/><path class="k" d="M484 226l3-33M517 226l-3-33"/>
+    <circle class="k w" cx="500" cy="158" r="26"/>
+    <path class="i" d="M473 149c0-17 12-26 27-26s27 9 27 26z"/><path class="k" d="M466 149h40"/>
+    <path class="i" d="M475 169c14 4 38 2 51-12 2 20-10 30-26 30s-24-8-25-18z"/>
+    <circle class="i" cx="482" cy="160" r="2.400"/><circle class="i" cx="495" cy="160" r="2.400"/><path d="M484 177c3 2 7 2 9 0" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round"/>
+    <!-- bags in box -->
+    <path class="k w" d="M380 246v-46h28v46M414 246v-36h28v46"/><path class="k" d="M380 210h28M414 220h28"/>
+    <path class="k w" d="M368 236h86v58h-86z"/><path class="k t" d="M368 236l-15 16M454 236l14 15"/>
+    <path class="k tt" d="M380 254h34v24h-34z"/><path class="k" d="M387 262h20M387 270h12" stroke-width="2.500"/>
+    <path class="k w" d="M470 214c-10 22-18 32-30 38l4 10c22-6 36-22 42-38"/><circle class="k w" cx="441" cy="257" r="6.500"/>
+    <path class="k w" d="M530 214c10 26 8 54-2 76"/>
+    <path class="k t" d="M346 294h206v13H346z"/><path class="k" d="M360 307v67M538 307v67"/>
+
+    <!-- THURSDAY -->
+    <path class="k tt" d="M566 374c42 0 34-66 72-66h52c38 0 32 66 74 66"/>
+    <path class="k w" d="M606 236h66v58h-66z"/><path class="k w" d="M672 252h22l16 20v22h-38z"/><path class="k t" d="M680 260h11l10 13h-21z"/>
+    <circle class="i" cx="628" cy="296" r="11"/><circle class="i" cx="688" cy="296" r="11"/><circle cx="628" cy="296" r="4" fill="#fff"/><circle cx="688" cy="296" r="4" fill="#fff"/>
+    <use href="#kettle" x="623" y="246" width="33" height="33"/>
+    <path class="k" d="M594 262h-14M594 276h-22" />
+
+    <!-- FRIDAY --><g transform="translate(10 0)">
+    <ellipse class="k w" cx="848" cy="360" rx="88" ry="14"/>
+    <path class="k w" d="M904 268c44-10 50 58-8 58" /><path class="k" d="M906 280c24-5 26 33-4 34"/>
+    <path class="k w" d="M786 252h124c0 60-8 104-34 106h-56c-26-2-34-46-34-106z"/>
+    <ellipse class="k w" cx="848" cy="252" rx="62" ry="15"/><ellipse class="rd" cx="848" cy="254" rx="52" ry="10"/>
+    <path class="k steam" d="M884 226c-9-12 9-20 0-34s7-20 1-30"/><path class="k steam" style="animation-delay:-1.6s" d="M904 222c-7-9 7-16 0-27"/>
+    </g>
+    <!-- route -->
+    <g style="color:var(--roast-medium)"><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(322.0 271.2) rotate(-100)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(324.2 251.1) rotate(-67)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(328.8 230.4) rotate(-88)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(336.2 210.5) rotate(-51)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(346.7 192.7) rotate(-67)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(361.5 177.9) rotate(-21)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(380.9 170.7) rotate(-15)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(397.7 181.1) rotate(79)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(556.0 275.4) rotate(-101)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(557.8 254.9) rotate(-69)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(561.5 234.2) rotate(-90)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(568.2 214.6) rotate(-51)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(580.9 197.8) rotate(-50)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(600.7 194.8) rotate(32)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(618.0 206.6) rotate(32)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(718.3 264.1) rotate(-2)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(738.9 263.6) rotate(-1)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(757.9 254.5) rotate(-49)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(773.6 240.6) rotate(-34)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(786.2 223.8) rotate(-72)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(795.9 205.1) rotate(-53)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(802.6 185.3) rotate(-90)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(805.8 164.7) rotate(-72)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(804.0 144.0) rotate(-121)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(792.9 126.7) rotate(-126)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(773.6 118.9) rotate(-189)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(753.5 123.4) rotate(163)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(740.5 139.3) rotate(97)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(738.5 160.1) rotate(93)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(749.2 177.6) rotate(25)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(768.1 186.9) rotate(32)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(788.2 192.1) rotate(-1)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(808.7 197.2) rotate(30)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(828.3 204.7) rotate(13)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(844.8 217.6) rotate(65)"/><use href="#bean" x="-8" y="-6.200" width="16" height="12.400" transform="translate(853.6 236.2) rotate(63)"/></g>
+  </symbol>
+
+  <!-- bag blank -->
+  <symbol id="bagshape" viewBox="0 0 300 342" preserveAspectRatio="none">
+    <path class="k" d="M34 58L20 326c0 7 4 12 11 12h238c7 0 11-5 11-12L266 58z" style="fill:#fff"/>
+    <path class="k t" d="M38 14h224a5 5 0 0 1 5 5v41H33V19a5 5 0 0 1 5-5z"/>
+    <path class="k" d="M33 36h234" stroke-width="2.500"/><path class="i" d="M22 40h20v14H22zM258 40h20v14h-20z"/><path class="k" d="M40 47h220" stroke-width="5"/>
+  </symbol>
+
+  <!-- tasting notes -->
+  <g fill="#fff" stroke="#29353c" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="n-apple" viewBox="0 0 64 64"><path d="M32 22c-6-6-21-4-21 12 0 13 9 23 15 23 3 0 4-1.500 6-1.500s3 1.500 6 1.500c6 0 15-10 15-23 0-16-15-18-21-12z"/><path d="M32 22c0-6 1-10 4-14M35 14c4-6 10-7 14-6-1 6-7 9-14 6z" fill="#e1e5e8"/><path d="M18 34c0-4 2-7 5-8" fill="none"/></symbol>
+    <symbol id="n-panela" viewBox="0 0 64 64"><path d="M8 40l6-15c1-3 4-5 18-5s17 2 18 5l6 15c0 9-11 14-24 14S8 49 8 40z"/><ellipse cx="32" cy="26" rx="18" ry="6.500" fill="#e1e5e8"/><path d="M16 45c3 2 6 3 9 3.500" fill="none"/></symbol>
+    <symbol id="n-cocoa" viewBox="0 0 64 64"><path d="M12 53C5 36 18 12 50 10c5 28-14 48-38 43z"/><path d="M12 53C20 38 32 22 50 10M12 53c0-16 12-34 38-43M12 53c14-2 32-16 38-43" fill="none"/><path d="M50 10l6-5" fill="none"/></symbol>
+    <symbol id="n-blueberry" viewBox="0 0 64 64"><circle cx="42" cy="24" r="14"/><circle cx="23" cy="38" r="17" fill="#e1e5e8"/><path d="M23 30l2.500 5 5.500.8-4 3.900 1 5.500-5-2.600-5 2.600 1-5.500-4-3.900 5.500-.8z" fill="#29353c"/><path d="M39 19l3 3 4-2" fill="none"/></symbol>
+    <symbol id="n-jasmine" viewBox="0 0 64 64"><g id="pt"><path d="M32 32C22 24 24 8 32 6c8 2 10 18 0 26z"/><path d="M32 32C22 24 24 8 32 6c8 2 10 18 0 26z" transform="rotate(72 32 32)"/><path d="M32 32C22 24 24 8 32 6c8 2 10 18 0 26z" transform="rotate(144 32 32)"/><path d="M32 32C22 24 24 8 32 6c8 2 10 18 0 26z" transform="rotate(216 32 32)"/><path d="M32 32C22 24 24 8 32 6c8 2 10 18 0 26z" transform="rotate(288 32 32)"/></g><circle cx="32" cy="32" r="5" fill="#29353c"/></symbol>
+    <symbol id="n-lemon" viewBox="0 0 64 64"><path d="M10 28C14 14 34 8 45 17c3 2 7 1 9 3s0 5 1 8c4 14-12 28-27 24-4-1-7 1-9-1s-1-5-3-8c-4-4-7-9-6-15z" fill="#e1e5e8"/><circle cx="42" cy="42" r="15"/><circle cx="42" cy="42" r="10.500"/><path d="M42 31.500v21M32.900 36.700l18.200 10.600M32.900 47.300l18.200-10.600" fill="none"/></symbol>
+    <symbol id="n-hazelnut" viewBox="0 0 64 64"><path d="M13 27c0 16 9 25 19 31 10-6 19-15 19-31z"/><path d="M10 27C10 13 20 8 32 8s22 5 22 19c-4 4-8 0-11 0s-7 4-11 0c-4 4-8 0-11 0s-7 4-11 0z" fill="#e1e5e8"/><path d="M32 8V4M22 38c1 4 3 7 5 9" fill="none"/></symbol>
+    <symbol id="n-choc" viewBox="0 0 64 64"><g transform="rotate(-12 32 32)"><rect x="13" y="8" width="38" height="48" rx="3"/><path d="M13 32h38v21a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3z" fill="#e1e5e8"/><path d="M32 8v24M13 20h38" fill="none"/></g></symbol>
+    <symbol id="n-toffee" viewBox="0 0 64 64"><path d="M20 26L5 18l3 14-3 14 15-8M44 26l15-8-3 14 3 14-15-8" fill="#e1e5e8"/><rect x="18" y="19" width="28" height="26" rx="8"/><path d="M26 19l-5 14M36 19l-9 26M44 23l-8 22" fill="none"/></symbol>
+  </g>
+</defs>
+</svg>
+
+<header class="wrap nav">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#kettle"/></svg>Kettlewick Coffee</a>
+  <p>Roasting since 2019</p>
+</header>
+
+<main id="top">
+<section class="wrap" data-tint="peach">
+  <div class="hero-top">
+    <div>
+      <p class="eyebrow">Small-batch coffee subscription</p>
+      <h1><span>Roasted Tuesday.</span><span>In your cup by Friday.</span></h1>
+    </div>
+    <div class="hero-copy">
+      <p>We're a two-person roastery. We roast about 40 pounds a week, ship it the next morning, and send you whatever we're most excited about.</p>
+      <div class="acts">
+        <a class="btn" href="#plans"><svg aria-hidden="true"><use href="#bagicon"/></svg>Start a subscription</a>
+        <a class="ink" href="#coffees">See this week's coffees</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stack"><div class="sheet">
+    <ol class="week">
+      <li><span class="badge" aria-hidden="true"><b>Tue</b><i>12</i></span><p class="say"><strong>Tuesday</strong>We roast.</p>
+        <svg class="mini" viewBox="0 10 345 370" aria-hidden="true"><use href="#week-scene" width="1186" height="400"/></svg></li>
+      <li><span class="badge" aria-hidden="true"><b>Wed</b><i>13</i></span><p class="say"><strong>Wednesday</strong>We ship.</p>
+        <svg class="mini" viewBox="344.5 116 216 262" aria-hidden="true"><use href="#week-scene" width="1186" height="400"/></svg></li>
+      <li><span class="badge" aria-hidden="true"><b>Thu</b><i>14</i></span><p class="say"><strong>Thursday</strong>On its way.</p>
+        <svg class="mini" viewBox="555 180 178 198" aria-hidden="true"><use href="#week-scene" width="1186" height="400"/></svg></li>
+      <li><span class="badge" aria-hidden="true"><b>Fri</b><i>15</i></span><p class="say"><strong>Friday</strong>You brew.</p>
+        <svg class="mini" viewBox="728 104 250 274" aria-hidden="true"><use href="#week-scene" width="1186" height="400"/></svg></li>
+    </ol>
+    <svg class="scene" viewBox="0 0 1186 382" role="img" aria-label="Line drawing of the week: one person at a drum roaster, another packing a box, a van on a hill, and a full mug, joined by a trail of coffee beans."><use href="#week-scene" width="1186" height="400"/></svg>
+    <blockquote class="quote">
+      <p>“The only subscription I've <mark>never paused.</mark>”</p>
+      <footer><b>Maya R.</b>subscriber since 2022</footer>
+    </blockquote>
+  </div></div>
+</section>
+
+<section class="wrap coffees" id="coffees" data-tint="rose">
+  <h2>This week's coffees</h2>
+  <ul class="trio">
+    <li>
+      <div class="bag"><svg aria-hidden="true"><use href="#bagshape"/></svg>
+        <div class="face"><div class="top"><h3>Huila<small>Colombia</small></h3><div class="stamp" aria-hidden="true"><span class="badge"><b>Tue</b><i>12</i></span></div></div>
+        <p class="spec"><span><svg style="color:var(--roast-medium)" aria-hidden="true"><use href="#bean"/></svg>Medium roast</span>Washed</p>
+        <ul class="notes" aria-label="Notes"><li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#n-apple"/></svg>red apple</li><li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#n-panela"/></svg>panela</li><li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#n-cocoa"/></svg>cocoa</li></ul></div></div>
+    </li>
+    <li>
+      <div class="bag"><svg aria-hidden="true"><use href="#bagshape"/></svg>
+        <div class="face"><div class="top"><h3>Guji<small>Ethiopia</small></h3><div class="stamp" aria-hidden="true"><span class="badge"><b>Tue</b><i>12</i></span></div></div>
+        <p class="spec"><span><svg style="color:var(--roast-light)" aria-hidden="true"><use href="#bean"/></svg>Light roast</span>Natural</p>
+        <ul class="notes" aria-label="Notes"><li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#n-blueberry"/></svg>blueberry</li><li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#n-jasmine"/></svg>jasmine</li><li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#n-lemon"/></svg>lemon curd</li></ul></div></div>
+    </li>
+    <li>
+      <div class="bag"><svg aria-hidden="true"><use href="#bagshape"/></svg>
+        <div class="face"><div class="top"><h3>Kettle Blend<small>Brazil and Guatemala</small></h3><div class="stamp" aria-hidden="true"><span class="badge"><b>Tue</b><i>12</i></span></div></div>
+        <p class="spec"><span><svg style="color:var(--roast-dark)" aria-hidden="true"><use href="#bean"/></svg>Medium-dark roast</span></p>
+        <ul class="notes" aria-label="Notes"><li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#n-hazelnut"/></svg>hazelnut</li><li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#n-choc"/></svg>milk chocolate</li><li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#n-toffee"/></svg>toffee</li></ul></div></div>
+    </li>
+  </ul>
+</section>
+
+<section class="wrap how" data-tint="mint">
+  <div><h2>How it works</h2><p>Two people, one 12-kilo roaster.</p></div>
+  <ol class="steps">
+    <li><span class="pair" aria-hidden="true"><span class="badge"><b>Every</b><i>2</i></span><span class="badge"><b>Every</b><i>4</i></span></span><p><strong>Pick your rhythm:</strong> every 2 weeks or every 4 weeks.</p></li>
+    <li><span class="pair" aria-hidden="true"><span class="badge"><b>Roast</b><i>Tue</i></span><span class="badge"><b>Ship</b><i>Wed</i></span></span><p><strong>We roast on Tuesday</strong> and ship Wednesday morning.</p></li>
+    <li><span class="pair" aria-hidden="true"><span class="badge"><b>Weeks</b><i>3</i></span></span><p><strong>Brew within three weeks.</strong> Every bag has its roast date on the front.</p></li>
+  </ol>
+</section>
+
+<section class="wrap plans" id="plans" data-tint="sky">
+  <header><h2>Plans</h2><p>Shipping is free. Skip, pause, or cancel anytime.</p></header>
+  <form class="picker" id="picker">
+    <div class="list">
+      <fieldset><legend>Pick your rhythm</legend>
+        <div class="toggle">
+          <label><input type="radio" name="rhythm" value="2" checked>Every 2 weeks</label>
+          <label><input type="radio" name="rhythm" value="4">Every 4 weeks</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>How many bags</legend>
+        <label class="row"><input type="radio" name="bags" value="1"><span class="n">One bag</span><span class="p"><strong>$19</strong> per delivery</span></label>
+        <label class="row"><input type="radio" name="bags" value="2" checked><span class="n">Two bags</span><span class="flag">Most popular</span><span class="p"><strong>$36</strong> per delivery</span></label>
+      </fieldset>
+    </div>
+    <div class="panel" id="panel">
+      <div class="sum">
+        <p aria-live="polite"><strong class="price" id="price">$36</strong><span>per delivery, <strong id="freq">every 2 weeks</strong></span></p>
+        <svg viewBox="10 4 164 114" aria-hidden="true"><g class="two"><use href="#bagshape" x="14" y="6" width="96" height="109"/><use href="#kettle" x="37" y="54" width="38" height="38"/></g><use href="#bagshape" x="74" y="6" width="96" height="109"/><use href="#kettle" x="103" y="54" width="38" height="38"/></svg>
+      </div>
+      <div class="cal"><h3 id="calh">Your bags on the next 8 Tuesdays</h3><ol id="cal" aria-labelledby="calh"></ol></div>
+      <div class="gap"></div>
+      <button class="btn" type="submit"><svg aria-hidden="true"><use href="#bagicon"/></svg>Start a subscription</button>
+      <p class="said" id="said" role="status"></p>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="wrap foot" data-tint="lilac">
+  <p class="mesh">Kettlewick Coffee <span>·</span> <span>Roasting since 2019</span> <span>·</span> <a href="#top">Instagram</a> <span>·</span> <a href="#news">Newsletter</a> <span>·</span> <a href="#top">Wholesale</a></p>
+  <form class="news" id="news">
+    <label for="email">Newsletter</label>
+    <div><input id="email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required><button class="btn" type="submit">Subscribe</button></div>
+    <p class="said" id="nsaid" role="status"></p>
+  </form>
+</footer>
+
+<script>
+(function(){
+  // sample roast week: Tuesday the 12th and the seven Tuesdays after it
+  var tuesdays=[12,19,26,2,9,16,23,2];
+  var f=document.getElementById('picker'),cal=document.getElementById('cal');
+  for(var i=0;i<8;i++){var li=document.createElement('li');li.innerHTML='<b></b><i>'+tuesdays[i]+'</i><span class="vh"></span>';cal.appendChild(li)}
+  function draw(){
+    var r=+f.rhythm.value,b=+f.bags.value;
+    document.getElementById('price').textContent=b===1?'$19':'$36';
+    document.getElementById('freq').textContent='every '+r+' weeks';
+    document.getElementById('panel').classList.toggle('one-bag',b===1);
+    [].forEach.call(cal.children,function(li,i){var on=i%r===0;li.classList.toggle('on',on);li.lastChild.textContent=on?'delivery':'no delivery'});
+    document.getElementById('said').textContent='';
+  }
+  f.addEventListener('change',draw); draw();
+  f.addEventListener('submit',function(e){e.preventDefault();
+    document.getElementById('said').textContent='Demo page. Checkout would open here.'});
+  document.getElementById('news').addEventListener('submit',function(e){e.preventDefault();
+    document.getElementById('nsaid').textContent='Demo page. Nothing was sent.'});
+
+  // paper stock changes section by section
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)document.body.dataset.paper=e.target.dataset.tint})},{rootMargin:'-49% 0px -49% 0px'});
+    document.querySelectorAll('[data-tint]').forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taste Test: one brief, a dozen AI design skills, side by side</title>
+<meta name="description" content="13 designs of one landing-page brief, made by Impeccable, Anthropic's frontend-design, Hallmark, Taste Skill, unslop, and seven more design skills, plus one made with no skill. Take the blind test, then run Taste Test in Claude Code or Codex.">
+<link rel="canonical" href="https://dylantarre.github.io/taste-test/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b111d'/%3E%3Crect x='3.5' y='6' width='4.5' height='12' rx='1.5' fill='%2394a3b8'/%3E%3Crect x='9.75' y='4' width='4.5' height='16' rx='1.5' fill='%23f5b544'/%3E%3Crect x='16' y='6' width='4.5' height='12' rx='1.5' fill='%2394a3b8'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b111d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Taste Test">
+<meta property="og:title" content="Taste Test: one brief, a dozen AI design skills, side by side">
+<meta property="og:description" content="13 designs of one landing-page brief, made by Impeccable, Anthropic's frontend-design, Hallmark, Taste Skill, unslop, and seven more design skills, plus one made with no skill. Take the blind test, then run Taste Test in Claude Code or Codex.">
+<meta property="og:url" content="https://dylantarre.github.io/taste-test/">
+<meta property="og:image" content="https://dylantarre.github.io/taste-test/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Taste Test: one brief, a dozen AI design skills. Pick the winner blind.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Taste Test: one brief, a dozen AI design skills, side by side">
+<meta name="twitter:description" content="13 designs of one landing-page brief, made by Impeccable, Anthropic's frontend-design, Hallmark, Taste Skill, unslop, and seven more design skills, plus one made with no skill. Take the blind test, then run Taste Test in Claude Code or Codex.">
+<meta name="twitter:image" content="https://dylantarre.github.io/taste-test/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Taste Test", "description": "A Claude Code and Codex skill that routes one design brief to about 12 of 90 reviewed AI design skills and compares the results side by side, with a blind mode.", "codeRepository": "https://github.com/dylantarre/taste-test", "programmingLanguage": "Python", "license": "https://opensource.org/licenses/MIT", "url": "https://dylantarre.github.io/taste-test/", "author": {"@type": "Person", "name": "Dylan Tarre", "url": "https://www.dylantarre.com"}}</script>
+<style>
+.intro{display:grid;gap:14px;padding-bottom:22px}
+.intro p{margin:0;max-width:82ch;color:var(--soft)}
+.intro .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.cta{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line2);color:var(--text)}
+.cta.main{background:var(--pick);border-color:var(--pick);color:var(--pick-ink)}
+.cta:hover{border-color:var(--text)}
+</style>
+<style>
+/* Serve this folder over http (python3 -m http.server); some browsers block file:// frames. */
+:root{color-scheme:dark;--bg:#0b111d;--raise:#111a2b;--line:rgba(148,163,184,.16);--line2:rgba(148,163,184,.3);
+  --text:#e2e8f0;--soft:#cbd5e1;--muted:#94a3b8;--pick:#f5b544;--pick-ink:#1d1405;--gutter:32px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.wrap{max-width:1680px;margin:0 auto;padding:0 var(--gutter)}
+.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between;padding-top:28px;padding-bottom:20px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none}
+.brand:hover{color:var(--text)}
+.brand svg{width:18px;height:18px}
+h1{font-size:clamp(22px,2.4vw,30px);line-height:1.15;font-weight:650;letter-spacing:-.012em;margin:10px 0 6px;text-wrap:balance}
+.states{margin:0;color:var(--muted);max-width:75ch}
+.count{margin:6px 0 0;color:var(--soft);font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;cursor:pointer;font-size:13px;padding:6px 13px;border-radius:999px;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--bg);font-weight:600}
+.toggle{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);background:none;border-radius:999px;padding:6px 8px 6px 14px;cursor:pointer;font-size:13px;color:var(--soft)}
+.toggle .sw{width:30px;height:18px;border-radius:999px;background:rgba(148,163,184,.28);position:relative;transition:background .15s}
+.toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:var(--text);transition:transform .15s}
+.toggle[aria-pressed="true"]{border-color:var(--pick);color:var(--text)}
+.toggle[aria-pressed="true"] .sw{background:var(--pick)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(12px);background:var(--pick-ink)}
+kbd{font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line2);border-radius:5px;padding:3px 5px;color:var(--muted)}
+.status:empty{display:none}
+.banner{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--line2);background:var(--raise);border-radius:12px;margin:0 0 20px}
+.banner.won{border-color:rgba(245,181,68,.55);background:rgba(245,181,68,.08)}
+.banner p{margin:0}
+.linkbtn{border:0;background:none;padding:0;cursor:pointer;color:var(--soft);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.grid{display:grid;gap:30px 24px;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));padding-bottom:48px}
+body[data-device="phone"] .grid{grid-template-columns:repeat(auto-fill,minmax(min(190px,46%),1fr))}
+.card{display:flex;flex-direction:column;gap:12px;min-width:0}
+.shot{position:relative;width:100%;aspect-ratio:var(--w)/var(--h);overflow:hidden;border-radius:12px;background:#0f1726;border:1px solid var(--line);transition:border-color .15s,transform .2s}
+.shot iframe{position:absolute;top:0;left:0;width:calc(var(--w) * 1px);height:calc(var(--h) * 1px);border:0;transform-origin:0 0;transform:scale(var(--s,.25));pointer-events:none;background:#fff}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.shot .open{position:absolute;inset:0;width:100%;border:0;background:none;cursor:zoom-in;border-radius:12px}
+.shot:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card.picked .shot{border-color:var(--pick);box-shadow:0 0 0 1px var(--pick)}
+.meta{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.meta h2{font-size:15px;line-height:1.35;font-weight:600;margin:0}
+.meta .by{font-size:13px;color:var(--muted);margin:2px 0 0}
+.meta .by a{color:var(--soft)}
+.meta .note{font-size:13px;color:var(--muted);margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pickbtn{flex:none;border:1px solid var(--line2);background:none;cursor:pointer;font-size:12.5px;padding:5px 12px;border-radius:999px;color:var(--soft)}
+.pickbtn:hover{border-color:var(--pick);color:var(--text)}
+.pickbtn[aria-pressed="true"]{background:var(--pick);border-color:var(--pick);color:var(--pick-ink);font-weight:650}
+body[data-names="hidden"] .reveal{display:none}
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px;padding-bottom:28px}
+.foot .keys{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+dialog.viewer{padding:0;border:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--text);overflow:hidden}
+dialog.viewer::backdrop{background:var(--bg)}
+.vbar{height:60px;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--line)}
+.vbar .grow{flex:1;min-width:0}
+.vbar h2{margin:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar p{margin:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbtn{border:1px solid var(--line2);background:none;cursor:pointer;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--soft);text-decoration:none;white-space:nowrap}
+.vbtn:hover{color:var(--text);border-color:var(--muted)}
+.vbtn.icon{width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:18px;line-height:1}
+.vcount{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);min-width:44px;text-align:center}
+#v-pick[aria-pressed="true"]{background:var(--pick);border-color:var(--pick);color:var(--pick-ink);font-weight:650}
+.vstage{position:relative;height:calc(100% - 60px);display:grid;place-items:center;background:#070b14}
+.vstage iframe{width:100%;height:100%;border:0;background:#fff}
+body[data-device="phone"] .vstage iframe{width:390px;max-width:calc(100% - 24px);height:min(844px,calc(100% - 32px));border-radius:28px;border:1px solid var(--line2)}
+.vnote{position:absolute;left:14px;bottom:14px;max-width:min(620px,calc(100% - 28px));background:rgba(11,17,29,.94);border:1px solid var(--line2);border-radius:12px;font-size:13.5px}
+.vnote summary{cursor:pointer;padding:8px 14px;color:var(--soft);font-weight:600}
+.vnote p{margin:0;padding:0 14px 12px;color:var(--soft);max-height:40vh;overflow:auto}
+@media (max-width:720px){:root{--gutter:16px}.vbar .hide-s{display:none}.top{padding-top:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div>
+    <a class="brand" href="https://github.com/dylantarre/taste-test"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="6" height="14" rx="2" fill="currentColor" opacity=".45"/><rect x="9" y="3" width="6" height="18" rx="2" fill="currentColor"/><rect x="16" y="5" width="6" height="14" rx="2" fill="currentColor" opacity=".45"/></svg>Taste Test</a>
+    <h1>Kettlewick Coffee: one brief, 13 designs</h1>
+    <p class="states">A landing page for a made-up two-person roastery&#x27;s coffee subscription. Desktop 1440×900 and phone 390×844; the plan toggle works in every design.</p>
+    <p class="count" id="count"></p>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Preview size">
+      <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-device="phone" aria-pressed="false">Phone</button>
+    </div>
+    <button type="button" class="toggle" id="blind" aria-pressed="false" aria-keyshortcuts="B">Blind test <span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<section class="wrap intro" aria-label="About this demo">
+  <p>This is a real Taste Test run. One brief, for Kettlewick Coffee, went to the 12 design skills the router picked. Each one ran in its own agent, alongside one design made with no skill at all. Every page is a single HTML file, with no photos or image models: only type, CSS, and SVG.</p>
+  <div class="ctas">
+    <a class="cta main" href="https://github.com/dylantarre/taste-test">★ Star Taste Test on GitHub</a>
+    <a class="cta" href="https://github.com/dylantarre/taste-test#install">Run it on your own brief</a>
+    <a class="cta" href="https://github.com/dylantarre/taste-test/blob/main/examples/kettlewick/BRIEF.md">Read the brief</a>
+  </div>
+</section>
+<div class="wrap"><div class="status" id="status" role="status" aria-live="polite"></div></div>
+<main class="wrap grid" id="grid"></main>
+<footer class="wrap foot">
+  <span>Built with <a href="https://github.com/dylantarre/taste-test">Taste Test</a> · <a href="https://github.com/dylantarre/taste-test">★ Star it on GitHub</a> · <a href="https://github.com/dylantarre/taste-test/blob/main/examples/kettlewick/BRIEF.md">The brief</a></span>
+  <span class="keys"><span><kbd>B</kbd> blind test</span><span><kbd>←</kbd> <kbd>→</kbd> browse</span><span><kbd>P</kbd> pick</span><span><kbd>Esc</kbd> close</span></span>
+</footer>
+<dialog class="viewer" id="viewer" aria-labelledby="v-title">
+  <div class="vbar">
+    <button type="button" class="vbtn" id="v-close">← <span class="hide-s">All designs</span></button>
+    <div class="grow"><h2 id="v-title"></h2><p id="v-by"></p></div>
+    <button type="button" class="vbtn icon" id="v-prev" aria-label="Previous design">‹</button>
+    <span class="vcount" id="v-count"></span>
+    <button type="button" class="vbtn icon" id="v-next" aria-label="Next design">›</button>
+    <div class="seg hide-s" role="group" aria-label="Preview size">
+      <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-device="phone" aria-pressed="false">Phone</button>
+    </div>
+    <a class="vbtn hide-s" id="v-open" target="_blank" rel="noopener">Open ↗</a>
+    <button type="button" class="vbtn" id="v-pick" aria-pressed="false" aria-keyshortcuts="P">Pick this one</button>
+  </div>
+  <div class="vstage">
+    <iframe id="v-frame" title="Design preview"></iframe>
+    <details class="vnote" id="v-note"><summary>Designer's note</summary><p id="v-note-text"></p></details>
+  </div>
+</dialog>
+<script>
+(() => {
+  const variants = [{"slug": "impeccable", "name": "Impeccable", "byline": "Best fit \u00b7 Claude", "by": "Paul Bakaus", "repo": "pbakaus/impeccable", "note": "This option prioritizes the one thing only Kettlewick can say, its weekly clock, by building the page as a single bolt of day-of-the-week kitchen toweling: seven columns for seven days, with \"Roasted Tuesday\" starting on Tuesday's stripe and \"In your cup by Friday\" starting on Friday's. Every large word, picture and stripe is woven thread by thread on canvas from live HTML text, so tasting notes become stripe colors, roast level becomes the crossing thread, and the plan toggle re-weaves an eight-week delivery calendar. Skipped: Impeccable's engine (direction roll, decision page, detector, separate finish reviewer, DESIGN.md), because the launcher isn't available here; and the eyebrow slot, which the method bans, so \"Small-batch coffee subscription\" sits in the hem beside the name instead.", "thumbs": {"desktop": "thumbs/impeccable-desktop.webp", "phone": "thumbs/impeccable-phone.webp"}}, {"slug": "frontend-design", "name": "frontend-design", "byline": "Best fit \u00b7 GPT", "by": "Anthropic", "repo": "anthropics/skills", "note": "Kettlewick\u2019s two-person roastery needs to turn home brewers into subscribers, so a cup pedaling a parcel makes the short trip from Tuesday\u2019s roast to Friday\u2019s brew memorable. The print palette pairs ink #152D65 and butter #FFEB97 with poppy #EB482C, porcelain #FFFBEC and coffee #763D28, with Caprasimo for the chunky sign lettering and DM Sans for reading and controls. I compared [centered pitch / bag lineup] with [wordmark navigation] [left-aligned pitch + action | cycling cup] [coffees / steps / plans] and dropped the interchangeable bag lineup to let the delivery promise lead. I skipped client confirmation for this single assigned entry and kept the forms local for the standalone demo.", "thumbs": {"desktop": "thumbs/frontend-design-desktop.webp", "phone": "thumbs/frontend-design-phone.webp"}}, {"slug": "hallmark", "name": "Hallmark", "byline": "Best fit \u00b7 Claude", "by": "Nutlope", "repo": "Nutlope/hallmark", "note": "This option bets everything on the roast day. The headline is the hero, set poster-size in blackletter on one flat field of ultramarine, with the front of a bag beside it showing its roast date, because freshness you can check is the strongest true thing Kettlewick has. Hallmark's Vellum theme (its own match for a roastery: parchment, umber ink, Grenze Gotisch, one pigment) supplies the material, and the rest of the page is a ruled day book that ends on a working order form. Skipped from the method: library photographs (the brief bans stock photos), the scripted theme deal and draw, the render lint and the second-agent review (theme picked by hand, screens checked by eye); the \"Small-batch coffee subscription\" eyebrow is dropped because Hallmark never sets one.", "thumbs": {"desktop": "thumbs/hallmark-desktop.webp", "phone": "thumbs/hallmark-phone.webp"}}, {"slug": "awesome-design-md", "name": "awesome-design-md", "byline": "Best fit \u00b7 Claude", "by": "VoltAgent", "repo": "VoltAgent/awesome-design-md", "note": "This option applies the Basecamp DESIGN.md from the awesome-design-md collection, chosen because its memo-like plainness suits a two-person roastery that sells on honesty, and because it needs no photography. It puts the delivery promise first: the roasting week is drawn on a stacked paper sheet with that system's date badges and dotted route, one blue is used only for actions, and the yellow marker is spent only on the customer's words. Three departures: the headline is set larger than the file's 42px display step so it survives as a thumbnail, small text on the red and orange signals is adjusted for contrast, and a coffee brown appears on beans and brewed coffee only. Skipped: the file's dark mode (so the page always matches its thumbnail), its npx lint step, and Graphik, Monaspace and Berkeley Mono, which are replaced by its suggested Inter and IBM Plex Mono. Other systems\u2026", "thumbs": {"desktop": "thumbs/awesome-design-md-desktop.webp", "phone": "thumbs/awesome-design-md-phone.webp"}}, {"slug": "taste-skill", "name": "taste-skill", "byline": "Best fit \u00b7 Gemini", "by": "Leonxlnx", "repo": "Leonxlnx/taste-skill", "note": "Built with Taste Skill 2.6 using the `playbill` typographic direction (dealt from manifest, spectrum, edition, catalogue, playbill via style.mjs --media type) paired with its `bricolage` (Bricolage Grotesque + Figtree) type system, `flour-terracotta` warm paper palette, sign.mjs wordmark, .ts-button wipe interaction, and 8-section .ts-flow story arc with a scroll-driven SVG draw transition. It prioritizes poster-scale typographic hierarchy, immediate above-the-fold clarity on 1440x900, honest plain-language copy without eyebrows, badges, card trios, or invented claims, and tactile craft-rendered coffee bag and schedule visuals in inline SVG. Skipped Taste Skill's local font-file installer (font.css swapped for Google Fonts), photo fetching (prohibited by the standalone no-photo brief), and the Stop-hook gate.mjs workflow per task rules.", "thumbs": {"desktop": "thumbs/taste-skill-desktop.webp", "phone": "thumbs/taste-skill-phone.webp"}}, {"slug": "unslop", "name": "unslop", "byline": "Best fit \u00b7 Claude", "by": "heydamir", "repo": "heydamir/unslop", "note": "This option prioritizes one true picture over decoration: Friday morning on a kitchen counter, with Tuesday's date stamped on the bag, so the hero proves the headline and everything around it stays quiet. Direction. Product: fresh coffee by subscription from a two-person roastery, for people who own a grinder. Character: frank, hand-weighed, early-morning. World: a kitchen counter in first light, with enamelware, maple, and rubber-stamp ink. Moments: the drawn counter scene, and a calendar that follows one bag from roast to last brew. Signature: the red roast-date stamp, where red means roast day or the one main action. Skipped: the approval stop, the snapshot and video scripts, and the image model the method prefers for hero scenes (the scene is inline SVG instead). Prompt for a rendered version: \"A red coffee bag, a white enamel mug, and a gooseneck kettle on a maple counter, morning\u2026", "thumbs": {"desktop": "thumbs/unslop-desktop.webp", "phone": "thumbs/unslop-phone.webp"}}, {"slug": "unslop-anything", "name": "unslop-anything", "byline": "Modern \u00b7 Claude", "by": "erkamyaman", "repo": "erkamyaman/unslop-anything", "note": "This option puts the product ahead of the landing-page template: raw coffee is green, so the hero beans roast from green to dark, and each section of the page sits one step further along the same roast. Red ink is kept for roast dates (and button hover), and the plan toggle fills in real upcoming Tuesdays, because the price per delivery does not change and the visitor should still see what they picked. Following the skill's tells list, there are no feature cards, icon tiles, tracked capitals, accent words, or arrows on links. Skipped: the chart and visit files, record.js, the code detector, the approval wait, and the fresh-look sub-agent, as the run rules ask; no ready-made style was adopted.", "thumbs": {"desktop": "thumbs/unslop-anything-desktop.webp", "phone": "thumbs/unslop-anything-phone.webp"}}, {"slug": "designtaste", "name": "designtaste", "byline": "Modern \u00b7 Claude", "by": "ethanplusai", "repo": "ethanplusai/designtaste", "note": "This option puts the product at work in the first screen: one bag followed through one week, from the roaster on Tuesday to the kitchen on Friday, where the bag still wears Tuesday's date. Blue is the roast date's ink and marks roast dates throughout; the sage field is the color of unroasted coffee. Techniques come from three captures in the public designtaste.wtf gallery: one object per day in a calendar grid (Teenage Engineering), cutaways that show the work inside (Making Software), and a big flat-color object on a mid-tone field (Playdate), with the Oat Milk palette as the color anchor. Skipped: the MCP and its moodboard, the extractor scripts, the check-in, BRAND.md, the /brand page, and the AGENTS.md line, because this run allows one file and no sign-in.", "thumbs": {"desktop": "thumbs/designtaste-desktop.webp", "phone": "thumbs/designtaste-phone.webp"}}, {"slug": "auteur", "name": "auteur", "byline": "Gem \u00b7 Claude", "by": "agiwhitelist", "repo": "agiwhitelist/auteur", "note": "Auteur, direct register: the headline is already a story about time, so the page is shot as a short film of it, with raw beans the exact colour of the page roasting as they cross the frame and ending at the cup. It prioritizes one honest demonstration over claims: the pinned peak roasts a single bean as you scroll, stops at each coffee's real roast level, and floods the frame with that coffee's first tasting note. Everything is geometry, light and type computed in vanilla WebGL2 with a held-still reduced-motion cut and an SVG fallback (degradation rung 5). Skipped: recon and moodboards, sourced or generated assets, GSAP/Lenis/Three, the approval gates (self-checked), and a hero entrance (the first painted frame is the finished one); the unbuilt directions were a paper shipping-ledger page and a technical cutaway of the 12-kilo roaster.", "thumbs": {"desktop": "thumbs/auteur-desktop.webp", "phone": "thumbs/auteur-phone.webp"}}, {"slug": "hue", "name": "hue", "byline": "Gem \u00b7 Claude", "by": "dominikmartn", "repo": "dominikmartn/hue", "note": "This option turns the headline into the layout. Following hue, it starts from a design model with a composed \"hero stage\": the week is four hard colour bands that cool from Tuesday's roaster to Friday's cup, and the headline spans them, with Wednesday and Thursday filling the wait between. The system allows only two shapes (the straight band and the disc), one accent (ember), Besley (a Clarendon, for crates and coffee sacks) with Hanken Grotesk, no shadows, and full light and dark tokens. Skipped: generating an installable skill, the component library, brand-site research, approval steps, icon-font CDNs (icons are inline SVG) and the validator script; the floating light/dark bar became one header button, and the mono font role is unused. Other directions considered: a two-ink flour-sack label page, and a luminous orb on near-black.", "thumbs": {"desktop": "thumbs/hue-desktop.webp", "phone": "thumbs/hue-phone.webp"}}, {"slug": "logo-design", "name": "logo-design-skill", "byline": "Wildcard \u00b7 Claude", "by": "kaankiziltug", "repo": "kaankiziltug/logo-design-skill", "note": "The logo does the page's work. The mark is a K made of three parts: the stem is a wick, the arm is a flame, and the leg is a drop of coffee, which is the same flame given a quarter turn. That gives the hero its layout (flame beside \"Roasted Tuesday\", drop beside \"In your cup by Friday\"), and the same three parts become the roast scale on each coffee, the diagram of how it works, the delivery calendar, the quotation marks, and the button shape. I designed it in black first, checked it down to 16 px, then added enamel pink, because brown and cream are the category's camouflage. Runner-up marks were a kettle with a flame in its negative space (too literal) and two flames over one bar for the two roasters (no link to the name). Skipped: the approval checkpoint, the export and guidelines kit, the shelf test against real logos (files not installed), and any trademark search. The Kettlewick\u2026", "thumbs": {"desktop": "thumbs/logo-design-desktop.webp", "phone": "thumbs/logo-design-phone.webp"}}, {"slug": "canvas-design", "name": "canvas-design", "byline": "Wildcard \u00b7 Claude", "by": "Anthropic", "repo": "anthropics/skills", "note": "This option treats the page as one tall poster: the hero is a roast curve (the plunge, the turn, the long climb) drawn from about two thousand individual beans that go from raw green to dark as they travel, and each section's ground is the next color a bean passes through. It puts the drawing first and keeps words few, so every picture carries information: roast levels on the curve, tasting notes as bean colors, three weeks of freshness as shrinking beans, and deliveries on an eight-week strip that the plan toggle redraws. National Park and Smooch Sans load from Google Fonts in place of the skill's .ttf files, and the skill's separate .md and .pdf/.png outputs were skipped because the brief asks for one HTML file, so the philosophy sits in the next comment. The skill wants almost no text, but a landing page has to sell, so all the brief's selling copy stays.", "thumbs": {"desktop": "thumbs/canvas-design-desktop.webp", "phone": "thumbs/canvas-design-phone.webp"}}, {"slug": "independent-1", "name": "Independent design 1", "byline": "No skill \u00b7 the agent's own taste", "note": "This option makes the promise itself the picture. An enamel kettle pours one line of coffee from the word \"Tuesday\" down to the cup beside \"by Friday\", so the delivery schedule is understood before a word of body copy is read. Speckled enamelware sets the whole look: powder blue, cobalt, white, and coffee brown, with Besley (a Clarendon, the letter of old enamel signs) for type, and each bag's flecks take the colors of its tasting notes. The plan toggle redraws an eight-week row of deliveries, because price does not change with rhythm but frequency does. Independent design: no skill was used, and nothing in the brief was skipped.", "thumbs": {"desktop": "thumbs/independent-1-desktop.webp", "phone": "thumbs/independent-1-phone.webp"}}];
+  const defaultBlind = "1" === "1";
+  const NS = "taste-test:" + location.pathname + ":";
+  const read = (key, fallback) => { try { const v = localStorage.getItem(NS + key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } };
+  const write = (key, value) => { try { value === null ? localStorage.removeItem(NS + key) : localStorage.setItem(NS + key, JSON.stringify(value)); } catch {} };
+  const params = new URLSearchParams(location.search);
+  const bySlug = new Map(variants.map(v => [v.slug, v]));
+  const state = {
+    blind: params.has("blind") ? params.get("blind") !== "0" : read("blind", defaultBlind),
+    device: (params.get("device") || read("device", "desktop")) === "phone" ? "phone" : "desktop",
+    order: read("order", null),
+    pick: read("pick", null),
+  };
+  if (state.pick && !bySlug.has(state.pick)) state.pick = null;
+  const shuffled = () => {
+    const a = variants.map(v => v.slug);
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  };
+  const validOrder = o => Array.isArray(o) && o.length === variants.length && o.every(s => bySlug.has(s));
+  if (state.blind && !validOrder(state.order)) { state.order = shuffled(); write("order", state.order); }
+
+  const $ = id => document.getElementById(id);
+  const make = (tag, cls) => { const n = document.createElement(tag); if (cls) n.className = cls; return n; };
+  const letter = i => (i >= 26 ? letter(Math.floor(i / 26) - 1) : "") + String.fromCharCode(65 + (i % 26));
+  const list = () => state.blind ? state.order.map(s => bySlug.get(s)) : variants;
+  const revealed = () => !state.blind || !!state.pick;
+  const isSkill = v => !/^(independent-\d+|current)$/.test(v.slug);
+  const label = (v, i) => !state.blind ? v.name : revealed() ? `${letter(i)} · ${v.name}` : `Design ${letter(i)}`;
+  const credit = v => [v.byline, isSkill(v) && v.by ? "by " + v.by : ""].filter(Boolean).join(" · ");
+  const pageOf = v => encodeURIComponent(v.slug) + ".html";
+
+  const skills = variants.filter(isSkill).length;
+  const others = variants.length - skills;
+  $("count").textContent = `${variants.length} designs from one brief` + (skills && others ? ` · ${skills} by design skills, ${others} without one` : "");
+
+  const grid = $("grid");
+  const fit = new ResizeObserver(entries => {
+    for (const e of entries) e.target.style.setProperty("--s", e.target.clientWidth / Number(e.target.dataset.w));
+  });
+
+  function build() {
+    document.body.dataset.device = state.device;
+    document.body.dataset.names = revealed() ? "shown" : "hidden";
+    fit.disconnect();
+    grid.replaceChildren();
+    const [w, h] = state.device === "phone" ? [390, 844] : [1440, 900];
+    list().forEach((v, i) => {
+      const card = make("article", "card" + (v.slug === state.pick ? " picked" : ""));
+      const shot = make("div", "shot");
+      shot.dataset.w = w;
+      shot.style.setProperty("--w", w);
+      shot.style.setProperty("--h", h);
+      const thumb = v.thumbs && v.thumbs[state.device];
+      if (thumb) {
+        const img = make("img"); img.src = thumb; img.alt = ""; img.decoding = "async";
+        if (i >= 6) img.loading = "lazy";
+        shot.append(img);
+      } else {
+        const frame = make("iframe"); frame.src = pageOf(v); frame.tabIndex = -1;
+        if (i >= 6) frame.loading = "lazy";
+        frame.setAttribute("aria-hidden", "true");
+        shot.append(frame);
+        fit.observe(shot);
+      }
+      const open = make("button", "open"); open.type = "button";
+      open.setAttribute("aria-label", "Open " + label(v, i));
+      open.addEventListener("click", () => openViewer(i));
+      shot.append(open);
+      const meta = make("div", "meta");
+      const text = make("div");
+      const title = make("h2"); title.textContent = label(v, i);
+      text.append(title);
+      if (revealed()) {
+        const by = make("p", "by");
+        if (isSkill(v) && v.repo) {
+          by.append(v.byline + " · ");
+          const a = make("a"); a.href = "https://github.com/" + v.repo; a.textContent = v.by ? "by " + v.by : v.repo; a.rel = "noopener";
+          by.append(a);
+        } else by.textContent = credit(v);
+        text.append(by);
+        if (v.note) { const note = make("p", "note"); note.textContent = v.note; text.append(note); }
+      }
+      const pick = make("button", "pickbtn"); pick.type = "button";
+      pick.setAttribute("aria-pressed", String(v.slug === state.pick));
+      pick.setAttribute("aria-label", (v.slug === state.pick ? "Your pick: " : "Pick ") + label(v, i));
+      pick.textContent = v.slug === state.pick ? "Your pick" : "Pick";
+      pick.addEventListener("click", () => setPick(v.slug));
+      meta.append(text, pick);
+      card.append(shot, meta);
+      grid.append(card);
+    });
+    renderStatus();
+    document.querySelectorAll("[data-device]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.device === state.device)));
+    $("blind").setAttribute("aria-pressed", String(state.blind));
+  }
+
+  function renderStatus() {
+    const box = $("status");
+    box.replaceChildren();
+    if (!state.pick && !state.blind) return;
+    const banner = make("div", "banner" + (state.pick ? " won" : ""));
+    const p = make("p");
+    const again = make("button", "linkbtn"); again.type = "button";
+    if (!state.pick) {
+      p.textContent = `Blind test: names are hidden and the order is shuffled. Open the designs, then pick your favorite to see which skill made it.`;
+      banner.append(p);
+      box.append(banner);
+      return;
+    }
+    const v = bySlug.get(state.pick);
+    const i = list().indexOf(v);
+    if (state.blind) {
+      p.textContent = v.slug === "current" ? `You picked Design ${letter(i)}: the current design.`
+        : isSkill(v) ? `You picked Design ${letter(i)}. It was made with ${v.name}${v.by ? " by " + v.by : ""} (${v.byline}).`
+        : `You picked Design ${letter(i)}. It was made without any skill: the agent's own taste.`;
+      again.textContent = "Take the test again";
+      again.addEventListener("click", () => { state.order = shuffled(); state.pick = null; write("order", state.order); write("pick", null); build(); });
+    } else {
+      p.textContent = `Your pick: ${v.name} (${credit(v)}).`;
+      again.textContent = "Clear pick";
+      again.addEventListener("click", () => setPick(null));
+    }
+    banner.append(p, again);
+    box.append(banner);
+  }
+
+  function setPick(slug) {
+    state.pick = slug && slug !== state.pick ? slug : null;
+    write("pick", state.pick);
+    build();
+    if (viewer.open) show();
+  }
+
+  function setBlind(on) {
+    state.blind = on;
+    write("blind", on);
+    if (on) { state.order = shuffled(); state.pick = null; write("order", state.order); write("pick", null); }
+    if (viewer.open) viewer.close();
+    build();
+  }
+
+  function setDevice(device) {
+    state.device = device;
+    write("device", device);
+    build();
+    if (viewer.open) show();
+  }
+
+  const viewer = $("viewer");
+  const frame = $("v-frame");
+  let current = 0;
+
+  function show() {
+    const items = list();
+    const v = items[current];
+    $("v-title").textContent = label(v, current);
+    $("v-by").textContent = revealed() ? credit(v) : "Names stay hidden until you pick";
+    $("v-count").textContent = `${current + 1} / ${items.length}`;
+    if (frame.getAttribute("src") !== pageOf(v)) frame.setAttribute("src", pageOf(v));
+    frame.title = label(v, current);
+    $("v-open").href = pageOf(v);
+    $("v-open").hidden = !revealed();
+    const mine = v.slug === state.pick;
+    $("v-pick").setAttribute("aria-pressed", String(mine));
+    $("v-pick").textContent = mine ? "Your pick ✓" : "Pick this one";
+    $("v-note").hidden = !(revealed() && v.note);
+    $("v-note-text").textContent = v.note || "";
+  }
+
+  function openViewer(i) {
+    current = i;
+    show();
+    if (!viewer.open) viewer.showModal();
+  }
+
+  const step = d => { const n = list().length; current = (current + d + n) % n; show(); };
+  viewer.addEventListener("close", () => {
+    frame.setAttribute("src", "about:blank");
+    const opener = grid.children[current] && grid.children[current].querySelector(".open");
+    if (opener) opener.focus();
+  });
+  $("v-close").addEventListener("click", () => viewer.close());
+  $("v-prev").addEventListener("click", () => step(-1));
+  $("v-next").addEventListener("click", () => step(1));
+  $("v-pick").addEventListener("click", () => setPick(list()[current].slug));
+  $("blind").addEventListener("click", () => setBlind(!state.blind));
+  document.querySelectorAll("[data-device]").forEach(b => b.addEventListener("click", () => setDevice(b.dataset.device)));
+  document.addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    const key = e.key.toLowerCase();
+    if (viewer.open && e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
+    else if (viewer.open && e.key === "ArrowRight") { step(1); e.preventDefault(); }
+    else if (viewer.open && key === "p") setPick(list()[current].slug);
+    else if (key === "b") setBlind(!state.blind);
+  });
+  build();
+})();
+</script>
+</body>
+</html>

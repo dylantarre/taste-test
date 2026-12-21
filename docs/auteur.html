@@ -1,0 +1,738 @@
+<!-- NOTE: Auteur, direct register: the headline is already a story about time, so the page is shot as a short film of it, with raw beans the exact colour of the page roasting as they cross the frame and ending at the cup. It prioritizes one honest demonstration over claims: the pinned peak roasts a single bean as you scroll, stops at each coffee's real roast level, and floods the frame with that coffee's first tasting note. Everything is geometry, light and type computed in vanilla WebGL2 with a held-still reduced-motion cut and an SVG fallback (degradation rung 5). Skipped: recon and moodboards, sourced or generated assets, GSAP/Lenis/Three, the approval gates (self-checked), and a hero entrance (the first painted frame is the finished one); the unbuilt directions were a paper shipping-ledger page and a technical cutaway of the 12-kilo roaster. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<!--
+COMMIT-SHEET
+1 Peak: scene 3. One macro bean roasts from raw green to medium-dark while you scroll; it stops at light, medium and medium-dark, and each stop is one of this week's coffees.
+2 Colour: oklch(0.77 0.082 156), the green of raw unroasted coffee. Tier: committed (hero, shelf), full palette only inside the peak, where the field is the first tasting note: blueberry, red apple, toffee. Not lavender, not cream, and the opposite end of the process from coffee-shop brown. Background lightness: page mean L 0.74, daylit, because the scene is a bench by a window on roast morning; shadow and material do the drama.
+3 Type: Besley (a Clarendon, the letter of freight sacks and grocers' tins; its ball terminals are bean-shaped) against Libre Franklin (a job-printer's gothic). Not Inter: this is print from the shipping room, not software. The h1 runs to 112-132px because the hero is part type-led.
+4 Grid break: the river of beans crosses the cut between scenes 1 and 2 and lies half on green, half on white.
+5 Motion budget, two scroll families: (1) the pinned scrub in the peak, with its iris wipe, (2) the three-week strip filling in scene 2. Plus state feedback: the toggle, the bag that lifts when chosen, window light that follows the pointer in the hero.
+6 Reflex check: a) coffee = cream page, brown serif, steam photo. b) "specialty" = black or white brutalist menu with a neon accent. c) ours = the raw bean's green, with roast shown as a physical process.
+7 House tells broken: near-black default -> a lit page; mono service labels -> none, only the two families; status-bar header -> the hero owns the top edge; amber as the one accent -> no accent, the coffees bring the colour; glow as depth -> one key light with real shadows.
+
+STORYBOARD (feeling: the smell of something made this week = appetite and trust)
+# | scene            | beat   | int | layout            | motion         | camera / light                    | transition out                     | fallback
+1 | Raw to cup       | hook   | 6   | full-bleed-media  | none           | high angle / window key, upper left | beans spill over the cut           | SVG beans and cup
+2 | One bag, 3 weeks | rising | 3   | editorial-columns | entrance-fill  | flat / paper                       | cut to the raw bean                | full strip, no fill
+3 | The roast        | PEAK   | 9   | pinned-canvas     | scroll-scrub   | macro / hard key on a colour wall  | iris between coffees, then cut     | three still frames, same light
+4 | Maya             | proof  | 2   | marginal-notes    | none           | static / paper                     | cut                                | same
+5 | The shelf        | door   | 5   | split-asymmetric  | state feedback | eye level / window key             | end                                | radios and prices without bags
+Peak sits at roughly 25-65% of the scroll. Assumptions: "within three weeks" is counted from the roast date; coffees run in roast order, not brief order; the bag date is the most recent Tuesday.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlewick Coffee: roasted Tuesday, in your cup by Friday</title>
+<meta name="description" content="A two-person roastery. We roast about 40 pounds a week, ship it the next morning, and send you whatever we're most excited about.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..900;1,400..900&family=Libre+Franklin:wght@400..700&display=swap" rel="stylesheet">
+<script>
+/* Decide the cut before first paint: gl = we can render the beans, film = we may also pin and scrub. */
+(function(){var d=document.documentElement,ok=false,soft=false;
+try{var g=document.createElement('canvas').getContext('webgl2');ok=!!g;if(g){var x=g.getExtension('WEBGL_debug_renderer_info');soft=/swiftshader|llvmpipe|softpipe|basic render/i.test(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER))}}catch(e){}
+d.classList.add('js');if(soft)d.classList.add('soft'); /* no GPU: same light, fewer samples, held frames instead of the scrub */
+if(ok)d.classList.add('gl');
+if(ok&&!soft&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('film')})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  /* The page colour is raw, unroasted coffee. */
+  --raw:oklch(0.77 0.082 156);
+  --raw-deep:oklch(0.68 0.085 156);
+  --ink:oklch(0.25 0.042 165);
+  --ink-2:oklch(0.35 0.05 163);
+  --paper:oklch(0.972 0.006 160);
+  --line:oklch(0.25 0.042 165 / .22);
+  --roast:oklch(0.36 0.07 45);
+  /* First tasting note of each coffee. */
+  --blueberry:oklch(0.70 0.115 278);
+  --apple:oklch(0.70 0.155 24);
+  --toffee:oklch(0.80 0.125 76);
+  --display:'Besley','Rockwell','Georgia',serif;
+  --text:'Libre Franklin','Franklin Gothic Medium','Helvetica Neue',sans-serif;
+  --out:cubic-bezier(.23,1,.32,1);
+  --edge:clamp(1.25rem,4.45vw,4rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--raw);color:var(--ink);font:400 1.0625rem/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure,blockquote,fieldset{margin:0;padding:0}
+ol,ul{list-style:none}
+fieldset{border:0;min-width:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
+canvas{display:block}
+a{color:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- controls ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.9rem 1.75rem;border:0;border-radius:999px;
+  background:var(--ink);color:var(--paper);font:600 1.0625rem/1.1 var(--text);text-decoration:none;cursor:pointer;
+  transition:background-color 160ms ease,transform 160ms var(--out)}
+.btn:active{transform:scale(.97)}
+.link{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.32em;transition:text-decoration-color 160ms ease,color 160ms ease}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
+.btn:focus-visible{border-radius:999px;outline-color:var(--ink);box-shadow:0 0 0 4px var(--paper)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:var(--roast)}
+  .link:hover{text-decoration-color:transparent}
+}
+
+/* ---------- 1. The promise ---------- */
+.hero{position:relative;min-height:max(100svh,43rem);background:var(--raw);z-index:2}
+.hero-in{position:relative;z-index:2;padding:2rem var(--edge) 0}
+.mark{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.1rem}
+.wordmark{font:700 1.6rem/1 var(--display);letter-spacing:-.035em;white-space:nowrap}
+.wick{position:relative}
+.wick::before{content:'';position:absolute;left:50%;top:.3em;width:.2em;height:.29em;margin-left:-.09em;border-radius:50%;background:var(--roast);transform:rotate(24deg)}
+.eyebrow{font-size:1rem;color:var(--ink)}
+h1{margin-top:clamp(2.6rem,7.2vh,4.3rem);font-size:clamp(3.3rem,7.75vw,8.25rem);line-height:.94;letter-spacing:-.038em}
+h1 span{display:block}
+.lede{margin-top:2.35rem;max-width:33.5rem;font-size:1.1875rem;line-height:1.48;text-wrap:pretty}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem 1.9rem;margin-top:1.7rem}
+/* The GL canvas is taller than its scene: the beans spill over the cut into scene 2. */
+.hero-gl{position:absolute;left:0;top:0;width:100%;height:calc(100% + 11rem);pointer-events:none;z-index:1;display:none}
+.gl .hero-gl{display:block}
+.cup-spot{position:absolute;right:clamp(3rem,6.4vw,7rem);top:max(44svh,19rem);width:clamp(15rem,29.5vw,30rem);aspect-ratio:1;transform:translateY(-38%);pointer-events:none}
+.flat{position:absolute;right:0;bottom:0;width:min(62vw,54rem);pointer-events:none}
+.gl .flat{display:none}
+
+/* ---------- 2. One bag, three weeks ---------- */
+.how{position:relative;background:var(--paper);padding:14rem var(--edge) 6.5rem;z-index:1}
+.how-top{display:grid;grid-template-columns:1fr auto;column-gap:2.5rem;align-items:baseline}
+.how h2{font-size:clamp(2.4rem,3.9vw,3.75rem)}
+.how-top p{font-size:1.1875rem;max-width:30ch;justify-self:end;text-align:right}
+.track{display:grid;grid-template-columns:3fr 9fr;column-gap:2.5rem;margin-top:3.5rem}
+.track li{position:relative}
+.step-a{grid-column:1;grid-row:1/3;padding-top:.25rem}
+.strip{grid-column:2;grid-row:1;position:relative;display:grid;grid-template-columns:repeat(22,1fr);height:7.5rem;margin-bottom:1.6rem}
+.strip i{position:relative;border-left:1px solid var(--line)}
+.strip i:nth-of-type(7n+1){border-left:2px solid var(--ink)}
+.strip i:last-of-type{border-right:1px solid var(--line)}
+.strip b{position:absolute;left:0;bottom:.55rem;padding-left:.45rem;font:600 .8125rem/1 var(--text)}
+.strip .fill{position:absolute;inset:0 0 2rem 0;background:var(--raw);transform-origin:0 50%}
+.strip .roasted{position:absolute;left:0;top:0;bottom:2rem;width:calc(100%/22);background:var(--roast)}
+.strip svg{position:absolute;top:calc(50% - 1rem);height:2.9rem;transform:translateY(-50%) rotate(16deg)}
+.strip-steps{grid-column:2;grid-row:2;display:grid;grid-template-columns:7fr 15fr;gap:2rem}
+.how .say{font:500 clamp(1.35rem,1.75vw,1.65rem)/1.24 var(--display);letter-spacing:-.018em;text-wrap:pretty}
+.how .n{display:block;margin-bottom:.4rem;font:600 1rem/1 var(--text)}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .strip .fill{animation:pour linear both;animation-timeline:view();animation-range:entry 40% cover 36%}
+    @keyframes pour{from{transform:scaleX(.045)}to{transform:scaleX(1)}}
+  }
+}
+
+/* ---------- 3. The roast (peak) ---------- */
+.roast{position:relative;z-index:1}
+.stage-gl,.marks,.dial{display:none}
+.roast-intro{padding:6rem var(--edge) 3rem}
+.roast h2{font-size:clamp(2.7rem,6.2vw,6rem);max-width:9ch}
+.coffee{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;padding:4.5rem var(--edge);background:var(--note)}
+.coffee h3{font-size:clamp(2.9rem,6.9vw,6.9rem);line-height:.92}
+.coffee h3 span{display:block}
+.coffee .notes{margin-top:1.5rem;font:italic 500 clamp(1.45rem,2.35vw,2.2rem)/1.22 var(--display);letter-spacing:-.015em}
+.coffee .kind{margin-top:1.15rem;font-size:1.1875rem;font-weight:500}
+.still{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.coffee>div{position:relative;z-index:1}
+.coffee svg{width:min(70%,24rem);justify-self:center}
+.gl .coffee svg{display:none}
+html:not(.gl) .still{display:none}
+#guji{--note:var(--blueberry);color:oklch(0.23 0.07 280)}
+#huila{--note:var(--apple);color:oklch(0.23 0.065 25)}
+#kettle{--note:var(--toffee);color:oklch(0.26 0.06 55)}
+
+.film .roast{height:460svh}
+.film .stage{position:sticky;top:0;height:100svh;min-height:34rem;overflow:clip;background:var(--raw)}
+.film .stage-gl{display:block;position:absolute;inset:0;width:100%;height:100%}
+.film .still{display:none}
+/* the reduced-motion cut: the same three frames, held still, one after another */
+.gl:not(.film) .coffee{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;min-height:min(100svh,46rem)}
+.gl:not(.film) #huila{align-items:flex-end;text-align:right}
+html:not(.js) .strip,html:not(.js) .weeks{display:none}
+html:not(.gl) .shelf{min-height:0}
+.film .roast-intro,.film .coffee{position:absolute;inset:0;padding:0 var(--edge);background:none;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(14px);
+  transition:opacity 220ms var(--out),transform 280ms var(--out);pointer-events:none}
+.film .coffee{align-items:flex-start;gap:0}
+.film .roast-intro.on,.film .coffee.on{opacity:1;transform:none}
+.film #huila{align-items:flex-end;text-align:right}
+.film .marks{display:block}
+.marks span{position:absolute;left:0;width:1px;height:1px}
+.film .dial{position:absolute;display:flex;left:var(--edge);right:var(--edge);bottom:1.6rem;z-index:2;color:var(--ink)}
+.dial a{position:relative;flex:1;padding:1rem 0 .55rem;font-weight:600;font-size:1rem;text-decoration:none;border-top:2px solid oklch(0.25 0.042 165 / .3)}
+.dial a::before{content:'';position:absolute;left:0;right:0;top:-3px;height:4px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform 220ms var(--out)}
+.dial a.on::before{transform:scaleX(1)}
+@media (hover:hover) and (pointer:fine){.dial a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}}
+
+/* ---------- 4. Maya ---------- */
+.proof{position:relative;background:var(--paper);padding:9.5rem var(--edge) 8.5rem;z-index:1}
+.proof figure{margin-left:25%;max-width:58rem}
+.proof blockquote{font:italic 500 clamp(2.5rem,5.7vw,5.5rem)/1.02 var(--display);letter-spacing:-.034em;text-indent:-.42em;text-wrap:balance}
+.proof figcaption{margin-top:2rem;font-size:1.1875rem}
+
+/* ---------- 5. The shelf ---------- */
+.plans{position:relative;background:var(--raw);z-index:1;padding:6rem var(--edge) 6.5rem}
+.plans form{display:grid;grid-template-columns:minmax(20rem,5fr) 8fr;column-gap:3.5rem;align-items:stretch}
+.plans h2{font-size:clamp(2.7rem,4.9vw,4.75rem)}
+.ask{display:flex;flex-direction:column;align-items:flex-start}
+.toggle{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:25rem;margin-top:2.2rem;padding:.3rem;border-radius:999px;background:var(--raw-deep)}
+.toggle::before{content:'';position:absolute;left:.3rem;top:.3rem;bottom:.3rem;width:calc(50% - .3rem);border-radius:999px;background:var(--ink);transition:transform 200ms var(--out)}
+.toggle:has(#r4:checked)::before{transform:translateX(100%)}
+.toggle label{position:relative;display:grid;place-items:center;min-height:3rem;font-weight:600;cursor:pointer;border-radius:999px;transition:color 160ms ease}
+.toggle input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.toggle label:has(:checked){color:var(--paper)}
+.toggle label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:6px}
+.weeks{width:100%;max-width:25rem;margin-top:1.6rem}
+.weeks ol{display:grid;grid-template-columns:repeat(8,1fr)}
+.weeks li{position:relative;height:3.4rem;border-left:1px solid var(--line);display:grid;place-items:center}
+.weeks li:last-child{border-right:1px solid var(--line)}
+.weeks svg{width:1.45rem;transform:rotate(14deg) scale(.95);opacity:0;transition:opacity 180ms var(--out),transform 180ms var(--out)}
+.weeks li.on svg{opacity:1;transform:rotate(14deg)}
+.weeks p{margin-top:.5rem;font-size:1rem}
+.sum{margin-top:auto;padding-top:2rem;font:500 clamp(1.35rem,1.75vw,1.65rem)/1.25 var(--display);letter-spacing:-.018em;min-height:6.6rem}
+.sum span{display:block}
+.plans .btn{margin-top:1.3rem}
+.fine{margin-top:1.1rem;font-size:1.0625rem}
+.done{margin-top:1rem;font-weight:600}
+.done:empty{display:none}
+.shelf{position:relative;display:grid;grid-template-columns:4fr 6fr;min-height:40rem}
+.bags{position:absolute;left:-7rem;top:-2rem;width:calc(100% + 7rem + var(--edge));height:calc(100% + 2rem);pointer-events:none;display:none}
+.gl .bags{display:block}
+.bag{position:relative;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;border-radius:1.25rem}
+.bag input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.bag .tag{position:relative;padding:0 0 0 2.35rem;min-height:6.1rem;z-index:1}
+.bag .tag::before{content:'';position:absolute;left:0;top:.18rem;width:1.5rem;height:1.5rem;border-radius:50%;border:2px solid var(--ink)}
+.bag .tag::after{content:'';position:absolute;left:.4rem;top:.58rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--ink);transform:scale(.6);opacity:0;transition:transform 160ms var(--out),opacity 160ms var(--out)}
+.bag:has(:checked) .tag::after{transform:none;opacity:1}
+.bag:has(:focus-visible){outline:3px solid var(--ink);outline-offset:8px}
+.bag strong{display:block;font:600 1.85rem/1.05 var(--display);letter-spacing:-.025em}
+.bag .tag span{display:block;margin-top:.35rem;font-size:1.0625rem}
+.bag .tag em{font-style:normal;font-weight:600}
+@media (hover:hover) and (pointer:fine){.bag:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}}
+
+/* ---------- Footer ---------- */
+footer{position:relative;z-index:1;background:var(--ink);color:var(--paper);padding:5rem var(--edge) 2.5rem}
+footer :focus-visible{outline-color:var(--raw)}
+.foot{display:grid;grid-template-columns:7fr 5fr;gap:3rem;align-items:end}
+footer .wordmark{font-size:clamp(2.3rem,4.4vw,4rem)}
+footer .wick::before{background:var(--raw)}
+.news label{display:block;font:600 1.5rem/1.1 var(--display);letter-spacing:-.02em}
+.row{display:flex;gap:.6rem;margin-top:1rem}
+.row input{flex:1;min-width:0;height:3.5rem;padding:0 1.25rem;border:2px solid oklch(0.77 0.082 156 / .6);border-radius:999px;background:transparent;color:var(--paper);font:400 1.0625rem var(--text);transition:border-color 160ms ease,background-color 160ms ease,color 160ms ease}
+.row input::placeholder{color:oklch(0.84 0.03 160)}
+.row input:focus{outline:3px solid var(--raw);outline-offset:3px;border-color:var(--paper);background:var(--paper);color:var(--ink)}
+.row input:focus::placeholder{color:var(--ink-2)}
+.news .btn{background:var(--raw);color:var(--ink)}
+.news .btn:focus-visible{outline-color:var(--raw);box-shadow:0 0 0 4px var(--ink)}
+@media (hover:hover) and (pointer:fine){.news .btn:hover{background:var(--paper)}}
+.msg{min-height:1.6rem;margin-top:.7rem;font-size:1rem}
+.base{display:flex;flex-wrap:wrap;gap:.8rem 2.2rem;align-items:center;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid oklch(0.77 0.082 156 / .35)}
+.base span{margin-right:auto}
+.base a{padding:.5rem 0}
+
+/* ---------- smaller frames ---------- */
+@media (max-width:1100px){
+  .cup-spot{top:auto;bottom:15%;width:19rem;transform:none}
+  .strip svg,.strip .wed,.strip i:last-of-type b{display:none}
+  .plans form{grid-template-columns:1fr;row-gap:2.5rem}
+  .shelf{order:-1;min-height:34rem}
+  .plans form{display:flex;flex-direction:column;align-items:stretch}
+  .ask{display:contents}
+  .ask h2{order:-3}.ask .toggle{order:-2;margin-top:0}.ask .weeks{order:-1;margin-top:-1rem}
+  .ask .btn{align-self:flex-start;margin-top:-1rem}.ask .sum{margin:0;padding:0;min-height:0}.ask .fine{margin-top:-1rem}
+}
+@media (max-width:760px){
+  .hero{min-height:max(100svh,52.75rem)}
+  .hero-in{padding-top:1.25rem}
+  .wordmark{font-size:1.5rem}
+  .mark{flex-direction:column;gap:.45rem}
+  h1{margin-top:1.6rem;font-size:clamp(2.9rem,14.6vw,5.4rem)}
+  h1 .w{display:block}
+  .lede{margin-top:1.15rem;font-size:1.0625rem;line-height:1.45}
+  .go{margin-top:1.2rem;gap:.6rem 1.4rem}
+  .hero-gl{height:calc(100% + 7rem)}
+  .cup-spot{top:auto;bottom:1.2rem;right:.6rem;width:12rem;transform:none}
+  .how{padding:9.5rem var(--edge) 4.5rem}
+  .how-top{grid-template-columns:1fr;gap:1rem}
+  .how-top p{justify-self:start;text-align:left}
+  .track{display:block;margin-top:2.5rem}
+  .strip{height:5.5rem;margin:2.2rem 0 1.4rem}
+  .strip i{border-left-color:transparent}
+  .strip b{font-size:.8125rem;padding-left:.25rem}
+  .strip svg{height:2rem}
+  .strip-steps{grid-template-columns:1fr;gap:1.8rem}
+  .film .roast{height:400svh}
+  .coffee{grid-template-columns:1fr;padding:3.5rem var(--edge)}
+  .coffee svg{order:-1}
+  .coffee h3{font-size:clamp(3rem,15vw,5rem)}
+  .coffee .notes{margin-top:1rem}.coffee .kind{margin-top:.7rem}
+  .film .dial{bottom:.9rem}
+  .proof{padding:6rem var(--edge) 5.5rem}
+  .proof figure{margin-left:0}
+  .proof blockquote{text-indent:0}
+  .plans{padding:4.5rem var(--edge) 5rem}
+  .shelf{min-height:19.75rem;grid-template-columns:1fr 1.12fr;margin:0 -.4rem}
+  .bag strong{font-size:1.4rem}
+  .bag .tag{padding-left:1.95rem;min-height:5.6rem}
+  .bag .tag span{font-size:1rem}
+  .bag .tag::before{width:1.35rem;height:1.35rem;top:.02rem}.bag .tag::after{left:.36rem;top:.38rem;width:.63rem;height:.63rem}
+  .foot{grid-template-columns:minmax(0,1fr);gap:2.8rem}
+  .news .btn{padding-inline:1.3rem}
+  .base{margin-top:2.5rem}.base span{flex-basis:100%}
+}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+  .film .roast-intro,.film .coffee,.film #huila{justify-content:flex-end;padding-bottom:7.2rem;align-items:flex-start;text-align:left}
+  .gl:not(.film) .coffee,.gl:not(.film) #huila{justify-content:flex-end;padding-bottom:3rem;align-items:flex-start;text-align:left;min-height:44rem}
+  .coffee .notes{text-wrap:balance}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){
+  .btn,.toggle::before,.weeks svg,.bag .tag::after{transition-property:opacity,background-color,color}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="bean" viewBox="0 0 60 84"><ellipse cx="30" cy="42" rx="28" ry="40" fill="currentColor"/><path d="M33 4C22 24 41 34 31 52c-5 9-6 18-2 28" fill="none" stroke="var(--crease,oklch(0.72 0.07 70))" stroke-width="4.5" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header class="hero" id="top">
+  <canvas class="hero-gl" aria-hidden="true"></canvas>
+  <div class="cup-spot" aria-hidden="true"></div>
+  <svg class="flat" viewBox="0 0 860 420" aria-hidden="true">
+    <g style="--crease:oklch(0.62 0.06 150)" color="oklch(0.72 0.07 140)"><use href="#bean" x="0" y="300" width="60" height="84"/></g>
+    <g color="oklch(0.76 0.1 95)" style="--crease:oklch(0.6 0.08 80)"><use href="#bean" x="110" y="320" width="60" height="84"/></g>
+    <g color="oklch(0.6 0.1 62)"><use href="#bean" x="220" y="310" width="60" height="84"/></g>
+    <g color="oklch(0.46 0.09 50)"><use href="#bean" x="330" y="325" width="60" height="84"/></g>
+    <g color="oklch(0.34 0.06 45)"><use href="#bean" x="440" y="300" width="60" height="84"/></g>
+    <circle cx="670" cy="200" r="180" fill="var(--paper)"/><circle cx="670" cy="200" r="112" fill="oklch(0.9 0.01 160)"/><circle cx="670" cy="200" r="100" fill="oklch(0.24 0.045 45)"/>
+  </svg>
+  <div class="hero-in">
+    <div class="mark">
+      <span class="wordmark" role="img" aria-label="Kettlewick Coffee">Kettlew<span class="wick">&#305;</span>ck Coffee</span>
+      <p class="eyebrow">Small-batch coffee subscription</p>
+    </div>
+    <h1><span>Roasted <span class="w" style="display:inline">Tuesday.</span></span> <span>In your cup</span> <span>by Friday.</span></h1>
+    <p class="lede">We're a two-person roastery. We roast about 40 pounds a week, ship it the next morning, and send you whatever we're most excited about.</p>
+    <div class="go"><a class="btn" href="#plans">Start a subscription</a><a class="link" href="#coffees">See this week's coffees</a></div>
+  </div>
+</header>
+
+<main>
+<section class="how" aria-labelledby="how-h">
+  <div class="how-top"><h2 id="how-h">How it works</h2><p>Two people, one 12-kilo roaster.</p></div>
+  <ol class="track">
+    <li class="step-a"><p class="say"><span class="n">1</span>Pick your rhythm: every 2 weeks or every 4 weeks.</p></li>
+    <li class="strip" aria-hidden="true" role="presentation"></li>
+    <li class="strip-steps" role="presentation"><p class="say"><span class="n">2</span>We roast on Tuesday and ship Wednesday morning.</p><p class="say"><span class="n">3</span>Brew within three weeks. Every bag has its roast date on the front.</p></li>
+  </ol>
+</section>
+
+<section class="roast" id="coffees" aria-labelledby="roast-h">
+  <div class="marks" aria-hidden="true"></div>
+  <div class="stage">
+    <canvas class="stage-gl" aria-hidden="true"></canvas>
+    <div class="roast-intro on"><h2 id="roast-h">This week's coffees</h2></div>
+    <article class="coffee" id="guji"><div><h3><span>Guji,</span> <span>Ethiopia</span></h3><p class="notes">Blueberry, jasmine, lemon curd</p><p class="kind">Natural. Light roast.</p></div><canvas class="still" data-stop="1" aria-hidden="true"></canvas><svg viewBox="0 0 60 84" aria-hidden="true" color="oklch(0.58 0.1 60)"><use href="#bean"/></svg></article>
+    <article class="coffee" id="huila"><div><h3><span>Huila,</span> <span>Colombia</span></h3><p class="notes">Red apple, panela, cocoa</p><p class="kind">Washed. Medium roast.</p></div><canvas class="still" data-stop="2" aria-hidden="true"></canvas><svg viewBox="0 0 60 84" aria-hidden="true" color="oklch(0.43 0.085 48)"><use href="#bean"/></svg></article>
+    <article class="coffee" id="kettle"><div><h3><span>Kettle</span> <span>Blend</span></h3><p class="notes">Hazelnut, milk chocolate, toffee</p><p class="kind">Brazil and Guatemala. Medium-dark roast.</p></div><canvas class="still" data-stop="3" aria-hidden="true"></canvas><svg viewBox="0 0 60 84" aria-hidden="true" color="oklch(0.31 0.055 42)"><use href="#bean"/></svg></article>
+    <nav class="dial" aria-label="This week's coffees by roast"><a href="#s1">Light</a><a href="#s2">Medium</a><a href="#s3">Medium-dark</a></nav>
+  </div>
+</section>
+
+<section class="proof" aria-label="From a subscriber">
+  <figure><blockquote>&ldquo;The only subscription I've never paused.&rdquo;</blockquote><figcaption>Maya R., subscriber since 2022</figcaption></figure>
+</section>
+
+<section class="plans" id="plans" aria-labelledby="plans-h">
+  <form novalidate>
+    <div class="ask">
+      <h2 id="plans-h">Pick your rhythm</h2>
+      <fieldset class="toggle"><legend class="vh">Delivery rhythm</legend>
+        <label><input type="radio" name="rhythm" id="r2" value="2" checked>Every 2 weeks</label>
+        <label><input type="radio" name="rhythm" id="r4" value="4">Every 4 weeks</label>
+      </fieldset>
+      <div class="weeks"><ol aria-hidden="true"></ol><p id="weeks-t">Four deliveries in eight weeks</p></div>
+      <p class="sum" aria-live="polite"></p>
+      <button class="btn" type="submit">Start a subscription</button>
+      <p class="fine">Shipping is free. Skip, pause, or cancel anytime.</p>
+      <p class="done" role="status"></p>
+    </div>
+    <div class="shelf" role="radiogroup" aria-label="Bags per delivery">
+      <canvas class="bags" aria-hidden="true"></canvas>
+      <label class="bag"><input type="radio" name="bags" value="1"><span class="tag"><strong>One bag</strong><span>$19 per delivery</span></span></label>
+      <label class="bag"><input type="radio" name="bags" value="2" checked><span class="tag"><strong>Two bags</strong><span>$36 per delivery</span><span><em>Most popular</em></span></span></label>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <span class="wordmark" role="img" aria-label="Kettlewick Coffee">Kettlew<span class="wick">&#305;</span>ck Coffee</span>
+    <form class="news" novalidate>
+      <label for="email">Newsletter</label>
+      <div class="row"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="news-m"><button class="btn" type="submit">Subscribe</button></div>
+      <p class="msg" id="news-m" role="status"></p>
+    </form>
+  </div>
+  <div class="base"><span>Roasting since 2019</span><a class="link" href="#top">Instagram</a><a class="link" href="#top">Wholesale</a></div>
+</footer>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement, SOFT = root.classList.contains('soft'), FILM = root.classList.contains('film');
+const NS = 'http://www.w3.org/2000/svg';
+const beanSVG = () => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 60 84'); const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#bean'); s.append(u); return s; };
+
+/* ================= page logic (works without WebGL) ================= */
+// The life of one bag: 22 days, Tuesday to the third Tuesday after.
+{
+  const strip = $('.strip'), days = ['Tue', 'Wed', '', 'Fri'];
+  strip.innerHTML = '<div class="fill"></div><div class="roasted"></div>';
+  for (let i = 0; i < 22; i++) { const c = document.createElement('i'); const n = days[i] || (i % 7 === 0 ? 'Tue' : ''); if (n) c.innerHTML = `<b class="${n.toLowerCase()}">${n}</b>`; strip.append(c); }
+  const b = beanSVG(); b.style.cssText = 'left:calc(100%/22*.5);translate:-50% 0;color:oklch(0.5 0.09 52)'; strip.append(b);
+}
+// Rhythm + bag choice
+const weeks = $('.weeks ol'), form = $('.plans form');
+for (let i = 0; i < 8; i++) { const li = document.createElement('li'); li.append(beanSVG()); li.style.color = 'oklch(0.36 0.07 45)'; weeks.append(li); }
+const val = n => form.elements[n].value;
+function sync() {
+  const r = +val('rhythm'), b = +val('bags');
+  [...weeks.children].forEach((li, i) => li.classList.toggle('on', i % r === 0));
+  $('#weeks-t').textContent = (r === 2 ? 'Four' : 'Two') + ' deliveries in eight weeks';
+  $('.sum').innerHTML = `<span>${b === 1 ? 'One bag' : 'Two bags'} every ${r} weeks.</span> <span>$${b === 1 ? 19 : 36} per delivery.</span>`;
+  $('.done').textContent = '';
+}
+form.addEventListener('change', () => { sync(); pick && pick(); });
+form.addEventListener('submit', e => { e.preventDefault(); $('.done').textContent = "This is a demo page, so nothing was ordered."; });
+let pick = null, Q = 1, late = 0, last = 0; sync();
+$('.news').addEventListener('submit', e => {
+  e.preventDefault(); const f = $('#email'), ok = f.value && f.checkValidity();
+  f.setAttribute('aria-invalid', ok ? 'false' : 'true');
+  $('#news-m').textContent = ok ? 'This is a demo page, so nothing was sent.' : 'Enter an email address, like you@example.com.';
+  if (!ok) f.focus();
+});
+if (!root.classList.contains('gl')) return;
+
+/* ================= the camera, the light, the beans ================= */
+const V = { sub: (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]], dot: (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross: (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]],
+  norm: a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); } };
+const qAxis = (ax, t) => { const s = Math.sin(t / 2), a = V.norm(ax); return [a[0]*s, a[1]*s, a[2]*s, Math.cos(t / 2)]; };
+const qMul = (a, b) => [a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1], a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0], a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3], a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
+const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const lch = (L, C, h) => { const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+  const l = (L + .3963377774*a + .2158037573*b) ** 3, m = (L - .1055613458*a - .0638541728*b) ** 3, s = (L - .0894841775*a - 1.291485548*b) ** 3;
+  return [4.0767416621*l - 3.3077115913*m + .2309699292*s, -1.2684380046*l + 2.6097574011*m - .3413193965*s, -.0041960863*l - .7034186147*m + 1.707614701*s].map(x => clamp(x)); };
+
+const RAW = lch(.77, .082, 156), BLUE = lch(.70, .115, 278), RED = lch(.70, .155, 24), TOF = lch(.80, .125, 76);
+const STOPS = [[0,.735,.078,142],[.15,.76,.09,112],[.3,.70,.11,84],[.42,.60,.11,66],[.52,.52,.102,57],[.68,.415,.085,48],[.85,.315,.062,43],[1,.22,.036,40]];
+const LUT = new Float32Array(17 * 3);
+for (let i = 0; i < 17; i++) { const t = i / 16; let k = 0; while (k < STOPS.length - 2 && STOPS[k + 1][0] < t) k++; const A = STOPS[k], B = STOPS[k + 1], u = clamp((t - A[0]) / (B[0] - A[0])); LUT.set(lch(mix(A[1], B[1], u), mix(A[2], B[2], u), mix(A[3], B[3], u)), i * 3); }
+
+const glc = document.createElement('canvas');
+const gl = glc.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
+if (!gl) { root.classList.remove('gl', 'film'); return; }
+
+/* ---------- shaders ---------- */
+const VS = `#version 300 es
+layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec2 aX;
+layout(location=3) in vec3 iPos;layout(location=4) in vec4 iQ;layout(location=5) in vec4 iS;
+uniform mat4 uVP;out vec3 vP,vN,vO;out vec2 vX;out vec2 vS;flat out vec4 vQ;
+vec3 rot(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
+void main(){vec3 st=vec3(1.,iS.w,1.);vec3 p=iPos+rot(iQ,aP*st*iS.x);vP=p;vN=rot(iQ,aN/st);vO=aP;vX=aX;vS=iS.yz;vQ=iQ;gl_Position=uVP*vec4(p,1.);}`;
+const FSD = `#version 300 es
+precision highp float;void main(){}`;
+const FS = `#version 300 es
+precision highp float;precision highp sampler2D;
+#define SG ${SOFT ? 12 : 40}
+#define SO ${SOFT ? 7 : 20}
+#define BG ${SOFT ? 8 : 24}
+#define BO ${SOFT ? 5 : 10}
+#define AG ${SOFT ? 12 : 36}
+#define AO ${SOFT ? 6 : 16}
+in vec3 vP,vN,vO;in vec2 vX;in vec2 vS;flat in vec4 vQ;out vec4 o;
+vec3 rot(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
+uniform vec3 uL,uV,uField,uField2,uAlb,uTint,uLut[17];uniform mat4 uLM,uSM;uniform vec2 uLE,uSE;uniform float uLZ,uSZ;
+uniform sampler2D uLD,uSD,uTex;uniform int uMat;uniform float uDetail,uSoft,uAoR,uIris,uUnit;uniform vec2 uC;uniform vec4 uWin;uniform vec2 uRes;
+float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+vec2 vog(int i,int n,float a){float r=sqrt((float(i)+.5)/float(n)),t=float(i)*2.399963+a;return r*vec2(cos(t),sin(t));}
+float h3(vec3 p){uvec3 q=uvec3(ivec3(p)+4096);uint n=q.x*1597334677u^q.y*3812015801u^q.z*2798796415u;n=(n^(n>>15))*2246822519u;n^=n>>13;return float(n&0xffffffu)/16777215.;}
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float bump(vec3 p){vec3 q=p+vS.y*17.;q.yz+=.10*n3(q*4.);float b=n3(q*vec3(2.4,8.,8.))*.46;b+=(1.-abs(2.*n3(q*vec3(5.,19.,19.))-1.))*.26;if(uDetail>.5)b+=n3(q*vec3(22.,52.,52.))*.17+n3(q*110.)*.035+.03;else b+=.13;return b;}
+float key(vec3 p,float a){vec4 c=uLM*vec4(p,1.);vec2 uv=c.xy*.5+.5;if(max(abs(c.x),abs(c.y))>.985)return 1.;float z=c.z*.5+.5;int nb=uMat==9||uMat==8?BG:BO;float bz=1.1*uUnit/(2.*uLZ);float av=0.,k=0.;float sr=uSoft*90.*uUnit;
+ for(int i=0;i<nb;i++){float d=texture(uLD,uv+vog(i,nb,a)*sr/uLE*.5).r;if(d<z-bz*2.){av+=d;k++;}}
+ if(k<.5)return 1.;float pen=clamp((z-av/k)*2.*uLZ*uSoft,1.*uUnit,60.*uUnit);float s=0.;
+ int n=uMat==9||uMat==8?SG:SO;for(int i=0;i<n;i++){vec2 v=vog(i,n,a);s+=step(z-bz*(1.+pen*.12*length(v)),texture(uLD,uv+v*pen/uLE*.5).r);}return s/float(n);}
+float sky(vec3 p,float a){vec4 c=uSM*vec4(p,1.);vec2 uv=c.xy*.5+.5;if(max(abs(c.x),abs(c.y))>.985)return 1.;float z=c.z*.5+.5,s=0.;int n=uMat==9||uMat==8?AG:AO;
+ for(int i=0;i<n;i++){vec2 v=vog(i,n,a)*uAoR;float h=(z-texture(uSD,uv+v/uSE*.5).r)*2.*uSZ-1.5*uUnit;s+=clamp(h/(length(v)+5.*uUnit),0.,1.);}return 1.-s/float(n);}
+vec3 enc(vec3 c){c=max(c,0.);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
+float box(vec2 p,vec2 b,float s){vec2 d=smoothstep(b+s,b-s,abs(p));return d.x*d.y;}
+void main(){
+ float a=ign(gl_FragCoord.xy)*6.2832;vec3 L=uL;
+ if(uMat==9){ // the surface the scene stands on: transparent, carries only the shadow
+  float k=key(vP,a),s=sky(vP,a);float al=1.-(.50+.50*k)*mix(.58,1.,s);o=vec4(uTint*al,al);return;}
+ if(uMat==8){ // the wall behind the peak: opaque, carries the colour of the first tasting note
+  float k=key(vP,a),s=sky(vP,a);float r=length(vP.xy-uC);float e=1.-smoothstep(uIris-1.5,uIris+1.5,r);
+  vec3 f=mix(uField,uField2,e);float pool=1.05-.30*smoothstep(.15,1.15,length((vP.xy/uRes-vec2(-.18,.2))*vec2(1.,.8)));
+  f*=pool;vec3 c=f*mix(mix(vec3(.30),f/(dot(f,vec3(.333))+.02)*.34,.5),vec3(1.),k*.9+.1)*mix(.7,1.,s);
+  o=vec4(enc(c)+(ign(gl_FragCoord.xy+7.)-.5)*.012,1.);return;}
+ vec3 N=normalize(vN);if(!gl_FrontFacing&&uMat!=0)N=-N;vec3 alb=uAlb;float ro=.5,F0=.04,cav=1.;float rst=vS.x;
+ if(uMat==0){
+  float e=uDetail>.5?.006:.02;float b=bump(vO);vec3 g=vec3(bump(vO+vec3(e,0,0)),bump(vO+vec3(0,e,0)),bump(vO+vec3(0,0,e)))-b;
+  vec3 bn=g/e; // object-space bump, turned with the bean
+  vec3 wg=rot(vQ,bn);wg-=N*dot(N,wg);
+  float amp=mix(.013,.026,smoothstep(.1,.6,rst))*(uDetail>.5?1.:1.05)*smoothstep(.0,.55,dot(N,uV));N=normalize(N-wg*amp);
+  float t=clamp(rst-(b-.45)*.13+(n3(vO*2.3+vS.y*9.)-.5)*.10,0.,1.)*16.;int i=int(min(t,15.));alb=mix(uLut[i],uLut[i+1],t-float(i));
+  alb*=.78+.42*b;
+  vec3 chaff=mix(vec3(.55,.56,.36),mix(vec3(.62,.42,.22),vec3(.33,.19,.10),smoothstep(.45,.9,rst)),smoothstep(.1,.45,rst));
+  alb=mix(alb,chaff,vX.x*(.62+.3*n3(vO*vec3(14.,40.,40.))));cav=vX.y;
+  ro=mix(.62,.40,smoothstep(.3,.9,rst))+.12*(b-.5);F0=.045;}
+ if(uMat==1){ro=.16;F0=.045;float r=length(vO.xy);if(r>.64&&vO.z<.2){vec4 t=texture(uTex,vO.xy*.5+.5);alb=mix(alb,t.rgb*t.rgb,t.a*smoothstep(.3,.6,N.z));}}
+ if(uMat==2){ro=.05;F0=.035;float r=length(vO.xy)/.556;alb=mix(uAlb,uAlb*vec3(3.2,2.6,2.),smoothstep(.86,1.,r));N=normalize(N+vec3(vO.xy,0.)*.10*smoothstep(.9,1.,r));}
+ if(uMat==3){ro=.42;F0=.05;if(N.y<0.&&abs(vO.x)<.36){vec4 t=texture(uTex,vec2(vO.x/.72+.5,vO.z));alb=mix(alb,t.rgb*t.rgb,t.a);ro=mix(ro,.7,t.a);}}
+ vec3 Vw=uV;float nl=max(dot(N,L),0.);float k=key(vP+N*1.4*uUnit,a),s=sky(vP+N*1.*uUnit,a);
+ vec3 H=normalize(L+Vw);float nh=max(dot(N,H),0.),nv=max(dot(N,Vw),.02),vh=max(dot(Vw,H),0.);
+ float a2=ro*ro;a2*=a2;float D=a2/(3.1416*pow(nh*nh*(a2-1.)+1.,2.));float kk=(ro+1.);kk=kk*kk/8.;
+ float G=1./(4.*(nl*(1.-kk)+kk)*(nv*(1.-kk)+kk));float F=F0+(1.-F0)*pow(1.-vh,5.);
+ vec3 kc=vec3(1.,.955,.88)*2.35;
+ float up=N.z*.5+.5;vec3 bounce=mix(uField,uField2,step(length(vP.xy-uC),uIris))*.62;
+ vec3 am=mix(bounce*.55,vec3(.80,.90,1.)*.72,up)*mix(.22,1.,s)*cav;
+ vec3 c=alb*(kc*nl*k/3.1416*1.35+am);
+ c+=kc*D*G*F*nl*k*(uMat>0&&uMat<3?.25:1.);
+ vec3 R=reflect(-Vw,N);float fr=F0+(1.-F0)*pow(1.-nv,5.);
+ vec3 env=mix(bounce,vec3(.86,.94,1.)*.8,smoothstep(-.3,.6,R.z));
+ if(uMat==1||uMat==2){if(R.z>.05){vec2 q=vP.xy+R.xy/R.z*uWin.w-uWin.xy;float w=box(q,vec2(.62,.8)*uWin.z,.02*uWin.z)*(1.-box(q,vec2(.03,9.)*uWin.z,.012*uWin.z))*(1.-box(q-vec2(0.,.1*uWin.z),vec2(9.,.03)*uWin.z,.012*uWin.z));env+=vec3(1.,.98,.94)*w*(uMat==2?10.:6.);}}
+ c+=env*fr*mix(.25,1.,s)*cav*(uMat==0?mix(.35,.8,smoothstep(.3,.9,rst)):1.);
+ c=mix(c,1.-exp(-c*1.15),smoothstep(.55,1.2,max(c.r,max(c.g,c.b))));
+ o=vec4(enc(c)+(ign(gl_FragCoord.xy+3.)-.5)*.014,1.);}`;
+function prog(vs, fs) { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const nm = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[nm] = gl.getUniformLocation(p, nm); } return { p, u }; }
+
+/* ---------- meshes ---------- */
+const inst = gl.createBuffer();
+function mesh(P, X, nu, nv, wrap) { // grid of positions -> smooth normals -> VAO
+  const n = P.length / 3, N = new Float32Array(n * 3), I = []; const cols = nv + 1;
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * cols + j, b = a + cols; I.push(a, b, a + 1, a + 1, b, b + 1); }
+  for (let k = 0; k < I.length; k += 3) { const [a, b, c] = [I[k] * 3, I[k + 1] * 3, I[k + 2] * 3]; const e1 = [P[b]-P[a], P[b+1]-P[a+1], P[b+2]-P[a+2]], e2 = [P[c]-P[a], P[c+1]-P[a+1], P[c+2]-P[a+2]], f = V.cross(e1, e2); for (const q of [a, b, c]) { N[q] += f[0]; N[q+1] += f[1]; N[q+2] += f[2]; } }
+  if (wrap) for (let i = 0; i <= nu; i++) { const a = i * cols * 3, b = (i * cols + nv) * 3; for (let k = 0; k < 3; k++) { const s = N[a+k] + N[b+k]; N[a+k] = N[b+k] = s; } }
+  return raw(P, N, X || new Float32Array(n * 2).fill(1), new Uint32Array(I));
+}
+function raw(P, N, X, I) {
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  [[P, 3], [N, 3], [X, 2]].forEach(([d, s], i) => { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, s, gl.FLOAT, false, 0, 0); });
+  gl.bindBuffer(gl.ARRAY_BUFFER, inst);
+  [[3, 3, 0], [4, 4, 12], [5, 4, 28]].forEach(([l, s, o]) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, s, gl.FLOAT, false, 44, o); gl.vertexAttribDivisor(l, 1); });
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW); gl.bindVertexArray(null);
+  return { vao, n: I.length };
+}
+// One coffee bean: domed back, flat face, two lobes rolling into an S-shaped crease.
+function beanMesh(nu, nv) {
+  const P = [], X = [];
+  for (let i = 0; i <= nu; i++) { const A = mix(.004, Math.PI - .004, i / nu);
+    for (let j = 0; j <= nv; j++) { let s = j / nv * 4 - 1; // -1..3 around; crease sits at b=-90deg
+      let b; if (s < 1) b = -Math.PI / 2 + Math.PI / 2 * Math.sign(s) * Math.abs(s) ** 1.75; else b = (s - 1) * Math.PI / 2;
+      const x = Math.cos(A), r = Math.sin(A), y = r * Math.cos(b), z = r * Math.sin(b);
+      let px = x, py = y * .735 * (1 - .07 * x), pz, m = 0, ao = 1;
+      if (z >= 0) pz = z * .52; else { const f = -z; pz = -.285 * (1 - (1 - f) ** 2.1);
+        const d = py - .078 * Math.sin(x * 2.9 + .2) + .012 * Math.sin(x * 11 + 1), e = 1 - ss(.80, 1.0, Math.abs(x)), w = ss(.0, .35, f);
+        pz += (.115 * Math.exp(-((d / .17) ** 2)) + .13 * Math.exp(-((d / .040) ** 2))) * e * w;
+        m = Math.exp(-((d / .043) ** 2)) * e * w; ao = 1 - .62 * Math.exp(-((d / .060) ** 2)) * e * w; }
+      const lump = 1 + .010 * Math.sin(x * 4.1 + y * 3 + 1) + .008 * Math.sin(y * 6.3 - x * 2.2 + z * 4) + .008 * Math.sin(x * 9 + z * 7); P.push(px * lump, py * lump, pz * lump); X.push(m, ao); } }
+  return mesh(P, X, nu, nv, true);
+}
+const crom = (pts, n) => { const o = []; for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)]; for (let k = 0; k < n; k++) { const t = k / n; o.push(p1.map((_, c) => .5 * (2 * p1[c] + (p2[c] - p0[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t * t + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * t ** 3))); } } o.push(pts[pts.length - 1]); return o; };
+function lathe(prof, seg = 128, sm = 6) { const p = crom(prof, sm), P = []; for (const [r, z] of p) for (let j = 0; j <= seg; j++) { const t = j / seg * Math.PI * 2; P.push(Math.max(r, .0005) * Math.cos(t), Math.max(r, .0005) * Math.sin(t), z); } return mesh(P, null, p.length - 1, seg, true); }
+// A flat-bottomed coffee bag: rounded-rectangle rings, sides folding in as the depth closes to a seam.
+function bagMesh() {
+  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return mix(mix(hash(i, j), hash(i + 1, j), u), mix(hash(i, j + 1), hash(i + 1, j + 1), u), v); };
+  const seg = 240, P = [], rings = [];
+  rings.push([0, 0, .004], [.29, .12, .004], [.303, .152, .012], [.308, .16, .03]);
+  for (let i = 1; i <= 90; i++) { const v = .03 + i / 90 * .875; const c = ss(.50, .90, v); rings.push([.308 + .012 * c, mix(.16, .014, c), v, c]); }
+  rings.push([.325, .030, .908, 1], [.327, .036, .92, 1], [.327, .036, .975, 1], [.325, .030, .988, 1], [.30, .012, .992, 1], [0, 0, .992, 1]);
+  for (const [hw, hd, z, c = 0] of rings) { const rc = Math.min(.03, hd * .95), a = Math.max(hw - rc, 0), b = Math.max(hd - rc, 0), q = Math.PI / 2 * rc, per = 4 * a + 4 * b + 4 * q;
+    for (let j = 0; j <= seg; j++) { let s = j / seg * per, x, y, nx, ny; const side = (l) => { if (s <= l) return true; s -= l; return false; };
+      if (side(b)) { x = hw; y = s; nx = 1; ny = 0; } else if (side(q)) { const t = s / (q || 1) * Math.PI / 2; nx = Math.cos(t); ny = Math.sin(t); x = a + rc * nx; y = b + rc * ny; }
+      else if (side(2 * a)) { x = a - s; y = hd; nx = 0; ny = 1; } else if (side(q)) { const t = Math.PI / 2 + s / (q || 1) * Math.PI / 2; nx = Math.cos(t); ny = Math.sin(t); x = -a + rc * nx; y = b + rc * ny; }
+      else if (side(2 * b)) { x = -hw; y = b - s; nx = -1; ny = 0; } else if (side(q)) { const t = Math.PI + s / (q || 1) * Math.PI / 2; nx = Math.cos(t); ny = Math.sin(t); x = -a + rc * nx; y = -b + rc * ny; }
+      else if (side(2 * a)) { x = -a + s; y = -hd; nx = 0; ny = -1; } else if (side(q)) { const t = Math.PI * 1.5 + s / (q || 1) * Math.PI / 2; nx = Math.cos(t); ny = Math.sin(t); x = a + rc * nx; y = -b + rc * ny; }
+      else { x = hw; y = -b + s; nx = 1; ny = 0; }
+      if (z > .03 && z < .906) { const g = Math.sin(Math.PI * ss(.42, .93, z)) * .085; x -= Math.sign(nx) * nx * nx * g * (1 - Math.min(1, Math.abs(y) / (hd + .001)) ** 1.5);
+        const f = Math.abs(ny), amp = .35 + 1.5 * ss(.45, .8, z); const k = (vn(x * 7 + y * 9 + 3, z * 4) - .5) * .020 + (Math.abs(vn(x * 13 + z * 9 + y * 5, z * 6 - x * 7) - .5)) * .014 * amp - .004; const bulge = .018 * Math.cos(x / hw * 1.45) * Math.sin(Math.PI * clamp(z / .75));
+        y += ny * (k * amp + bulge) * f; x += nx * k * .35 * (1 - ss(.4, .6, z)); }
+      P.push(x, y, z); } }
+  return mesh(P, null, rings.length - 1, seg, true);
+}
+const M = { bean: SOFT ? beanMesh(20, 32) : beanMesh(40, 56) };
+const lazy = (k, f) => M[k] || (M[k] = f());
+const plane = (() => { const P = [-1,-1,0, 1,-1,0, -1,1,0, 1,1,0]; return raw(P, [0,0,1,0,0,1,0,0,1,0,0,1], new Float32Array(8), new Uint32Array([0,1,2,2,1,3])); })();
+const wall = (w, h, x = 0, y = 0) => { const f = new Float32Array([x, y, 0, 0, 0, 0, 1, w, 0, 0, h / w]); return f; };
+
+/* ---------- textures drawn in type ---------- */
+function tex(c, t = gl.createTexture()) { gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; }
+const cnv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+const DISP = "Besley, Rockwell, Georgia, serif", TXT = "'Libre Franklin', 'Helvetica Neue', sans-serif", INK = '#0d2a1e';
+function saucerTex() { const [c, g] = cnv(1536, 1536); g.translate(768, 768); g.fillStyle = INK; g.font = `600 92px ${DISP}`; g.textBaseline = 'middle'; g.textAlign = 'center';
+  const ring = (str, mid, R) => { const w = [...str].map(ch => g.measureText(ch).width + 3), tot = w.reduce((a, b) => a + b, 0) / R; let t = mid - tot / 2 * (Math.sin(mid) > 0 ? -1 : 1); [...str].forEach((ch, i) => { const d = w[i] / R, s = Math.sin(mid) > 0 ? -1 : 1; t += s * d / 2; g.save(); g.rotate(t); g.translate(R, 0); g.rotate(s > 0 ? Math.PI / 2 : -Math.PI / 2); g.fillText(ch, 0, 0); g.restore(); t += s * d / 2; }); };
+  ring('Kettlewick Coffee', Math.PI / 2 + .12, 628); return c; }
+const lastTue = (() => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 5) % 7)); return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }); })();
+function labelTex(a, b, note) { const [c, g] = cnv(1024, 1422); g.fillStyle = '#f3f7f4'; g.fillRect(176, 560, 672, 640); g.fillStyle = INK; g.textAlign = 'left';
+  g.font = `700 60px ${DISP}`; g.fillText('Kettlewick', 222, 655); g.font = `600 34px ${TXT}`; g.fillText('Coffee', 224, 702);
+  g.font = `600 ${b.length > 7 ? 88 : 104}px ${DISP}`; g.fillText(a, 218, 850); g.fillText(b, 218, 945);
+  g.fillRect(222, 1010, 580, 5); g.font = `600 38px ${TXT}`; g.fillText('Roasted Tuesday,', 222, 1080); g.fillText(lastTue, 222, 1130); return c; }
+const T = {}; const blank = tex(cnv(2, 2)[0]);
+function textures() { T.saucer = tex(saucerTex(), T.saucer); T.huila = tex(labelTex('Huila,', 'Colombia'), T.huila); T.guji = tex(labelTex('Guji,', 'Ethiopia'), T.guji); T.kettle = tex(labelTex('Kettle', 'Blend'), T.kettle); }
+textures();
+
+/* ---------- renderer ---------- */
+const PM = prog(VS, FS), PD = prog(VS, FSD);
+const SM = SOFT ? 1024 : 2048, depth = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT32F, SM, SM); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, t, 0); gl.drawBuffers([gl.NONE]); return { t, f }; };
+const D1 = depth(), D2 = depth(); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+function lightM(l, W, H, Z, c = [0, 0, 0]) { const s = Math.abs(l[2]) > .999 ? [1, 0, 0] : V.norm(V.cross([0, 1, 0], l)), t = V.cross(l, s);
+  const e = v => Math.abs(v[0]) * W / 2 + Math.abs(v[1]) * H / 2 + Math.abs(v[2]) * Z, ex = e(s) + 20, ey = e(t) + 20, ez = e(l) + 20;
+  const m = new Float32Array([s[0]/ex, t[0]/ey, -l[0]/ez, 0, s[1]/ex, t[1]/ey, -l[1]/ez, 0, s[2]/ex, t[2]/ey, -l[2]/ez, 0, -V.dot(s, c)/ex, -V.dot(t, c)/ey, V.dot(l, c)/ez, 1]); return { m, ex, ey, ez }; }
+function draw(it) { gl.bindVertexArray(it.mesh.vao); gl.bindBuffer(gl.ARRAY_BUFFER, inst); gl.bufferData(gl.ARRAY_BUFFER, it.data, gl.DYNAMIC_DRAW); gl.drawElementsInstanced(gl.TRIANGLES, it.mesh.n, gl.UNSIGNED_INT, 0, it.data.length / 11); }
+function render(cv, S) {
+  const { W, H, tilt } = S, dpr = S.dpr, w = Math.round(W * dpr), h = Math.round(H * dpr);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  if (glc.width !== w || glc.height !== h) { glc.width = w; glc.height = h; }
+  const c = Math.cos(tilt), s = Math.sin(tilt), per = S.persp || 0, zr = 3000, oy = S.oy || 0;
+  // x = X, y = Y cos + Z sin, depth = Z cos - Y sin; a long lens, so perspective is slight
+  const VP = new Float32Array([2/W, 0, 0, 0, 0, 2*c/H, s/zr, s*per, 0, 2*s/H, -c/zr, -c*per, 0, 2*oy/H, 0, 1]);
+  const L = V.norm(S.light), A = lightM(L, S.bw || W, S.bh || H / c, S.bz), B = lightM([0, 0, 1], S.bw || W, S.bh || H / c, S.bz);
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.useProgram(PD.p); gl.viewport(0, 0, SM, SM);
+  for (const [d, q] of [[D1, A], [D2, B]]) { gl.bindFramebuffer(gl.FRAMEBUFFER, d.f); gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(PD.u.uVP, false, q.m); for (const it of S.items) draw(it); }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  const u = PM.u; gl.useProgram(PM.p); gl.uniformMatrix4fv(u.uVP, false, VP); gl.uniformMatrix4fv(u.uLM, false, A.m); gl.uniformMatrix4fv(u.uSM, false, B.m);
+  gl.uniform2f(u.uLE, A.ex, A.ey); gl.uniform2f(u.uSE, B.ex, B.ey); gl.uniform1f(u.uLZ, A.ez); gl.uniform1f(u.uSZ, B.ez);
+  gl.uniform3fv(u.uL, L); gl.uniform3f(u.uV, 0, -s, c); gl.uniform3fv(u.uLut, LUT); gl.uniform3fv(u.uField, S.f0 || RAW); gl.uniform3fv(u.uField2, S.f1 || RAW); gl.uniform1f(u.uIris, S.iris || 0); gl.uniform2fv(u.uC, S.c || [0, 0]);
+  gl.uniform3f(u.uTint, .035, .13, .09); gl.uniform1f(u.uSoft, S.soft || .16); gl.uniform1f(u.uAoR, S.ao); gl.uniform1f(u.uUnit, S.unit || 1); gl.uniform4fv(u.uWin, S.win || [0, 0, 1, 1]); gl.uniform2f(u.uRes, W, H);
+  [[D1.t, u.uLD], [D2.t, u.uSD]].forEach(([t, l], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(l, i); }); gl.uniform1i(u.uTex, 2); gl.activeTexture(gl.TEXTURE2);
+  for (const it of [...S.items, S.ground]) { gl.uniform1i(u.uMat, it.mat || 0); gl.uniform1f(u.uDetail, it.detail || 0); gl.uniform3fv(u.uAlb, it.alb || [1, 1, 1]); gl.bindTexture(gl.TEXTURE_2D, it.tex || blank);
+    draw(it); }
+  const g = cv.getContext('2d'); g.clearRect(0, 0, w, h); g.drawImage(glc, 0, 0);
+}
+const DPR = () => SOFT ? 1 : Math.min(devicePixelRatio || 1, 2);
+
+/* ---------- scene 1: raw to roasted to cup ---------- */
+const hero = $('.hero-gl'), spot = $('.cup-spot'); let HS = null;
+function heroScene() {
+  const r = hero.getBoundingClientRect(), W = r.width, H = r.height, q = spot.getBoundingClientRect(), tilt = .5, ct = Math.cos(tilt);
+  const small = W < 761, cx = q.left - r.left + q.width / 2, cy = q.top - r.top + q.height / 2, R = q.width / 2, vh = $('.hero').getBoundingClientRect().height;
+  const wx = x => x - W / 2, wy = y => (H / 2 - y) / ct; const C = [wx(cx), wy(cy + R * .1), 0];
+  const pts = small ? [[-40, vh - 165], [W * .16, vh - 95], [W * .34, vh - 25], [W * .56, vh + 30], [cx + R * .1, cy + R * 1.02]]
+    : [[-90, vh * .90], [W * .12, vh * .895], [W * .32, vh * .935], [W * .54, vh * 1.01], [W * .74, vh * .99], [cx + R * .05, cy + R * .98]];
+  const go = $('.go').getBoundingClientRect(), goB = go.bottom - r.top + 10, goR = go.right - r.left + 20; const path = crom(pts, 40); const rnd = rng(19), s0 = small ? 14 : clamp(W * .0208, 17, 34), out = [], width = small ? 40 : s0 * 3.0;
+  const n = small ? 260 : 620, cell = [];
+  for (let i = 0; i < n * 7 && out.length < n; i++) {
+    const t = rnd(), k = Math.floor(t * (path.length - 2)), a = path[k], b = path[k + 1], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+    const g = (rnd() + rnd() + rnd() - 1.5) / 1.5, off = g * width * (1.15 + .35 * Math.sin(t * 9)) * mix(1.1, .9, t);
+    const px = a[0] - dy / l * off + (rnd() - .5) * 20, py = a[1] + dx / l * off, s = s0 * mix(.9, 1.1, rnd());
+    if (py - s * 1.05 < goB && px - s < goR) continue; const X = wx(px), Y = wy(py); const dc = Math.hypot(X - C[0], Y - C[1]); if (dc < R * 1.0 + s * .55) continue;
+    let near = 0, z = s * .3, tx = 0, ty = 0;
+    for (const o of out) { const d = Math.hypot(X - o.X, Y - o.Y), Dm = (s + o.s) * .82; if (d < Dm) { near = Math.min(near || 9, d / Dm); const h = o.z + .82 * s * Math.sqrt(1 - (d / Dm) ** 2) ; if (h > z) { z = h; tx = (X - o.X) / Dm; ty = (Y - o.Y) / Dm; } } }
+    if (near && near < .42 || z > s * 2.1) continue;
+    out.push({ X, Y, z, s, t, tx, ty, g, yaw: rnd() * 6.283, up: rnd() < .56, w: rnd() - .5, seed: rnd() });
+  }
+  HS = { W, H, dpr: DPR(), tilt, persp: 0, light: [-.62, .42, .66], bz: 150, ao: small ? 26 : 46, unit: small ? .6 : 1, soft: .2, win: [C[0] - R * .13, C[1] + R * 1.80, R * .40, R * 3],
+    beans: out, items: [], ground: { mesh: plane, mat: 9, data: wall(W, H / ct) } };
+  const cup = new Float32Array([...C, 0, 0, 0, 1, R, 0, 0, 1]);
+  lazy('saucer', () => lathe([[0,.035],[.2,.035],[.33,.035],[.40,.045],[.62,.075],[.90,.13],[.965,.146],[1,.142],[.985,.118],[.70,.05],[.45,.012],[0,.01]]));
+  lazy('cup', () => lathe([[0,.05],[.27,.05],[.32,.065],[.44,.15],[.54,.30],[.585,.46],[.60,.585],[.594,.602],[.580,.600],[.572,.57],[.560,.46],[.52,.32],[.4,.2],[0,.17]]));
+  lazy('coffee', () => lathe([[0,.505],[.3,.505],[.5,.505],[.566,.507]], 96, 5));
+  lazy('handle', () => { const a = -.42, ca = Math.cos(a), sa = Math.sin(a); return tubeR([[.55,0,.52],[.70,0,.555],[.84,0,.51],[.875,0,.40],[.80,0,.285],[.66,0,.22],[.50,0,.19]], .052, .032, ca, sa); });
+  const white = [.80, .84, .81];
+  HS.fixed = [{ mesh: M.saucer, mat: 1, data: cup, alb: white, tex: T.saucer }, { mesh: M.cup, mat: 1, data: cup, alb: white }, { mesh: M.handle, mat: 1, data: cup, alb: white }, { mesh: M.coffee, mat: 2, data: cup, alb: lch(.20, .045, 45) }];
+}
+function tubeR(path, rx, rz, ca, sa) { // handle built along +x, then turned to its clock position
+  const p = crom(path, 12), P = [], seg = 24; p.forEach((c, i) => { const t = V.norm(V.sub(p[Math.min(i + 1, p.length - 1)], p[Math.max(i - 1, 0)])), s = [0, 1, 0], n = V.cross(t, s); for (let j = 0; j <= seg; j++) { const a = -j / seg * Math.PI * 2; const v = c.map((q, k) => q + s[k] * rx * Math.cos(a) + n[k] * rz * Math.sin(a)); P.push(v[0] * ca - v[1] * sa, v[0] * sa + v[1] * ca, v[2]); } }); return mesh(P, null, p.length - 1, seg, true); }
+function heroDraw(lx = 0, ly = 0) {
+  const d = new Float32Array(HS.beans.length * 11);
+  HS.beans.forEach((b, i) => { const full = clamp((b.t - .10) / .62) * .84 + (b.seed - .5) * .07, ro = clamp(full);
+    let q = qAxis([0, 0, 1], b.yaw); if (b.up) q = qMul(q, qAxis([1, 0, 0], Math.PI)); q = qMul(qAxis([1, 0, 0], b.w * .5), q); const m = Math.hypot(b.tx, b.ty); if (m > .05) q = qMul(qAxis([-b.ty, b.tx, 0], Math.min(m * .75, .6)), q);
+    d.set([b.X, b.Y, b.z, ...q, b.s * (.9 + .14 * ro), ro, b.seed, .95 + b.seed * .13], i * 11); });
+  HS.light = [-.62 + lx, .42 + ly, .66]; HS.items = [{ mesh: M.bean, data: d }, ...HS.fixed]; render(hero, HS);
+}
+
+/* ---------- scene 3: the roast ---------- */
+const stage = $('.stage-gl'), sect = $('.roast'), arts = [$('.roast-intro'), $('#guji'), $('#huila'), $('#kettle')], dial = $$('.dial a');
+const ROAST = [0, .50, .685, .86], FIELD = [RAW, BLUE, RED, TOF], EDGE = [[.06, .22], [.38, .53], [.69, .84]], HOLD = [.30, .61, .93];
+const drum = (() => { const r = rng(7); return Array.from({ length: 18 }, (_, i) => ({ x: r() - .5, y: (i + r() * .6) / 18 * 7 % 1, z: .05 + r() * .12, s: .8 + r() * .45, a: r() * 6.28, b: r() * 6.28, sp: .7 + r() * .9, seed: r() })); })();
+function peak(cv, p, W, H, still) {
+  const small = W < 761 || (W < 1001 && innerHeight > innerWidth), seg = p < EDGE[1][0] ? 0 : p < EDGE[2][0] ? 1 : 2; const k = clamp((p - EDGE[seg][0]) / (EDGE[seg][1] - EDGE[seg][0])), e = k * k * (3 - 2 * k);
+  let ro = 0; EDGE.forEach(([a, b], i) => ro += (ROAST[i + 1] - ROAST[i]) * ss(a, b, p));
+  const xs = small ? [0, 0, 0, 0] : [.225, .225, -.225, .225]; let bx = 0; bx = mix(xs[seg], xs[seg + 1], e);
+  const S = small ? Math.min(W * .37, H * .21) : Math.min(W * .222, H * .42), cy = small ? H * .20 : H * .02;
+  const turn = -.62 + p * 1.1 + Math.PI * (1 + 2 * (ss(...EDGE[0], p) + ss(...EDGE[1], p) + ss(...EDGE[2], p)));
+  const q = qMul(qAxis([0, 0, 1], mix(.62, .2, p) + Math.sin(p * 9) * .12), qMul(qAxis([0, 1, 0], .30 - .5 * p), qAxis([1, 0, 0], turn)));
+  const zc = S * .95, sc = S * (.88 + .14 * ro), X = bx * W;
+  const big = new Float32Array([X, cy, zc, ...q, sc, ro, .37, 1]), pool = [];
+  const bs = small ? 14 : 25, edge = small ? 20 : clamp(W * .0445, 20, 64); const fall = p * 5.2;
+  if (!still) for (const b of drum) { const z = b.z * S; let y = ((b.y + fall * b.sp) % 1.0); y = (.72 - y * 1.44) * H; let x = X + b.x * W * (small ? 1.1 : .52);
+    // near the foot of the frame, drift clear of the roast labels
+    const low = ss(-.22, -.40, y / H); if (low) for (let i = 0; i < 3; i++) { const lw = (W - 2 * edge) / 3, l = -W / 2 + edge + lw * i - bs * 1.6, rr = l + (i === 2 ? 118 : 70) + bs * 3.2; if (x > l && x < rr) { x += ((x - l < rr - x ? l : rr) - x) * low; break; } }
+    const s = bs * b.s * (small ? ss(-.13, -.03, y / H) : 1); if (s < 1) continue; // on a phone they fall away before they reach the words
+    pool.push(x, y, z, ...qMul(qAxis([Math.sin(b.a), Math.cos(b.a), .4], b.b + fall * 4 * b.sp), qAxis([0, 0, 1], b.a)), s, clamp(ro + (b.seed - .5) * .08), b.seed, 1); }
+  const maxR = Math.hypot(W, H) * 1.05;
+  render(cv, { W, H, dpr: still ? DPR() : Math.max(.6, Math.min(DPR(), innerWidth > 1600 ? 1.5 : 2) * Q), tilt: 0, persp: .00022, light: [-.55, .52, .72], bz: S * 2.4, ao: S * .55, unit: S / 260 + .4, soft: .2,
+    f0: FIELD[seg], f1: FIELD[seg + 1], iris: k <= 0 ? -10 : k >= 1 ? 1e5 : k ** 1.5 * maxR, c: [X, cy], bw: W * 1.2, bh: H * 1.35,
+    items: [{ mesh: lazy('macro', () => SOFT ? beanMesh(90, 150) : beanMesh(190, 300)), data: big, detail: 1 }, ...(pool.length ? [{ mesh: M.bean, data: new Float32Array(pool) }] : [])], ground: { mesh: plane, mat: 8, data: wall(W * 1.4, H * 1.4) } });
+  return [k < .22 ? seg : k > .74 ? seg + 1 : -1, seg + (k > .5 ? 1 : 0)]; // the words wait until the bean has cleared their side of the frame
+}
+/* ---------- scene 5: the shelf ---------- */
+const bags = $('.bags'), lift = [0, 1]; let BS = null;
+function shelfDraw() {
+  const r = bags.getBoundingClientRect(), W = r.width, H = r.height, L = $$('.bag').map(e => e.getBoundingClientRect()), tag = Math.min(...$$('.bag .tag').map(e => e.getBoundingClientRect().top)) - r.top;
+  const small = W < 600, tilt = 1.33, st = Math.sin(tilt), ct = Math.cos(tilt), h = Math.min(tag * .80, L[1].width * (small ? .78 : .86) , 470), base = tag - (small ? 44 : 84);
+  const at = (px, y = 0) => [px - r.left - W / 2, y]; const oy = -(base - H / 2);
+  const b = (p, y, a, k, s = 1) => new Float32Array([...at(p, y), lift[k] * h * .055, ...qAxis([0, 0, 1], a), h * s, 0, 0, 1]);
+  const c1 = L[0].left + L[0].width * .46, c2 = L[1].left + L[1].width * .5, bag = lazy('bag', bagMesh);
+  const rnd = rng(5), bn = [], bs = h * .062; for (let i = 0; i < 17; i++) { const x = mix(L[0].left, L[1].right, rnd()) - r.left - W / 2, y = -h * (.24 + rnd() * .22); bn.push(x, y, bs * .3, ...qMul(qAxis([0, 0, 1], rnd() * 6.28), qAxis([1, 0, 0], rnd() < .6 ? Math.PI + rnd() * .3 : rnd() * .3)), bs, .55 + rnd() * .3, rnd(), 1); }
+  render(bags, { W, H, dpr: DPR(), tilt, oy, persp: 0, light: [-.42, -.55, .72], bz: h * 1.15, bw: W * 1.9, bh: h * 5, ao: h * .2, unit: h / 400, soft: .13,
+    items: [{ mesh: bag, mat: 3, data: b(c1, 0, .16, 0), alb: lch(.60, .175, 25), tex: T.huila }, { mesh: bag, mat: 3, data: b(c2 - h * .27, h * .16, .20, 1), alb: lch(.60, .13, 278), tex: T.guji }, { mesh: bag, mat: 3, data: b(c2 + h * .29, -h * .10, -.13, 1), alb: lch(.76, .135, 74), tex: T.kettle }, { mesh: M.bean, data: new Float32Array(bn) }],
+    ground: { mesh: plane, mat: 9, data: wall(W, h * 4.6) } });
+}
+
+/* ---------- direction: one rAF loop, only while something on screen needs it ---------- */
+const vis = { hero: false, roast: false, plans: false }, need = { hero: true, plans: true };
+let raf = 0, pos = -1, lx = 0, ly = 0, tx = 0, ty = 0, act = -1;
+const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+function tick(now) {
+  raf = 0; if (!HS) return; let again = false;
+  if (vis.hero) { lx += (tx - lx) * .16; ly += (ty - ly) * .16; const mv = Math.abs(tx - lx) + Math.abs(ty - ly) > .002;
+    if (need.hero || mv) { need.hero = false; heroDraw(lx, ly); again = mv; } }
+  if (vis.roast && FILM) { const r = sect.getBoundingClientRect(), target = clamp(-r.top / (r.height - innerHeight)); if (pos < 0) pos = target; const d = target - pos; pos = Math.abs(d) < .0004 ? target : pos + d * .24; // lands in roughly a third of a second
+    if (pos !== act || need.roast) { need.roast = false; act = pos;
+      // if the scrub cannot hold its rate, give up resolution before motion
+      const dt = now - last; last = now; if (dt < 400) { late = dt > 26 ? late + 1 : Math.max(0, late - .5); if (late > 4 && Q > .4) { Q *= .75; late = 0; } } const b = stage.getBoundingClientRect(), [w, i] = peak(stage, pos, b.width, b.height); arts.forEach((a, j) => a.classList.toggle('on', j === w)); dial.forEach((a, j) => { a.classList.toggle('on', j < i); if (j + 1 === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
+    again = true; }
+  if (vis.plans) { const b = +val('bags'), g = [b === 1 ? 1 : 0, b === 2 ? 1 : 0]; let mv = false; g.forEach((v, i) => { const d = v - lift[i]; if (Math.abs(d) > .004) { lift[i] += FILM ? d * .3 : d; mv = true; } }); if (mv || need.plans) { need.plans = false; shelfDraw(); again = again || mv; } }
+  if (again) wake();
+}
+pick = () => { need.plans = true; wake(); };
+if (FILM) $('.marks').innerHTML = HOLD.map((h, i) => `<span id="s${i + 1}" style="top:calc((100% - 100svh)*${h})"></span>`).join('');
+const stillIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const c = e.target, r = c.getBoundingClientRect(); stillIO.unobserve(c); peak(c, HOLD[+c.dataset.stop - 1], r.width, r.height, true); }), { rootMargin: '300px 0px' });
+function stills() { if (!FILM) $$('.still').forEach(c => { stillIO.unobserve(c); stillIO.observe(c); }); }
+function layout() { heroScene(); need.hero = need.plans = need.roast = true; stills(); wake(); }
+const io = new IntersectionObserver(es => { for (const e of es) vis[e.target.dataset.s] = e.isIntersecting; wake(); }, { rootMargin: '120px 0px' });
+[['hero', $('.hero')], ['roast', sect], ['plans', $('.plans')]].forEach(([k, el]) => { el.dataset.s = k; io.observe(el); });
+if (FILM && matchMedia('(hover: hover) and (pointer: fine)').matches) $('.hero').addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5) * -.34; ty = (e.clientY / innerHeight - .5) * .26; wake(); }, { passive: true });
+vis.hero = scrollY < innerHeight;
+if (!SOFT) layout();
+document.fonts.load('600 40px Besley').then(() => document.fonts.load("600 40px 'Libre Franklin'")).then(() => document.fonts.ready).catch(() => {}).then(() => { textures(); layout(); });
+(window.requestIdleCallback || (f => setTimeout(f, 700)))(() => { if (!FILM) return; lazy('macro', () => beanMesh(190, 300)); lazy('bag', bagMesh); }); // cut the sets before they are on stage
+let rz = 0, seen = ''; const ro = new ResizeObserver(() => { const b = $('.hero').getBoundingClientRect(), c = $('.shelf').getBoundingClientRect(), k = [b.width, b.height, c.width, c.height].map(Math.round).join(); if (k === seen) return; const first = !seen; seen = k; if (first || !HS) return; clearTimeout(rz); rz = setTimeout(layout, 60); }); ro.observe($('.hero')); ro.observe($('.shelf'));
+})();
+</script>
+</body>
+</html>

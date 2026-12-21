@@ -1,0 +1,22 @@
+name: Bug report
+description: Something in fetch.py, compare.py, or the gallery doesn't work.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you ran, what you expected, and what you got. Paste the full command output.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      placeholder: Claude Code 2.x, Codex 0.x, ...
+  - type: input
+    id: env
+    attributes:
+      label: OS, Python, and git versions
+      placeholder: macOS 15, Python 3.12, git 2.47

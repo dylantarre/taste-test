@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="__STATES__">
+<!--HEAD-->
+<style>
+/* Serve this folder over http (python3 -m http.server); some browsers block file:// frames. */
+:root{color-scheme:dark;--bg:#0b111d;--raise:#111a2b;--line:rgba(148,163,184,.16);--line2:rgba(148,163,184,.3);
+  --text:#e2e8f0;--soft:#cbd5e1;--muted:#94a3b8;--pick:#f5b544;--pick-ink:#1d1405;--gutter:32px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.wrap{max-width:1680px;margin:0 auto;padding:0 var(--gutter)}
+.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between;padding-top:28px;padding-bottom:20px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none}
+.brand:hover{color:var(--text)}
+.brand svg{width:18px;height:18px}
+h1{font-size:clamp(22px,2.4vw,30px);line-height:1.15;font-weight:650;letter-spacing:-.012em;margin:10px 0 6px;text-wrap:balance}
+.states{margin:0;color:var(--muted);max-width:75ch}
+.count{margin:6px 0 0;color:var(--soft);font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;cursor:pointer;font-size:13px;padding:6px 13px;border-radius:999px;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--bg);font-weight:600}
+.toggle{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);background:none;border-radius:999px;padding:6px 8px 6px 14px;cursor:pointer;font-size:13px;color:var(--soft)}
+.toggle .sw{width:30px;height:18px;border-radius:999px;background:rgba(148,163,184,.28);position:relative;transition:background .15s}
+.toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:var(--text);transition:transform .15s}
+.toggle[aria-pressed="true"]{border-color:var(--pick);color:var(--text)}
+.toggle[aria-pressed="true"] .sw{background:var(--pick)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(12px);background:var(--pick-ink)}
+kbd{font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line2);border-radius:5px;padding:3px 5px;color:var(--muted)}
+.status:empty{display:none}
+.banner{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--line2);background:var(--raise);border-radius:12px;margin:0 0 20px}
+.banner.won{border-color:rgba(245,181,68,.55);background:rgba(245,181,68,.08)}
+.banner p{margin:0}
+.linkbtn{border:0;background:none;padding:0;cursor:pointer;color:var(--soft);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.grid{display:grid;gap:30px 24px;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));padding-bottom:48px}
+body[data-device="phone"] .grid{grid-template-columns:repeat(auto-fill,minmax(min(190px,46%),1fr))}
+.card{display:flex;flex-direction:column;gap:12px;min-width:0}
+.shot{position:relative;width:100%;aspect-ratio:var(--w)/var(--h);overflow:hidden;border-radius:12px;background:#0f1726;border:1px solid var(--line);transition:border-color .15s,transform .2s}
+.shot iframe{position:absolute;top:0;left:0;width:calc(var(--w) * 1px);height:calc(var(--h) * 1px);border:0;transform-origin:0 0;transform:scale(var(--s,.25));pointer-events:none;background:#fff}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.shot .open{position:absolute;inset:0;width:100%;border:0;background:none;cursor:zoom-in;border-radius:12px}
+.shot:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card.picked .shot{border-color:var(--pick);box-shadow:0 0 0 1px var(--pick)}
+.meta{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.meta h2{font-size:15px;line-height:1.35;font-weight:600;margin:0}
+.meta .by{font-size:13px;color:var(--muted);margin:2px 0 0}
+.meta .by a{color:var(--soft)}
+.meta .note{font-size:13px;color:var(--muted);margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pickbtn{flex:none;border:1px solid var(--line2);background:none;cursor:pointer;font-size:12.5px;padding:5px 12px;border-radius:999px;color:var(--soft)}
+.pickbtn:hover{border-color:var(--pick);color:var(--text)}
+.pickbtn[aria-pressed="true"]{background:var(--pick);border-color:var(--pick);color:var(--pick-ink);font-weight:650}
+body[data-names="hidden"] .reveal{display:none}
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px;padding-bottom:28px}
+.foot .keys{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+dialog.viewer{padding:0;border:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--text);overflow:hidden}
+dialog.viewer::backdrop{background:var(--bg)}
+.vbar{height:60px;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--line)}
+.vbar .grow{flex:1;min-width:0}
+.vbar h2{margin:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar p{margin:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbtn{border:1px solid var(--line2);background:none;cursor:pointer;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--soft);text-decoration:none;white-space:nowrap}
+.vbtn:hover{color:var(--text);border-color:var(--muted)}
+.vbtn.icon{width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:18px;line-height:1}
+.vcount{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);min-width:44px;text-align:center}
+#v-pick[aria-pressed="true"]{background:var(--pick);border-color:var(--pick);color:var(--pick-ink);font-weight:650}
+.vstage{position:relative;height:calc(100% - 60px);display:grid;place-items:center;background:#070b14}
+.vstage iframe{width:100%;height:100%;border:0;background:#fff}
+body[data-device="phone"] .vstage iframe{width:390px;max-width:calc(100% - 24px);height:min(844px,calc(100% - 32px));border-radius:28px;border:1px solid var(--line2)}
+.vnote{position:absolute;left:14px;bottom:14px;max-width:min(620px,calc(100% - 28px));background:rgba(11,17,29,.94);border:1px solid var(--line2);border-radius:12px;font-size:13.5px}
+.vnote summary{cursor:pointer;padding:8px 14px;color:var(--soft);font-weight:600}
+.vnote p{margin:0;padding:0 14px 12px;color:var(--soft);max-height:40vh;overflow:auto}
+@media (max-width:720px){:root{--gutter:16px}.vbar .hide-s{display:none}.top{padding-top:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div>
+    <a class="brand" href="https://github.com/dylantarre/taste-test"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="6" height="14" rx="2" fill="currentColor" opacity=".45"/><rect x="9" y="3" width="6" height="18" rx="2" fill="currentColor"/><rect x="16" y="5" width="6" height="14" rx="2" fill="currentColor" opacity=".45"/></svg>Taste Test</a>
+    <h1>__TITLE__</h1>
+    <p class="states">__STATES__</p>
+    <p class="count" id="count"></p>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Preview size">
+      <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-device="phone" aria-pressed="false">Phone</button>
+    </div>
+    <button type="button" class="toggle" id="blind" aria-pressed="false" aria-keyshortcuts="B">Blind test <span class="sw" aria-hidden="true"></span></button>
+  </div>
+</header>
+<!--INTRO-->
+<div class="wrap"><div class="status" id="status" role="status" aria-live="polite"></div></div>
+<main class="wrap grid" id="grid"></main>
+<footer class="wrap foot">
+  <span>Built with <a href="https://github.com/dylantarre/taste-test">Taste Test</a><!--FOOT--></span>
+  <span class="keys"><span><kbd>B</kbd> blind test</span><span><kbd>←</kbd> <kbd>→</kbd> browse</span><span><kbd>P</kbd> pick</span><span><kbd>Esc</kbd> close</span></span>
+</footer>
+<dialog class="viewer" id="viewer" aria-labelledby="v-title">
+  <div class="vbar">
+    <button type="button" class="vbtn" id="v-close">← <span class="hide-s">All designs</span></button>
+    <div class="grow"><h2 id="v-title"></h2><p id="v-by"></p></div>
+    <button type="button" class="vbtn icon" id="v-prev" aria-label="Previous design">‹</button>
+    <span class="vcount" id="v-count"></span>
+    <button type="button" class="vbtn icon" id="v-next" aria-label="Next design">›</button>
+    <div class="seg hide-s" role="group" aria-label="Preview size">
+      <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-device="phone" aria-pressed="false">Phone</button>
+    </div>
+    <a class="vbtn hide-s" id="v-open" target="_blank" rel="noopener">Open ↗</a>
+    <button type="button" class="vbtn" id="v-pick" aria-pressed="false" aria-keyshortcuts="P">Pick this one</button>
+  </div>
+  <div class="vstage">
+    <iframe id="v-frame" title="Design preview"></iframe>
+    <details class="vnote" id="v-note"><summary>Designer's note</summary><p id="v-note-text"></p></details>
+  </div>
+</dialog>
+<script>
+(() => {
+  const variants = __VARIANTS__;
+  const defaultBlind = "__BLIND__" === "1";
+  const NS = "taste-test:" + location.pathname + ":";
+  const read = (key, fallback) => { try { const v = localStorage.getItem(NS + key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } };
+  const write = (key, value) => { try { value === null ? localStorage.removeItem(NS + key) : localStorage.setItem(NS + key, JSON.stringify(value)); } catch {} };
+  const params = new URLSearchParams(location.search);
+  const bySlug = new Map(variants.map(v => [v.slug, v]));
+  const state = {
+    blind: params.has("blind") ? params.get("blind") !== "0" : read("blind", defaultBlind),
+    device: (params.get("device") || read("device", "desktop")) === "phone" ? "phone" : "desktop",
+    order: read("order", null),
+    pick: read("pick", null),
+  };
+  if (state.pick && !bySlug.has(state.pick)) state.pick = null;
+  const shuffled = () => {
+    const a = variants.map(v => v.slug);
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  };
+  const validOrder = o => Array.isArray(o) && o.length === variants.length && o.every(s => bySlug.has(s));
+  if (state.blind && !validOrder(state.order)) { state.order = shuffled(); write("order", state.order); }
+
+  const $ = id => document.getElementById(id);
+  const make = (tag, cls) => { const n = document.createElement(tag); if (cls) n.className = cls; return n; };
+  const letter = i => (i >= 26 ? letter(Math.floor(i / 26) - 1) : "") + String.fromCharCode(65 + (i % 26));
+  const list = () => state.blind ? state.order.map(s => bySlug.get(s)) : variants;
+  const revealed = () => !state.blind || !!state.pick;
+  const isSkill = v => !/^(independent-\d+|current)$/.test(v.slug);
+  const label = (v, i) => !state.blind ? v.name : revealed() ? `${letter(i)} · ${v.name}` : `Design ${letter(i)}`;
+  const credit = v => [v.byline, isSkill(v) && v.by ? "by " + v.by : ""].filter(Boolean).join(" · ");
+  const pageOf = v => encodeURIComponent(v.slug) + ".html";
+
+  const skills = variants.filter(isSkill).length;
+  const others = variants.length - skills;
+  $("count").textContent = `${variants.length} designs from one brief` + (skills && others ? ` · ${skills} by design skills, ${others} without one` : "");
+
+  const grid = $("grid");
+  const fit = new ResizeObserver(entries => {
+    for (const e of entries) e.target.style.setProperty("--s", e.target.clientWidth / Number(e.target.dataset.w));
+  });
+
+  function build() {
+    document.body.dataset.device = state.device;
+    document.body.dataset.names = revealed() ? "shown" : "hidden";
+    fit.disconnect();
+    grid.replaceChildren();
+    const [w, h] = state.device === "phone" ? [390, 844] : [1440, 900];
+    list().forEach((v, i) => {
+      const card = make("article", "card" + (v.slug === state.pick ? " picked" : ""));
+      const shot = make("div", "shot");
+      shot.dataset.w = w;
+      shot.style.setProperty("--w", w);
+      shot.style.setProperty("--h", h);
+      const thumb = v.thumbs && v.thumbs[state.device];
+      if (thumb) {
+        const img = make("img"); img.src = thumb; img.alt = ""; img.decoding = "async";
+        if (i >= 6) img.loading = "lazy";
+        shot.append(img);
+      } else {
+        const frame = make("iframe"); frame.src = pageOf(v); frame.tabIndex = -1;
+        if (i >= 6) frame.loading = "lazy";
+        frame.setAttribute("aria-hidden", "true");
+        shot.append(frame);
+        fit.observe(shot);
+      }
+      const open = make("button", "open"); open.type = "button";
+      open.setAttribute("aria-label", "Open " + label(v, i));
+      open.addEventListener("click", () => openViewer(i));
+      shot.append(open);
+      const meta = make("div", "meta");
+      const text = make("div");
+      const title = make("h2"); title.textContent = label(v, i);
+      text.append(title);
+      if (revealed()) {
+        const by = make("p", "by");
+        if (isSkill(v) && v.repo) {
+          by.append(v.byline + " · ");
+          const a = make("a"); a.href = "https://github.com/" + v.repo; a.textContent = v.by ? "by " + v.by : v.repo; a.rel = "noopener";
+          by.append(a);
+        } else by.textContent = credit(v);
+        text.append(by);
+        if (v.note) { const note = make("p", "note"); note.textContent = v.note; text.append(note); }
+      }
+      const pick = make("button", "pickbtn"); pick.type = "button";
+      pick.setAttribute("aria-pressed", String(v.slug === state.pick));
+      pick.setAttribute("aria-label", (v.slug === state.pick ? "Your pick: " : "Pick ") + label(v, i));
+      pick.textContent = v.slug === state.pick ? "Your pick" : "Pick";
+      pick.addEventListener("click", () => setPick(v.slug));
+      meta.append(text, pick);
+      card.append(shot, meta);
+      grid.append(card);
+    });
+    renderStatus();
+    document.querySelectorAll("[data-device]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.device === state.device)));
+    $("blind").setAttribute("aria-pressed", String(state.blind));
+  }
+
+  function renderStatus() {
+    const box = $("status");
+    box.replaceChildren();
+    if (!state.pick && !state.blind) return;
+    const banner = make("div", "banner" + (state.pick ? " won" : ""));
+    const p = make("p");
+    const again = make("button", "linkbtn"); again.type = "button";
+    if (!state.pick) {
+      p.textContent = `Blind test: names are hidden and the order is shuffled. Open the designs, then pick your favorite to see which skill made it.`;
+      banner.append(p);
+      box.append(banner);
+      return;
+    }
+    const v = bySlug.get(state.pick);
+    const i = list().indexOf(v);
+    if (state.blind) {
+      p.textContent = v.slug === "current" ? `You picked Design ${letter(i)}: the current design.`
+        : isSkill(v) ? `You picked Design ${letter(i)}. It was made with ${v.name}${v.by ? " by " + v.by : ""} (${v.byline}).`
+        : `You picked Design ${letter(i)}. It was made without any skill: the agent's own taste.`;
+      again.textContent = "Take the test again";
+      again.addEventListener("click", () => { state.order = shuffled(); state.pick = null; write("order", state.order); write("pick", null); build(); });
+    } else {
+      p.textContent = `Your pick: ${v.name} (${credit(v)}).`;
+      again.textContent = "Clear pick";
+      again.addEventListener("click", () => setPick(null));
+    }
+    banner.append(p, again);
+    box.append(banner);
+  }
+
+  function setPick(slug) {
+    state.pick = slug && slug !== state.pick ? slug : null;
+    write("pick", state.pick);
+    build();
+    if (viewer.open) show();
+  }
+
+  function setBlind(on) {
+    state.blind = on;
+    write("blind", on);
+    if (on) { state.order = shuffled(); state.pick = null; write("order", state.order); write("pick", null); }
+    if (viewer.open) viewer.close();
+    build();
+  }
+
+  function setDevice(device) {
+    state.device = device;
+    write("device", device);
+    build();
+    if (viewer.open) show();
+  }
+
+  const viewer = $("viewer");
+  const frame = $("v-frame");
+  let current = 0;
+
+  function show() {
+    const items = list();
+    const v = items[current];
+    $("v-title").textContent = label(v, current);
+    $("v-by").textContent = revealed() ? credit(v) : "Names stay hidden until you pick";
+    $("v-count").textContent = `${current + 1} / ${items.length}`;
+    if (frame.getAttribute("src") !== pageOf(v)) frame.setAttribute("src", pageOf(v));
+    frame.title = label(v, current);
+    $("v-open").href = pageOf(v);
+    $("v-open").hidden = !revealed();
+    const mine = v.slug === state.pick;
+    $("v-pick").setAttribute("aria-pressed", String(mine));
+    $("v-pick").textContent = mine ? "Your pick ✓" : "Pick this one";
+    $("v-note").hidden = !(revealed() && v.note);
+    $("v-note-text").textContent = v.note || "";
+  }
+
+  function openViewer(i) {
+    current = i;
+    show();
+    if (!viewer.open) viewer.showModal();
+  }
+
+  const step = d => { const n = list().length; current = (current + d + n) % n; show(); };
+  viewer.addEventListener("close", () => {
+    frame.setAttribute("src", "about:blank");
+    const opener = grid.children[current] && grid.children[current].querySelector(".open");
+    if (opener) opener.focus();
+  });
+  $("v-close").addEventListener("click", () => viewer.close());
+  $("v-prev").addEventListener("click", () => step(-1));
+  $("v-next").addEventListener("click", () => step(1));
+  $("v-pick").addEventListener("click", () => setPick(list()[current].slug));
+  $("blind").addEventListener("click", () => setBlind(!state.blind));
+  document.querySelectorAll("[data-device]").forEach(b => b.addEventListener("click", () => setDevice(b.dataset.device)));
+  document.addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    const key = e.key.toLowerCase();
+    if (viewer.open && e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
+    else if (viewer.open && e.key === "ArrowRight") { step(1); e.preventDefault(); }
+    else if (viewer.open && key === "p") setPick(list()[current].slug);
+    else if (key === "b") setBlind(!state.blind);
+  });
+  build();
+})();
+</script>
+</body>
+</html>

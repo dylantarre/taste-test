@@ -1,0 +1,342 @@
+<!-- NOTE: This option puts the product at work in the first screen: one bag followed through one week, from the roaster on Tuesday to the kitchen on Friday, where the bag still wears Tuesday's date. Blue is the roast date's ink and marks roast dates throughout; the sage field is the color of unroasted coffee. Techniques come from three captures in the public designtaste.wtf gallery: one object per day in a calendar grid (Teenage Engineering), cutaways that show the work inside (Making Software), and a big flat-color object on a mid-tone field (Playdate), with the Oat Milk palette as the color anchor. Skipped: the MCP and its moodboard, the extractor scripts, the check-in, BRAND.md, the /brand page, and the AGENTS.md line, because this run allows one file and no sign-in. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlewick Coffee: roasted Tuesday, in your cup by Friday</title>
+<meta name="description" content="Small-batch coffee subscription from a two-person roastery.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#BFC2A1;--sage-2:#B1B592;--sage-3:#9FA480;--line:#8F9471;--paper:#FFFBF1;--ink:#201A13;--roast:#423428;--stamp:#2438D0;--soft:#4A4334;--pad:48px;--g:min(12%,52.8px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Schibsted Grotesk',system-ui,sans-serif;background:var(--sage);color:var(--ink);font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg text{font-family:'Schibsted Grotesk',system-ui,sans-serif}
+.stamp text{font-family:'Barlow Condensed',sans-serif}
+ul,ol{list-style:none;padding:0}a{color:inherit}fieldset{border:0;padding:0;min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2,h3{font-weight:800;letter-spacing:-.038em;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(42px,5vw,72px)}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:4px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border:0;border-radius:10px;background:var(--ink);color:var(--paper);font:700 19px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-.015em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .16s,transform .16s}
+.btn:hover{background:var(--stamp)}.btn:active{transform:translateY(2px)}.btn:focus-visible{border-radius:10px}
+.link{font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;transition:color .16s,text-underline-offset .16s}
+.link:hover{color:var(--stamp);text-underline-offset:8px}
+
+/* ---- hero */
+.hero{height:max(100svh,820px);max-height:1080px;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px var(--pad) 0;font-size:16px;font-weight:600}
+.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;letter-spacing:-.04em;text-decoration:none}
+.mark{width:36px;height:36px}
+nav ul{display:flex;gap:30px}nav li a{text-decoration:none;padding:12px 0;display:block}nav li a:hover{color:var(--stamp);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.pitch{padding:20px var(--pad) 24px}
+.eyebrow{font-size:17px;font-weight:600;margin-bottom:2px}
+h1{font-size:min(8.95vw,150px);line-height:1.04;letter-spacing:-.045em;margin-left:-.04em;white-space:nowrap}
+h1 em{font-style:normal;color:var(--stamp)}
+.act{display:flex;align-items:center;gap:30px;margin-top:20px}
+.act p{max-width:640px;font-size:19px;line-height:1.4;font-weight:500;margin-right:auto;text-wrap:pretty}
+.week-scene{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative;border-top:2px solid var(--ink)}
+.col{position:relative;overflow:hidden;background:linear-gradient(var(--sage-2) calc(100% - var(--g)),var(--sage-3) 0)}
+.col+.col{border-left:2px solid var(--ink)}
+.col>svg{position:absolute;bottom:0;left:50%;height:100%;max-height:440px;transform:translateX(-50%);overflow:visible}
+.col header{position:absolute;z-index:2;top:12px;left:18px;line-height:1.15}
+.col header b{display:block;font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.col header span{font-size:16px;font-weight:600}
+.col.fri{background:linear-gradient(var(--paper) calc(100% - var(--g)),#E2DCC6 0)}
+.col.tue header b{color:var(--stamp)}
+.eg{position:absolute;z-index:3;left:18px;bottom:11px;font-size:13px;font-weight:600}
+.tumble{animation:rock 2.6s ease-in-out infinite alternate}
+@keyframes rock{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
+.steam path{animation:steam 3.2s ease-in-out infinite alternate}.steam path+path{animation-delay:-1.6s}
+@keyframes steam{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
+
+/* ---- coffees */
+.coffees{background:var(--paper);border-top:2px solid var(--ink)}
+.coffees>h2{padding:88px var(--pad) 44px}
+.coffee{display:grid;grid-template-columns:1fr 3fr;border-top:2px solid var(--ink)}
+.who{padding:26px 20px 24px var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.who h3{font-size:clamp(32px,2.8vw,42px)}
+.who p{margin-top:10px;font-weight:500;color:var(--soft)}
+.roast svg{width:196px;display:block}.roast span{display:block;margin-top:8px;font-weight:700}
+.notes{display:grid;grid-template-columns:repeat(3,1fr)}
+.notes li{position:relative;min-height:272px;border-left:2px solid var(--ink);display:grid;place-items:center;overflow:hidden}
+.notes svg{width:210px;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.notes li:hover svg{transform:rotate(-5deg) scale(1.05)}
+.notes span{position:absolute;left:18px;bottom:14px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+
+/* ---- how */
+.how{border-top:2px solid var(--ink);padding:96px var(--pad) 104px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:72px}
+.steps{margin-top:44px;counter-reset:s}
+.steps li{counter-increment:s;padding-left:46px;position:relative;font-size:21px;line-height:1.35;font-weight:500;text-wrap:pretty}
+.steps li+li{margin-top:34px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:-3px;font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.04em}
+.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:12px;padding:4px;background:var(--paper);color:var(--ink)}
+.toggle label{position:relative;cursor:pointer}
+.toggle input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.toggle span{display:block;padding:12px 18px;border-radius:7px;font-size:17px;font-weight:700;line-height:1.2;letter-spacing:-.015em;white-space:nowrap;transition:background .16s,color .16s}
+.toggle label:hover span{background:#E7DECF}
+.toggle input:checked+span{background:var(--ink);color:var(--paper)}
+.toggle input:focus-visible+span{outline:3px solid var(--stamp);outline-offset:3px}
+.steps .toggle{margin-top:16px;display:flex;width:max-content;max-width:100%}
+.cal{background:var(--paper);border:2px solid var(--ink);border-radius:12px;overflow:hidden;align-self:start}
+.cal-head{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:15px;font-weight:700;padding:10px 0}
+.cal-head span{padding-left:12px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:44px 26px 26px;row-gap:4px;padding-bottom:8px;border-top:2px solid var(--ink);position:relative}
+.day{grid-row:1/4;padding:8px 8px 0 12px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:flex-start}
+.day:nth-child(n+2){box-shadow:-1px 0 #DDD5C0}
+.week .day{margin-bottom:-8px}
+.day:nth-child(1){grid-column:1}.day:nth-child(2){grid-column:2}.day:nth-child(3){grid-column:3}.day:nth-child(4){grid-column:4}.day:nth-child(5){grid-column:5}.day:nth-child(6){grid-column:6}.day:nth-child(7){grid-column:7}
+.day i{width:28px;height:28px;display:block}
+.bar{z-index:1;background:#CBB393;font-size:14px;line-height:26px;padding-left:12px;white-space:nowrap;letter-spacing:-.01em}
+.bar.a{grid-row:2}.bar.b{grid-row:3;background:#E0CDB0}
+.bar b{font-weight:700}
+.bar.start{border-radius:6px 0 0 6px;margin-left:5px;padding-left:0;background:linear-gradient(90deg,var(--stamp) 0 0) 0/20% 100% no-repeat #CBB393}
+.bar.start.b{background-color:#E0CDB0}
+.bar.start b{color:#fff;padding-left:8px}
+.bar.end{border-radius:0 6px 6px 0;margin-right:5px;text-align:right;padding-right:10px}
+.only2{transition:opacity .22s}
+.every4 .only2{opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+.legend{margin-top:14px;font-size:15px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}.legend span{display:flex;align-items:center;gap:7px}.legend svg{width:24px;height:24px}.legend i{font-style:normal;width:26px;height:14px;border-radius:4px;background:#CBB393;border:1.5px solid var(--ink)}
+
+/* ---- plans */
+.plans{background:var(--roast);color:var(--paper);border-top:2px solid var(--ink)}
+.plans form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:72px;padding:96px var(--pad)}
+.order{display:flex;flex-direction:column;align-items:flex-start}
+.order .toggle{margin:36px 0 auto}
+.sum{text-wrap:balance;font-size:23px;font-weight:700;line-height:1.25;letter-spacing:-.02em;margin:40px 0 20px}
+.order .btn{background:var(--paper);color:var(--ink);width:100%;max-width:340px}.order .btn:hover{background:var(--sage)}
+.plans :focus-visible,.plans .toggle input:focus-visible+span{outline-color:#fff}
+.fine{margin-top:18px;font-size:17px;text-wrap:pretty}
+.demo{font-size:16px;font-weight:600;min-height:24px;margin-top:10px}
+.cards{display:grid;grid-template-columns:1fr 1.32fr;gap:16px}
+.card{position:relative;display:block;cursor:pointer;color:var(--ink)}
+.card input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.face{display:flex;flex-direction:column;height:100%;background:var(--sage);border-radius:14px;padding:22px 24px 24px;transition:background .16s,box-shadow .16s}
+.face .top{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:800;letter-spacing:-.03em}
+.ttl{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.dot{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--ink);flex:none;display:grid;place-items:center}
+.dot:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .16s}
+.face .pop{margin-left:auto;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.face svg{height:290px;margin:32px auto 26px;display:block;max-width:100%}
+.price{font-size:88px;font-weight:800;letter-spacing:-.055em;line-height:.85;margin-top:auto}
+.price small{font-size:18px;font-weight:600;letter-spacing:-.01em;margin-left:10px}
+.card:hover .face{background:#CDD0B2}
+.card input:checked+.face{background:var(--paper)}.card input:checked+.face .dot:after{transform:none}
+.card input:focus-visible+.face{box-shadow:0 0 0 4px var(--roast),0 0 0 7px #fff}
+
+/* ---- quote + footer */
+.quote{background:var(--paper);padding:112px var(--pad) 116px;border-top:2px solid var(--ink)}
+.quote p{font-size:clamp(46px,7.4vw,112px);font-weight:800;letter-spacing:-.045em;line-height:.94;max-width:12.5em;text-indent:-.42em;padding-left:.42em;text-wrap:balance}
+.quote footer{font-size:20px;font-weight:600;margin-top:34px;padding-left:2.4em}
+.foot{border-top:2px solid var(--ink);padding:64px var(--pad) 40px}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;flex-wrap:wrap}
+.foot .brand{font-size:clamp(38px,4.2vw,60px);gap:14px}.foot .mark{width:60px;height:60px}
+.news{width:min(100%,480px)}.news label{display:block;font-weight:700;margin-bottom:10px}
+.field{display:flex;gap:8px}
+.field input{flex:1;min-width:0;height:56px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);padding:0 16px;font:500 18px 'Schibsted Grotesk',sans-serif;color:var(--ink);transition:box-shadow .16s,border-color .16s}
+.field input::placeholder{color:#6B6452;opacity:1}.field input:hover{background:#fff}
+.field input:focus{outline:0;border-color:var(--stamp);box-shadow:0 0 0 3px var(--stamp);background:#fff}
+.field .btn{min-height:56px;padding:0 24px;font-size:18px}
+.foot-end{display:flex;gap:12px 32px;flex-wrap:wrap;align-items:center;margin-top:52px;font-size:17px;font-weight:600}
+.foot-end span{margin-right:auto}
+
+@media (max-width:1100px) and (min-width:761px){:root{--pad:32px;--g:3.72vw}.act{flex-wrap:wrap;gap:18px 26px}.act p{flex:1 0 100%;max-width:none}.col>svg{height:31vw}.how,.plans form{grid-template-columns:1fr;gap:48px}.act p{font-size:17px}.hero{height:auto}.week-scene{flex:none;height:calc(31vw + 34px)}.col header b{font-size:24px}.col header span{font-size:14px}.notes li{min-height:220px}.notes svg{width:160px}}
+@media (min-width:761px) and (max-height:819px){.hero{height:820px}}
+@media (max-width:760px){
+:root{--pad:20px;--g:31px}body{font-size:17px}
+.hero{height:auto;max-height:none}
+nav{padding-top:14px}nav ul{display:none}.brand{font-size:23px}.mark{width:34px;height:34px}
+.pitch{padding:22px var(--pad) 22px}.eyebrow{font-size:16px;margin-bottom:9px}
+h1{font-size:min(14.6vw,84px);white-space:normal;line-height:.91}
+.act{flex-direction:column;align-items:stretch;gap:0;margin-top:16px}.act p{font-size:17px;line-height:1.38;margin:0 0 18px}
+.act .link{align-self:center;padding:13px 0 4px}
+.week-scene{flex:none;height:290px;grid-template-columns:30fr 9.5fr 9.5fr 53fr}
+.col header{left:10px;top:10px}.col header b{font-size:24px}.col header span{font-size:14px}
+.col>svg{height:262px}.col.tue>svg{height:238px;left:62%}
+.col.wed>svg,.col.thu>svg{display:none}
+.col.wed header,.col.thu header{writing-mode:vertical-rl;left:0;right:0;margin:auto;width:26px;display:flex;align-items:center;gap:8px}.col.wed header b,.col.thu header b{font-size:20px}.col.wed header span,.col.thu header span{font-size:15px}
+.eg{left:10px;bottom:8px}.lead{display:none}
+.coffees>h2{padding:64px var(--pad) 28px}
+.coffee{grid-template-columns:1fr}.who{padding:22px var(--pad);flex-direction:row;align-items:flex-end;gap:12px}.who h3{font-size:28px;white-space:nowrap}.roast{text-align:right;flex:none}.roast svg{width:120px;margin:0 0 0 auto}.roast span{font-size:15px;margin-top:4px}
+.notes{border-top:2px solid var(--ink)}.notes li{min-height:158px;padding-bottom:26px}.notes li:first-child{border-left:0}.notes svg{width:104px}.notes span{left:0;right:0;text-align:center;font-size:15px;bottom:11px}
+.how{grid-template-columns:minmax(0,1fr);gap:44px;padding:64px var(--pad)}.steps{margin-top:30px}.steps li{font-size:19px;padding-left:36px}
+.toggle span{padding:13px 14px;font-size:16px}
+.cal-head{font-size:13px}.cal-head span,.day{padding-left:7px}.day{font-size:14px;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:6px 0 0 6px}.day span{white-space:nowrap;letter-spacing:-.045em;line-height:1.4}
+.week{grid-template-rows:54px 24px 24px;row-gap:3px}.day i{width:24px;height:24px}.bar{font-size:13px;line-height:24px}.bar.start{margin-left:2px}.bar.start b{padding-left:3px;font-size:11.5px;letter-spacing:-.03em}
+.plans form{grid-template-columns:minmax(0,1fr);gap:0;padding:64px var(--pad)}
+.order{display:contents}.order h2{order:1}.order .toggle{order:2;margin:26px 0 20px;justify-self:start}.cards{order:3}.sum{order:4;margin:28px 0 16px}.order .btn{order:5;max-width:none}.fine{order:7}.demo{order:6;min-height:0}
+.cards{grid-template-columns:1fr}.face{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;padding:18px 18px 20px}.face .top{display:contents}.card .ttl{display:flex;align-items:center;gap:10px}.face svg{height:220px;margin:20px auto 0;grid-row:3;grid-column:1/3}.face .pop{margin:0 0 0 35px;grid-row:2;grid-column:1}.price{font-size:62px;grid-row:1/3;grid-column:2;text-align:right;margin:0}.price small{display:block;margin:10px 0 0;font-size:16px;line-height:1.1}
+.quote{padding:76px var(--pad)}.quote p{font-size:52px}.quote footer{font-size:18px;margin-top:24px;padding-left:1.2em}
+.foot{padding-top:48px}.foot .brand{font-size:min(8.7vw,40px);white-space:nowrap;gap:10px}.foot .mark{width:46px;height:46px}.foot-end span{width:100%}.foot-end a{padding:6px 0}
+}
+@media (max-width:350px){.week-scene{grid-template-columns:27fr 8fr 8fr 57fr}.col.fri>svg{left:56%}.eg{font-size:12px;left:6px}.who h3{font-size:22px}.roast svg{width:98px}.who{gap:8px}.roast span,.who p{font-size:14px}.notes span{font-size:13px}.day{font-size:13px}.legend{font-size:14px}.toggle span{padding:13px 8px;font-size:14px}.bar.start b{font-size:11px;letter-spacing:-.05em;padding-left:1px}.quote p{font-size:44px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="bean"><ellipse rx="9" ry="6.200" fill="currentColor"/><path d="M-9 0A9 6.200 0 0 0 9 0 9.500 4.200 0 0 1-9 0Z" fill="#000" opacity=".2"/><path d="M-8.200 .6C-4-2.600 3 2.800 8.200-.6" fill="none" stroke="#1C120A" stroke-opacity=".62" stroke-width="1.500"/></g>
+<filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.200" result="d"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 0 0 6.300" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+</defs></svg>
+
+<div class="hero">
+<nav aria-label="Main"><a class="brand" href="#top" id="top"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1C29 6 30 9 30 11.500A6 6 0 0 1 18 11.500C18 9 20 6 24 1Z" fill="#2438D0"/><path d="M14 20H33C36 26 38 34 38 43Q38 46 35 46H12Q9 46 9 43C9 34 11 26 14 20Z" fill="currentColor"/><path d="M11 38C3 37 6 24 0 22" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/><path d="M35 23C47 21 48 37 38 39" fill="none" stroke="currentColor" stroke-width="3.600"/></svg>Kettlewick Coffee</a>
+<ul><li><a href="#coffees">This week’s coffees</a></li><li><a href="#how">How it works</a></li><li><a href="#plans">Plans</a></li></ul></nav>
+<div class="pitch">
+<p class="eyebrow">Small-batch coffee subscription</p>
+<h1>Roasted <em>Tuesday.</em><br>In your cup by Friday.</h1>
+<div class="act"><p>We’re a two-person roastery. We roast about 40 pounds a week, ship it the next morning, and send you whatever we’re most excited about.</p>
+<a class="btn" href="#plans">Start a subscription</a><a class="link" href="#coffees">See this week’s coffees</a></div>
+</div>
+<div class="week-scene">
+<div class="col tue"><header><b>Tue</b><span>Roasted</span></header><svg viewBox="0 0 360 400" role="img" aria-label="A drum roaster, cut away. Green beans go in the top, turn brown in the drum, and land in the cooling tray.">
+<path d="M206 -260H238V146H206Z" fill="#7F8469"/><path d="M228 -260H238V146H228Z" fill="#6D7258"/><path d="M200 128H244V146H200Z" fill="#A3A58F"/>
+<path d="M66 300L52 352H66L84 300ZM214 300L226 352H240L232 300Z" fill="#2B241B"/>
+<rect x="44" y="142" width="204" height="166" rx="14" fill="#4F5B3A"/><path d="M228 142H234Q248 142 248 156V294Q248 308 234 308H228Z" fill="#414C2F"/>
+<path d="M94 106H190L160 146H124Z" fill="#D9DACB"/><path d="M160 106H190L160 146H148Z" fill="#A3A58F"/>
+<use href="#bean" transform="translate(142.8 83.8) rotate(-5) scale(0.95)" color="#B4B98A"/><use href="#bean" transform="translate(153.8 84.6) rotate(-2) scale(0.95)" color="#A7AD7C"/><use href="#bean" transform="translate(164.8 87.0) rotate(-36) scale(0.95)" color="#9BA370"/><use href="#bean" transform="translate(119.2 87.8) rotate(-40) scale(0.95)" color="#A7AD7C"/><use href="#bean" transform="translate(134.1 89.8) rotate(2) scale(0.95)" color="#B4B98A"/><use href="#bean" transform="translate(148.1 93.9) rotate(-22) scale(0.95)" color="#A7AD7C"/><use href="#bean" transform="translate(177.7 94.4) rotate(-18) scale(0.95)" color="#B4B98A"/><use href="#bean" transform="translate(111.8 95.8) rotate(53) scale(0.95)" color="#9BA370"/><use href="#bean" transform="translate(160.0 95.8) rotate(20) scale(0.95)" color="#A7AD7C"/><use href="#bean" transform="translate(123.4 98.1) rotate(-37) scale(0.95)" color="#B4B98A"/><use href="#bean" transform="translate(97.4 99.3) rotate(-30) scale(0.95)" color="#A7AD7C"/><use href="#bean" transform="translate(186.6 99.7) rotate(21) scale(0.95)" color="#B4B98A"/><use href="#bean" transform="translate(138.2 103.5) rotate(-13) scale(0.95)" color="#A7AD7C"/><use href="#bean" transform="translate(161.6 105.8) rotate(-19) scale(0.95)" color="#B4B98A"/><use href="#bean" transform="translate(173.4 106.3) rotate(-35) scale(0.95)" color="#A7AD7C"/><use href="#bean" transform="translate(127.7 107.3) rotate(55) scale(0.95)" color="#9BA370"/><use href="#bean" transform="translate(150.0 107.8) rotate(24) scale(0.95)" color="#A7AD7C"/><use href="#bean" transform="translate(100.6 107.9) rotate(-26) scale(0.95)" color="#A7AD7C"/><use href="#bean" transform="translate(113.2 108.9) rotate(-13) scale(0.95)" color="#9BA370"/><path d="M92 104H192V111H92Z" fill="#EDEEE2"/>
+<path d="M190 262L238 282 230 300 184 288Z" fill="#A3A58F"/>
+<circle cx="142" cy="222" r="80" fill="#D9DACB"/><path d="M142 302A80 80 0 0 0 222 222H212A70 70 0 0 1 142 292Z" fill="#A3A58F"/>
+<circle cx="142" cy="222" r="69" fill="#201A13"/><g class="tumble" style="transform-origin:142px 222px"><use href="#bean" transform="translate(198.0 204.0) rotate(-27) scale(1.00)" color="#6F3D21"/><use href="#bean" transform="translate(182.5 207.7) rotate(-46) scale(1.00)" color="#6F3D21"/><use href="#bean" transform="translate(164.1 218.2) rotate(-30) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(177.7 218.2) rotate(-1) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(199.4 220.8) rotate(31) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(152.2 222.1) rotate(-15) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(142.3 230.8) rotate(-53) scale(1.00)" color="#B98C4E"/><use href="#bean" transform="translate(168.0 232.0) rotate(45) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(154.7 232.5) rotate(20) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(198.1 234.1) rotate(-21) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(182.9 235.0) rotate(-6) scale(1.00)" color="#6F3D21"/><use href="#bean" transform="translate(124.0 236.2) rotate(25) scale(1.00)" color="#A9783F"/><use href="#bean" transform="translate(105.8 239.7) rotate(45) scale(1.00)" color="#A7AD7C"/><use href="#bean" transform="translate(144.9 241.5) rotate(42) scale(1.00)" color="#B98C4E"/><use href="#bean" transform="translate(199.3 244.4) rotate(-25) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(167.2 245.8) rotate(26) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(93.1 246.4) rotate(-52) scale(1.00)" color="#9BA370"/><use href="#bean" transform="translate(121.4 249.5) rotate(-28) scale(1.00)" color="#A9783F"/><use href="#bean" transform="translate(185.8 249.8) rotate(19) scale(1.00)" color="#6F3D21"/><use href="#bean" transform="translate(138.6 251.7) rotate(51) scale(1.00)" color="#B98C4E"/><use href="#bean" transform="translate(155.2 252.9) rotate(51) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(99.5 255.8) rotate(39) scale(1.00)" color="#A7AD7C"/><use href="#bean" transform="translate(170.4 261.7) rotate(-12) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(185.0 262.3) rotate(-56) scale(1.00)" color="#6F3D21"/><use href="#bean" transform="translate(127.2 263.8) rotate(-13) scale(1.00)" color="#B98C4E"/><use href="#bean" transform="translate(146.6 265.6) rotate(-39) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(159.1 266.9) rotate(19) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(112.2 267.9) rotate(-39) scale(1.00)" color="#9BA370"/><use href="#bean" transform="translate(127.4 274.5) rotate(-13) scale(1.00)" color="#B98C4E"/><use href="#bean" transform="translate(167.9 275.9) rotate(59) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(153.7 277.5) rotate(-54) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(138.9 283.6) rotate(-35) scale(1.00)" color="#B98C4E"/><use href="#bean" transform="translate(108.0 200.0) rotate(20) scale(1.00)" color="#B98C4E"/><use href="#bean" transform="translate(148.0 186.0) rotate(-40) scale(1.00)" color="#A9783F"/><use href="#bean" transform="translate(176.0 192.0) rotate(60) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(134.0 212.0) rotate(10) scale(1.00)" color="#A9783F"/><use href="#bean" transform="translate(90.0 220.0) rotate(70) scale(1.00)" color="#A7AD7C"/></g>
+<circle cx="211.0" cy="250.4" r="2.4" fill="#7F8469"/><circle cx="170.7" cy="290.8" r="2.4" fill="#7F8469"/><circle cx="113.6" cy="291.0" r="2.4" fill="#7F8469"/><circle cx="73.2" cy="250.7" r="2.4" fill="#7F8469"/><circle cx="73.0" cy="193.6" r="2.4" fill="#7F8469"/><circle cx="113.3" cy="153.2" r="2.4" fill="#7F8469"/><circle cx="170.4" cy="153.0" r="2.4" fill="#7F8469"/><circle cx="210.8" cy="193.3" r="2.4" fill="#7F8469"/>
+<path d="M258 316H278V352H258ZM238 344H298V352H238Z" fill="#2B241B"/>
+<path d="M196 291H340V306Q340 324 318 324H218Q196 324 196 306Z" fill="#D9DACB"/><path d="M318 291H340V306Q340 324 318 324H306Q318 318 318 306Z" fill="#A3A58F"/>
+<ellipse cx="268" cy="291" rx="72" ry="13" fill="#EDEEE2"/><ellipse cx="268" cy="292" rx="66" ry="10" fill="#2B241B"/><use href="#bean" transform="translate(293.1 269.1) rotate(-44) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(238.4 271.0) rotate(-25) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(272.9 273.1) rotate(13) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(256.2 273.2) rotate(-16) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(220.3 276.0) rotate(-4) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(301.7 276.3) rotate(-15) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(232.1 280.8) rotate(40) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(318.0 280.9) rotate(35) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(208.8 281.5) rotate(28) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(278.2 281.9) rotate(8) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(257.3 283.0) rotate(27) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(245.0 283.1) rotate(-19) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(289.4 285.6) rotate(-22) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(222.3 286.6) rotate(45) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(305.2 287.4) rotate(-10) scale(1.00)" color="#6F3D21"/><use href="#bean" transform="translate(330.4 287.5) rotate(-30) scale(1.00)" color="#6F3D21"/><use href="#bean" transform="translate(202.3 289.6) rotate(8) scale(1.00)" color="#6F3D21"/><use href="#bean" transform="translate(318.7 290.6) rotate(4) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(265.5 291.9) rotate(-29) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(278.8 293.0) rotate(59) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(213.9 293.4) rotate(20) scale(1.00)" color="#6F3D21"/><use href="#bean" transform="translate(245.7 295.1) rotate(-21) scale(1.00)" color="#6F3D21"/><use href="#bean" transform="translate(230.5 296.5) rotate(-39) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(303.5 299.0) rotate(-39) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(287.1 300.3) rotate(-21) scale(1.00)" color="#87502E"/><use href="#bean" transform="translate(254.3 301.2) rotate(-34) scale(1.00)" color="#7B4526"/><use href="#bean" transform="translate(270.1 301.9) rotate(-21) scale(1.00)" color="#7B4526"/>
+</svg><span class="eg">Example week</span></div>
+<div class="col wed"><header><b>Wed</b><span>Shipped</span></header><svg viewBox="0 0 360 400" role="img" aria-label="The stamped bag going into a shipping carton.">
+<path d="M78 236L282 236 266 214H94Z" fill="#8A6136"/>
+<g transform="translate(108 92) scale(.72)"><g>
+<path d="M10 40H190C197 120 198 220 193 291Q192 300 182 300H18Q8 300 7 291C2 220 3 120 10 40Z" fill="#423428"/>
+<path d="M160 40H190C197 120 198 220 193 291Q192 300 182 300H168C176 220 174 120 160 40Z" fill="#33271D"/>
+<path d="M10 40H22C16 120 15 220 20 300H18Q8 300 7 291C2 220 3 120 10 40Z" fill="#56463A"/>
+<path d="M8 6Q8 2 12 2H188Q192 2 192 6V46H8Z" fill="#56463A"/><path d="M8 40H192V46H8Z" fill="#33271D"/>
+<rect x="-3" y="18" width="206" height="9" rx="4.5" fill="#D9DACB"/><rect x="-3" y="23" width="206" height="4" rx="2" fill="#A3A58F"/>
+<circle cx="100" cy="68" r="8" fill="#33271D"/><circle cx="100" cy="68" r="2.6" fill="#56463A"/>
+<rect x="21" y="92" width="158" height="186" rx="3" fill="#FFFBF1"/>
+<text x="100" y="116" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-.4" fill="#201A13">Kettlewick</text>
+<g transform="translate(100 183) rotate(-3) scale(1.0)" class="stamp" filter="url(#ink)">
+<rect x="-66" y="-55" width="132" height="110" rx="7" fill="none" stroke="#2438D0" stroke-width="4"/>
+<g fill="#2438D0" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">
+<text y="-31" font-size="20" letter-spacing="1.6">ROASTED</text><text y="16" font-size="56" letter-spacing="1">TUE</text><text y="45" font-size="30" letter-spacing="1">MAY 12</text></g></g>
+<text x="100" y="266" text-anchor="middle" font-size="19.5" font-weight="600" letter-spacing="-.5" fill="#201A13">Guji, Ethiopia</text></g></g>
+<path d="M70 236H290V340Q290 352 278 352H82Q70 352 70 340Z" fill="#CF9F66"/><path d="M262 236H290V340Q290 352 278 352H262Z" fill="#B98850"/>
+<path d="M70 236L40 268 60 280 82 250ZM290 236L320 268 300 280 278 250Z" fill="#E0B782"/>
+<path d="M70 236H290V244H70Z" fill="#E0B782"/>
+<g fill="none" stroke="#6A4825" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M226 330V304M217 312L226 303 235 312M212 336H240"/></g>
+</svg></div>
+<div class="col thu"><header><b>Thu</b><span>In the mail</span></header><svg viewBox="0 0 360 400" role="img" aria-label="A delivery van, cut away to show the carton inside.">
+<path d="M22 176Q22 164 34 164H236V328H34Q22 328 22 316Z" fill="#FFFBF1"/>
+<path d="M236 200H284Q292 200 296 207L322 252Q340 256 340 272V316Q340 328 328 328H236Z" fill="#FFFBF1"/><path d="M22 300H340V316Q340 328 328 328H34Q22 328 22 316Z" fill="#D9DACB"/>
+<path d="M250 214H280Q285 214 288 219L307 252H250Z" fill="#423428"/><path d="M328 270H340V284H328Z" fill="#E3A23C"/>
+<rect x="40" y="182" width="178" height="112" rx="6" fill="#5F5342"/><rect x="40" y="282" width="178" height="12" fill="#423428"/>
+<path d="M66 208H176V282H66Z" fill="#CF9F66"/><path d="M160 208H176V282H160Z" fill="#B98850"/><path d="M110 208H130V282H110Z" fill="#E0B782"/><rect x="74" y="248" width="30" height="24" fill="#FFFBF1"/><path d="M79 255H99M79 261H93" stroke="#7F8469" stroke-width="2"/>
+<circle cx="88" cy="330" r="24" fill="#201A13"/><circle cx="88" cy="330" r="11" fill="#D9DACB"/><circle cx="88" cy="330" r="4" fill="#7F8469"/><circle cx="284" cy="330" r="24" fill="#201A13"/><circle cx="284" cy="330" r="11" fill="#D9DACB"/><circle cx="284" cy="330" r="4" fill="#7F8469"/>
+</svg></div>
+<div class="col fri"><header><b>Fri</b><span>In your cup</span></header><svg viewBox="0 0 360 400" role="img" aria-label="Friday: the bag on the counter is stamped Roasted Tuesday May 12, next to a full cup.">
+<g transform="translate(22 76) scale(.92)"><g>
+<path d="M10 40H190C197 120 198 220 193 291Q192 300 182 300H18Q8 300 7 291C2 220 3 120 10 40Z" fill="#423428"/>
+<path d="M160 40H190C197 120 198 220 193 291Q192 300 182 300H168C176 220 174 120 160 40Z" fill="#33271D"/>
+<path d="M10 40H22C16 120 15 220 20 300H18Q8 300 7 291C2 220 3 120 10 40Z" fill="#56463A"/>
+<path d="M8 6Q8 2 12 2H188Q192 2 192 6V46H8Z" fill="#56463A"/><path d="M8 40H192V46H8Z" fill="#33271D"/>
+<rect x="-3" y="18" width="206" height="9" rx="4.5" fill="#D9DACB"/><rect x="-3" y="23" width="206" height="4" rx="2" fill="#A3A58F"/>
+<circle cx="100" cy="68" r="8" fill="#33271D"/><circle cx="100" cy="68" r="2.6" fill="#56463A"/>
+<rect x="21" y="92" width="158" height="186" rx="3" fill="#FFFBF1"/>
+<text x="100" y="116" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-.4" fill="#201A13">Kettlewick</text>
+<g transform="translate(100 183) rotate(-3) scale(1.0)" class="stamp" filter="url(#ink)">
+<rect x="-66" y="-55" width="132" height="110" rx="7" fill="none" stroke="#2438D0" stroke-width="4"/>
+<g fill="#2438D0" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">
+<text y="-31" font-size="20" letter-spacing="1.6">ROASTED</text><text y="16" font-size="56" letter-spacing="1">TUE</text><text y="45" font-size="30" letter-spacing="1">MAY 12</text></g></g>
+<text x="100" y="266" text-anchor="middle" font-size="19.5" font-weight="600" letter-spacing="-.5" fill="#201A13">Guji, Ethiopia</text></g></g>
+<g transform="translate(-30 0)"><g class="steam" fill="none" stroke="#B7B79C" stroke-width="6" stroke-linecap="round"><path d="M262 214C250 198 274 186 262 168"/><path d="M288 206C276 190 300 176 288 156"/></g>
+<path d="M322 262C352 256 354 306 312 312" fill="none" stroke="#4F5B3A" stroke-width="12"/>
+<path d="M218 244H330C330 300 318 334 296 344H252C230 334 218 300 218 244Z" fill="#5F6D47"/><path d="M300 244H330C330 300 318 334 296 344H276C296 326 300 290 300 244Z" fill="#4F5B3A"/>
+<ellipse cx="274" cy="244" rx="56" ry="13" fill="#7B8A60"/><ellipse cx="274" cy="245" rx="48" ry="9.5" fill="#33200F"/><path d="M228 247A48 9.5 0 0 0 320 247 48 8 0 0 1 228 247Z" fill="#C98A45"/>
+<path d="M214 344H334L322 352H226Z" fill="#4F5B3A"/></g>
+</svg></div>
+</div>
+</div>
+
+<main>
+<section class="coffees" id="coffees"><h2>This week’s coffees</h2><ul><li class="coffee"><div class="who"><div><h3>Huila, Colombia</h3><p>Washed</p></div><div class="roast"><svg viewBox="0 0 204 56" aria-hidden="true"><use href="#bean" transform="translate(24 24) rotate(-32) scale(1.45)" color="#B47242" opacity="1"/><use href="#bean" transform="translate(64 24) rotate(-32) scale(1.45)" color="#94562F" opacity="1"/><use href="#bean" transform="translate(104 24) rotate(-32) scale(2.5)" color="#7B4526" opacity="1"/><use href="#bean" transform="translate(144 24) rotate(-32) scale(1.45)" color="#5F3822" opacity="1"/><use href="#bean" transform="translate(184 24) rotate(-32) scale(1.45)" color="#43271A" opacity="1"/><path d="M90 53H118" stroke="#201A13" stroke-width="3" stroke-linecap="round"/></svg><span>Medium roast</span></div></div><ul class="notes" aria-label="Notes"><li style="background:#EDBBA6"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 66C84 48 44 50 40 92 37 130 64 164 84 164 92 164 95 160 100 160S108 164 116 164C136 164 163 130 160 92 156 50 116 48 100 66Z" fill="#BE3325"/><path d="M116 164C136 164 163 130 160 92 158 70 146 58 132 56 150 96 136 146 104 160.500 108 161 111 164 116 164Z" fill="#9C2519"/><path d="M58 82C60 72 66 66 74 65" stroke="#EE8D78" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M100 70C99 54 103 44 110 36" stroke="#4A2A18" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M106 50C114 34 134 30 148 36 142 50 124 58 106 50Z" fill="#6B8440"/></svg><span>Red apple</span></li><li style="background:#F2D79C"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M36 104L108 80 168 100 98 128Z" fill="#D8954A"/><path d="M36 104L98 128V166L36 140Z" fill="#B97330"/><path d="M98 128L168 100V136L98 166Z" fill="#955620"/><path d="M58 72L106 56 146 69 100 87Z" fill="#E2A55C"/><path d="M58 72L100 87V112L58 97Z" fill="#C37D37"/><path d="M100 87L146 69V95L100 112Z" fill="#9F5F26"/></svg><span>Panela</span></li><li style="background:#D9BFA3"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-32 100 104)"><ellipse cx="100" cy="104" rx="72" ry="38" fill="#8A4527"/><path d="M28 104C48 84 76 78 100 78S152 84 172 104" fill="none" stroke="#6B3019" stroke-width="5"/><path d="M28 104H172" stroke="#6B3019" stroke-width="5"/><path d="M28 104C48 124 76 130 100 130S152 124 172 104" fill="none" stroke="#6B3019" stroke-width="5"/><path d="M170 104L188 101" stroke="#4A2A18" stroke-width="8" stroke-linecap="round"/><ellipse cx="86" cy="106" rx="42" ry="22" fill="#F6E8D2"/><ellipse cx="60" cy="106" rx="10" ry="7.500" fill="#5A2C18"/><ellipse cx="78" cy="97" rx="10" ry="7.500" fill="#5A2C18"/><ellipse cx="80" cy="115" rx="10" ry="7.500" fill="#5A2C18"/><ellipse cx="98" cy="106" rx="10" ry="7.500" fill="#5A2C18"/><ellipse cx="114" cy="103" rx="10" ry="7.500" fill="#5A2C18"/></g></svg><span>Cocoa</span></li></ul></li><li class="coffee"><div class="who"><div><h3>Guji, Ethiopia</h3><p>Natural</p></div><div class="roast"><svg viewBox="0 0 204 56" aria-hidden="true"><use href="#bean" transform="translate(24 24) rotate(-32) scale(2.5)" color="#B47242" opacity="1"/><use href="#bean" transform="translate(64 24) rotate(-32) scale(1.45)" color="#94562F" opacity="1"/><use href="#bean" transform="translate(104 24) rotate(-32) scale(1.45)" color="#7B4526" opacity="1"/><use href="#bean" transform="translate(144 24) rotate(-32) scale(1.45)" color="#5F3822" opacity="1"/><use href="#bean" transform="translate(184 24) rotate(-32) scale(1.45)" color="#43271A" opacity="1"/><path d="M10 53H38" stroke="#201A13" stroke-width="3" stroke-linecap="round"/></svg><span>Light roast</span></div></div><ul class="notes" aria-label="Notes"><li style="background:#D2CBE2"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="68" cy="86" r="34" fill="#4B4585"/><path d="M85 57A34 34 0 0 1 61 119 42 42 0 0 0 85 57Z" fill="#383268"/><path transform="translate(62 76) scale(0.85)" d="M0-15L5-6 15-7 9 1 14 10 4 8 0 17-4 8-14 10-9 1-15-7-5-6Z" fill="#2A254F"/><circle cx="134" cy="78" r="30" fill="#4B4585"/><path d="M149 52A30 30 0 0 1 128 107 38 38 0 0 0 149 52Z" fill="#383268"/><path transform="translate(129 69) scale(0.75)" d="M0-15L5-6 15-7 9 1 14 10 4 8 0 17-4 8-14 10-9 1-15-7-5-6Z" fill="#2A254F"/><circle cx="106" cy="130" r="37" fill="#4B4585"/><path d="M124 98A37 37 0 0 1 99 166 46 46 0 0 0 124 98Z" fill="#383268"/><path transform="translate(99 119) scale(0.925)" d="M0-15L5-6 15-7 9 1 14 10 4 8 0 17-4 8-14 10-9 1-15-7-5-6Z" fill="#2A254F"/></svg><span>Blueberry</span></li><li style="background:#8A9A63"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(84 96) scale(1.08) rotate(8)"><path transform="rotate(0)" d="M0 0C-17-14-16-42 0-54 16-42 17-14 0 0Z" fill="#FFFBF1"/><path transform="rotate(72)" d="M0 0C-17-14-16-42 0-54 16-42 17-14 0 0Z" fill="#F1EBDB"/><path transform="rotate(144)" d="M0 0C-17-14-16-42 0-54 16-42 17-14 0 0Z" fill="#FFFBF1"/><path transform="rotate(216)" d="M0 0C-17-14-16-42 0-54 16-42 17-14 0 0Z" fill="#F1EBDB"/><path transform="rotate(288)" d="M0 0C-17-14-16-42 0-54 16-42 17-14 0 0Z" fill="#FFFBF1"/><circle r="8" fill="#E8B93C"/></g><g transform="translate(146 142) scale(0.62) rotate(30)"><path transform="rotate(0)" d="M0 0C-17-14-16-42 0-54 16-42 17-14 0 0Z" fill="#FFFBF1"/><path transform="rotate(72)" d="M0 0C-17-14-16-42 0-54 16-42 17-14 0 0Z" fill="#F1EBDB"/><path transform="rotate(144)" d="M0 0C-17-14-16-42 0-54 16-42 17-14 0 0Z" fill="#FFFBF1"/><path transform="rotate(216)" d="M0 0C-17-14-16-42 0-54 16-42 17-14 0 0Z" fill="#F1EBDB"/><path transform="rotate(288)" d="M0 0C-17-14-16-42 0-54 16-42 17-14 0 0Z" fill="#FFFBF1"/><circle r="8" fill="#E8B93C"/></g><path d="M128 60C140 40 160 40 172 48 164 64 146 70 128 60Z" fill="#5C6C3C"/></svg><span>Jasmine</span></li><li style="background:#FBEDB0"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M34 104C40 70 76 50 108 54 128 56 144 66 152 78L170 84Q176 90 170 98L158 108C150 142 116 160 84 152 54 146 30 130 34 104Z" fill="#EDBF22"/><path d="M158 108C150 142 116 160 84 152 70 149 57 144 48 137 90 146 136 132 152 78L170 84Q176 90 170 98Z" fill="#D29F12"/><circle cx="82" cy="116" r="40" fill="#FFF7D6"/><circle cx="82" cy="116" r="33" fill="#F6D550"/><path d="M82 116L115.0 116.0" stroke="#FFF7D6" stroke-width="4"/><path d="M82 116L105.3 139.3" stroke="#FFF7D6" stroke-width="4"/><path d="M82 116L82.0 149.0" stroke="#FFF7D6" stroke-width="4"/><path d="M82 116L58.7 139.3" stroke="#FFF7D6" stroke-width="4"/><path d="M82 116L49.0 116.0" stroke="#FFF7D6" stroke-width="4"/><path d="M82 116L58.7 92.7" stroke="#FFF7D6" stroke-width="4"/><path d="M82 116L82.0 83.0" stroke="#FFF7D6" stroke-width="4"/><path d="M82 116L105.3 92.7" stroke="#FFF7D6" stroke-width="4"/></svg><span>Lemon curd</span></li></ul></li><li class="coffee"><div class="who"><div><h3>Kettle Blend</h3><p>Brazil and Guatemala</p></div><div class="roast"><svg viewBox="0 0 204 56" aria-hidden="true"><use href="#bean" transform="translate(24 24) rotate(-32) scale(1.45)" color="#B47242" opacity="1"/><use href="#bean" transform="translate(64 24) rotate(-32) scale(1.45)" color="#94562F" opacity="1"/><use href="#bean" transform="translate(104 24) rotate(-32) scale(1.45)" color="#7B4526" opacity="1"/><use href="#bean" transform="translate(144 24) rotate(-32) scale(2.5)" color="#5F3822" opacity="1"/><use href="#bean" transform="translate(184 24) rotate(-32) scale(1.45)" color="#43271A" opacity="1"/><path d="M130 53H158" stroke="#201A13" stroke-width="3" stroke-linecap="round"/></svg><span>Medium-dark roast</span></div></div><ul class="notes" aria-label="Notes"><li style="background:#E3CBA0"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(14 86 108)"><path d="M86 38C96 56 140 74 140 118 140 150 116 168 86 168S32 150 32 118C32 74 76 56 86 38Z" fill="#A9622B"/><path d="M86 38C96 56 140 74 140 118 140 150 116 168 86 168 112 146 116 84 86 38Z" fill="#874518"/><path d="M36 138C52 124 120 124 136 138 128 158 110 168 86 168S44 158 36 138Z" fill="#DDBB85"/><path d="M64 78C56 90 53 104 54 118" stroke="#CF8A4E" stroke-width="6" fill="none" stroke-linecap="round"/></g><g transform="translate(150 142)"><circle r="33" fill="#874518"/><circle r="26.500" fill="#F3E2C0"/><path d="M0-17C10-8 10 8 0 17-10 8-10-8 0-17Z" fill="#DCC08F"/></g></svg><span>Hazelnut</span></li><li style="background:#EBD5C0"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-12 100 104)"><path d="M42 50H158V158H42Z" fill="#6E3F26"/><path d="M47 56H77V100H47Z" fill="#8E5736"/><path d="M47 100L54 92H77V100ZM77 56V100L70 92V63Z" fill="#5A311C"/><path d="M47 108H77V152H47Z" fill="#8E5736"/><path d="M47 152L54 144H77V152ZM77 108V152L70 144V115Z" fill="#5A311C"/><path d="M85 56H115V100H85Z" fill="#8E5736"/><path d="M85 100L92 92H115V100ZM115 56V100L108 92V63Z" fill="#5A311C"/><path d="M85 108H115V152H85Z" fill="#8E5736"/><path d="M85 152L92 144H115V152ZM115 108V152L108 144V115Z" fill="#5A311C"/><path d="M123 56H153V100H123Z" fill="#8E5736"/><path d="M123 100L130 92H153V100ZM153 56V100L146 92V63Z" fill="#5A311C"/><path d="M123 108H153V152H123Z" fill="#8E5736"/><path d="M123 152L130 144H153V152ZM153 108V152L146 144V115Z" fill="#5A311C"/></g></svg><span>Milk chocolate</span></li><li style="background:#F5CE86"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-14 100 104)"><path d="M54 104L18 74 24 100 14 106 24 112 18 136ZM146 104L182 74 176 100 186 106 176 112 182 136Z" fill="#E8973A"/><path d="M54 104L30 92M54 104L30 118M146 104L170 92M146 104L170 118" stroke="#B9661A" stroke-width="4"/><rect x="50" y="72" width="100" height="66" rx="16" fill="#CB7420"/><path d="M50 118H150V122Q150 138 134 138H66Q50 138 50 122Z" fill="#A5570F"/><path d="M66 86H112" stroke="#F0AE62" stroke-width="7" stroke-linecap="round"/></g></svg><span>Toffee</span></li></ul></li></ul></section>
+
+<section class="how" id="how">
+<div><h2>How it works</h2>
+<ol class="steps"><li>Pick your rhythm: every 2 weeks or every 4 weeks.<fieldset class="toggle"><legend class="sr">Delivery rhythm</legend><label><input type="radio" name="rhythm-a" value="2" checked><span>Every 2 weeks</span></label><label><input type="radio" name="rhythm-a" value="4"><span>Every 4 weeks</span></label></fieldset></li><li>We roast on Tuesday and ship Wednesday morning.</li><li>Brew within three weeks. Every bag has its roast date on the front.</li></ol></div>
+<div><div class="cal" id="cal" role="img" aria-label="Example calendar. A bag roasted Tuesday May 12 ships Wednesday, is in your cup Friday, and is best brewed by June 2. Every 2 weeks, the next bags are roasted May 26 and June 9."><div class="cal-head" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="week"><div class="day"><span>May 10</span></div><div class="day"><span>11</span></div><div class="day"><span>12</span></div><div class="day"><span>13</span><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21V20H3Z" fill="#CF9F66"/><path d="M3 8L6 4H18L21 8Z" fill="#E0B782"/><path d="M10 4H14V13H10Z" fill="#8A6136"/></svg></i></div><div class="day"><span>14</span></div><div class="day"><span>15</span><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H18C18 16 16 20 13 21H8C5 20 3 16 3 9Z" fill="#5F6D47"/><path d="M18 11C22 10 22 16 17 16" fill="none" stroke="#5F6D47" stroke-width="2"/><path d="M8 6C7 4.500 9 3.500 8 2M13 6C12 4.500 14 3.500 13 2" fill="none" stroke="#8D9176" stroke-width="1.600" stroke-linecap="round"/></svg></i></div><div class="day"><span>16</span></div><div class="bar start a " style="grid-column:3/8"><b>Roasted</b></div></div><div class="week"><div class="day"><span>17</span></div><div class="day"><span>18</span></div><div class="day"><span>19</span></div><div class="day"><span>20</span></div><div class="day"><span>21</span></div><div class="day"><span>22</span></div><div class="day"><span>23</span></div><div class="bar mid a " style="grid-column:1/8"></div></div><div class="week"><div class="day"><span>24</span></div><div class="day"><span>25</span></div><div class="day"><span>26</span></div><div class="day"><span>27</span><i class="only2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21V20H3Z" fill="#CF9F66"/><path d="M3 8L6 4H18L21 8Z" fill="#E0B782"/><path d="M10 4H14V13H10Z" fill="#8A6136"/></svg></i></div><div class="day"><span>28</span></div><div class="day"><span>29</span><i class="only2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H18C18 16 16 20 13 21H8C5 20 3 16 3 9Z" fill="#5F6D47"/><path d="M18 11C22 10 22 16 17 16" fill="none" stroke="#5F6D47" stroke-width="2"/><path d="M8 6C7 4.500 9 3.500 8 2M13 6C12 4.500 14 3.500 13 2" fill="none" stroke="#8D9176" stroke-width="1.600" stroke-linecap="round"/></svg></i></div><div class="day"><span>30</span></div><div class="bar mid a " style="grid-column:1/8"></div><div class="bar start b only2" style="grid-column:3/8"><b>Roasted</b></div></div><div class="week"><div class="day"><span>31</span></div><div class="day"><span>Jun 1</span></div><div class="day"><span>2</span></div><div class="day"><span>3</span></div><div class="day"><span>4</span></div><div class="day"><span>5</span></div><div class="day"><span>6</span></div><div class="bar end a " style="grid-column:1/4"><b>Brew by June 2</b></div><div class="bar mid b only2" style="grid-column:1/8"></div></div><div class="week"><div class="day"><span>7</span></div><div class="day"><span>8</span></div><div class="day"><span>9</span></div><div class="day"><span>10</span><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21V20H3Z" fill="#CF9F66"/><path d="M3 8L6 4H18L21 8Z" fill="#E0B782"/><path d="M10 4H14V13H10Z" fill="#8A6136"/></svg></i></div><div class="day"><span>11</span></div><div class="day"><span>12</span><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H18C18 16 16 20 13 21H8C5 20 3 16 3 9Z" fill="#5F6D47"/><path d="M18 11C22 10 22 16 17 16" fill="none" stroke="#5F6D47" stroke-width="2"/><path d="M8 6C7 4.500 9 3.500 8 2M13 6C12 4.500 14 3.500 13 2" fill="none" stroke="#8D9176" stroke-width="1.600" stroke-linecap="round"/></svg></i></div><div class="day"><span>13</span></div><div class="bar start a " style="grid-column:3/8"><b>Roasted</b></div><div class="bar mid b only2" style="grid-column:1/8"></div></div></div><p class="legend" aria-hidden="true"><span style="margin-right:auto">Example calendar</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21V20H3Z" fill="#CF9F66"/><path d="M3 8L6 4H18L21 8Z" fill="#E0B782"/><path d="M10 4H14V13H10Z" fill="#8A6136"/></svg>Shipped</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H18C18 16 16 20 13 21H8C5 20 3 16 3 9Z" fill="#5F6D47"/><path d="M18 11C22 10 22 16 17 16" fill="none" stroke="#5F6D47" stroke-width="2"/><path d="M8 6C7 4.500 9 3.500 8 2M13 6C12 4.500 14 3.500 13 2" fill="none" stroke="#8D9176" stroke-width="1.600" stroke-linecap="round"/></svg>In your cup</span><span><i></i>Brew within three weeks</span></p></div>
+</section>
+
+<section class="plans" id="plans"><form id="order">
+<div class="order"><h2>Plans</h2><fieldset class="toggle"><legend class="sr">Delivery rhythm</legend><label><input type="radio" name="rhythm-b" value="2" checked><span>Every 2 weeks</span></label><label><input type="radio" name="rhythm-b" value="4"><span>Every 4 weeks</span></label></fieldset>
+<p class="sum" id="sum" aria-live="polite">One bag every&nbsp;2&nbsp;weeks, $19 per delivery</p>
+<button class="btn" type="submit">Start a subscription</button><p class="demo" id="demo" role="status"></p>
+<p class="fine">Shipping is free. Skip, pause, or cancel anytime.</p></div>
+<fieldset class="cards"><legend class="sr">Bags per delivery</legend>
+<label class="card"><input type="radio" name="bags" value="1" checked><span class="face"><span class="top"><span class="ttl"><span class="dot"></span>One bag</span></span><svg viewBox="-6 0 212 302" aria-hidden="true"><g>
+<path d="M10 40H190C197 120 198 220 193 291Q192 300 182 300H18Q8 300 7 291C2 220 3 120 10 40Z" fill="#423428"/>
+<path d="M160 40H190C197 120 198 220 193 291Q192 300 182 300H168C176 220 174 120 160 40Z" fill="#33271D"/>
+<path d="M10 40H22C16 120 15 220 20 300H18Q8 300 7 291C2 220 3 120 10 40Z" fill="#56463A"/>
+<path d="M8 6Q8 2 12 2H188Q192 2 192 6V46H8Z" fill="#56463A"/><path d="M8 40H192V46H8Z" fill="#33271D"/>
+<rect x="-3" y="18" width="206" height="9" rx="4.5" fill="#D9DACB"/><rect x="-3" y="23" width="206" height="4" rx="2" fill="#A3A58F"/>
+<circle cx="100" cy="68" r="8" fill="#33271D"/><circle cx="100" cy="68" r="2.6" fill="#56463A"/>
+<rect x="21" y="92" width="158" height="186" rx="3" fill="#FFFBF1"/>
+<text x="100" y="116" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-.4" fill="#201A13">Kettlewick</text>
+<g transform="translate(100 183) rotate(-3) scale(1.0)" class="stamp" filter="url(#ink)">
+<rect x="-66" y="-55" width="132" height="110" rx="7" fill="none" stroke="#2438D0" stroke-width="4"/>
+<g fill="#2438D0" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">
+<text y="-31" font-size="20" letter-spacing="1.6">ROASTED</text><text y="16" font-size="56" letter-spacing="1">TUE</text><text y="45" font-size="30" letter-spacing="1">MAY 12</text></g></g>
+<text x="100" y="266" text-anchor="middle" font-size="19.5" font-weight="600" letter-spacing="-.5" fill="#201A13">Guji, Ethiopia</text></g></svg><span class="price">$19<small>per delivery</small></span></span></label>
+<label class="card"><input type="radio" name="bags" value="2"><span class="face"><span class="top"><span class="ttl"><span class="dot"></span>Two bags</span><span class="pop pop-d">Most popular</span></span><svg viewBox="-6 0 424 302" aria-hidden="true"><g transform="translate(212 0)"><g>
+<path d="M10 40H190C197 120 198 220 193 291Q192 300 182 300H18Q8 300 7 291C2 220 3 120 10 40Z" fill="#5F6D47"/>
+<path d="M160 40H190C197 120 198 220 193 291Q192 300 182 300H168C176 220 174 120 160 40Z" fill="#4F5B3A"/>
+<path d="M10 40H22C16 120 15 220 20 300H18Q8 300 7 291C2 220 3 120 10 40Z" fill="#7B8A60"/>
+<path d="M8 6Q8 2 12 2H188Q192 2 192 6V46H8Z" fill="#7B8A60"/><path d="M8 40H192V46H8Z" fill="#4F5B3A"/>
+<rect x="-3" y="18" width="206" height="9" rx="4.5" fill="#D9DACB"/><rect x="-3" y="23" width="206" height="4" rx="2" fill="#A3A58F"/>
+<circle cx="100" cy="68" r="8" fill="#4F5B3A"/><circle cx="100" cy="68" r="2.6" fill="#7B8A60"/>
+<rect x="21" y="92" width="158" height="186" rx="3" fill="#FFFBF1"/>
+<text x="100" y="116" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-.4" fill="#201A13">Kettlewick</text>
+<g transform="translate(100 183) rotate(-3) scale(1.0)" class="stamp" filter="url(#ink)">
+<rect x="-66" y="-55" width="132" height="110" rx="7" fill="none" stroke="#2438D0" stroke-width="4"/>
+<g fill="#2438D0" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">
+<text y="-31" font-size="20" letter-spacing="1.6">ROASTED</text><text y="16" font-size="56" letter-spacing="1">TUE</text><text y="45" font-size="30" letter-spacing="1">MAY 12</text></g></g>
+<text x="100" y="266" text-anchor="middle" font-size="19.5" font-weight="600" letter-spacing="-.5" fill="#201A13">Huila, Colombia</text></g></g><g>
+<path d="M10 40H190C197 120 198 220 193 291Q192 300 182 300H18Q8 300 7 291C2 220 3 120 10 40Z" fill="#423428"/>
+<path d="M160 40H190C197 120 198 220 193 291Q192 300 182 300H168C176 220 174 120 160 40Z" fill="#33271D"/>
+<path d="M10 40H22C16 120 15 220 20 300H18Q8 300 7 291C2 220 3 120 10 40Z" fill="#56463A"/>
+<path d="M8 6Q8 2 12 2H188Q192 2 192 6V46H8Z" fill="#56463A"/><path d="M8 40H192V46H8Z" fill="#33271D"/>
+<rect x="-3" y="18" width="206" height="9" rx="4.5" fill="#D9DACB"/><rect x="-3" y="23" width="206" height="4" rx="2" fill="#A3A58F"/>
+<circle cx="100" cy="68" r="8" fill="#33271D"/><circle cx="100" cy="68" r="2.6" fill="#56463A"/>
+<rect x="21" y="92" width="158" height="186" rx="3" fill="#FFFBF1"/>
+<text x="100" y="116" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-.4" fill="#201A13">Kettlewick</text>
+<g transform="translate(100 183) rotate(-3) scale(1.0)" class="stamp" filter="url(#ink)">
+<rect x="-66" y="-55" width="132" height="110" rx="7" fill="none" stroke="#2438D0" stroke-width="4"/>
+<g fill="#2438D0" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700">
+<text y="-31" font-size="20" letter-spacing="1.6">ROASTED</text><text y="16" font-size="56" letter-spacing="1">TUE</text><text y="45" font-size="30" letter-spacing="1">MAY 12</text></g></g>
+<text x="100" y="266" text-anchor="middle" font-size="19.5" font-weight="600" letter-spacing="-.5" fill="#201A13">Guji, Ethiopia</text></g></svg><span class="price">$36<small>per delivery</small></span></span></label>
+</fieldset></form></section>
+
+<blockquote class="quote"><p>“The only subscription I’ve never paused.”</p><footer>Maya R., subscriber since 2022</footer></blockquote>
+</main>
+
+<footer class="foot">
+<div class="foot-top"><a class="brand" href="#top"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1C29 6 30 9 30 11.500A6 6 0 0 1 18 11.500C18 9 20 6 24 1Z" fill="#2438D0"/><path d="M14 20H33C36 26 38 34 38 43Q38 46 35 46H12Q9 46 9 43C9 34 11 26 14 20Z" fill="currentColor"/><path d="M11 38C3 37 6 24 0 22" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/><path d="M35 23C47 21 48 37 38 39" fill="none" stroke="currentColor" stroke-width="3.600"/></svg>Kettlewick Coffee</a>
+<form class="news" id="news"><label for="email">Newsletter</label><div class="field"><input id="email" type="email" required autocomplete="email" placeholder="Email address"><button class="btn" type="submit">Subscribe</button></div><p class="demo" id="newsmsg" role="status"></p></form></div>
+<div class="foot-end"><span>Roasting since 2019</span><a class="link" href="#top">Instagram</a><a class="link" href="#top">Wholesale</a></div>
+</footer>
+<script>
+(function(){
+var d=document,all=d.querySelectorAll('.toggle input'),cal=d.getElementById('cal'),sum=d.getElementById('sum');
+function val(n){return d.querySelector('input[name="'+n+'"]:checked').value}
+function draw(){var r=val('rhythm-b');cal.parentNode.classList.toggle('every4',r==='4');
+cal.setAttribute('aria-label','Example calendar. A bag roasted Tuesday May 12 ships Wednesday, is in your cup Friday, and should be brewed by June 2. '+(r==='4'?'Every 4 weeks, the next bag is roasted June 9.':'Every 2 weeks, the next bags are roasted May 26 and June 9.'));
+sum.textContent=(val('bags')==='1'?'One bag':'Two bags')+' every\u00a0'+r+'\u00a0weeks, '+(val('bags')==='1'?'$19':'$36')+' per delivery';d.getElementById('demo').textContent=''}
+all.forEach(function(i){i.addEventListener('change',function(){all.forEach(function(o){o.checked=o.value===i.value});draw()})});
+d.querySelectorAll('input[name=bags]').forEach(function(i){i.addEventListener('change',draw)});
+d.getElementById('order').addEventListener('submit',function(e){e.preventDefault();d.getElementById('demo').textContent='This is a demo page, so nothing was ordered.'});
+d.getElementById('news').addEventListener('submit',function(e){e.preventDefault();d.getElementById('newsmsg').textContent='This is a demo page, so nothing was sent.'});
+draw();
+})();
+</script>
+</body></html>

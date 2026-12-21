@@ -1,0 +1,294 @@
+<!-- NOTE: The logo does the page's work. The mark is a K made of three parts: the stem is a wick, the arm is a flame, and the leg is a drop of coffee, which is the same flame given a quarter turn. That gives the hero its layout (flame beside "Roasted Tuesday", drop beside "In your cup by Friday"), and the same three parts become the roast scale on each coffee, the diagram of how it works, the delivery calendar, the quotation marks, and the button shape. I designed it in black first, checked it down to 16 px, then added enamel pink, because brown and cream are the category's camouflage.
+Runner-up marks were a kettle with a flame in its negative space (too literal) and two flames over one bar for the two roasters (no link to the name). Skipped: the approval checkpoint, the export and guidelines kit, the shelf test against real logos (files not installed), and any trademark search. The Kettlewick wordmark is drawn as paths, not typed in a font. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlewick Coffee: small-batch coffee subscription</title>
+<meta name="description" content="Roasted Tuesday. In your cup by Friday. A small-batch coffee subscription from a two-person roastery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22%3E%3Cpath fill=%22%232e0710%22 d=%22M38 8H92V248H38ZM104.00 134.00L183.00 155.17A47.22 47.22 0 1 1 125.17 213.00Z%22/%3E%3Cpath fill=%22%23db2a0e%22 d=%22M218.00 8.00L196.83 87.00A47.22 47.22 0 1 1 139.00 29.17Z%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=League+Spartan:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ffc4d6; --pale:#fff1f5; --ink:#2e0710; --fire:#db2a0e; --white:#fff;
+  --blueberry:#43309c; --lemon:#ffdc5e; --toffee:#e8a044;
+  --gut:clamp(20px,3vw,44px);
+  --body:var(--ink); --flame:var(--fire);   /* the two colours of the mark */
+  --ring:var(--ink);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 18px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--pink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.big{font-family:"League Spartan",Figtree,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.88;text-wrap:balance}
+ul,ol,dl{padding:0;list-style:none}
+a{color:inherit}
+svg{display:block;overflow:visible}
+.m-body{fill:var(--body)} .m-flame{fill:var(--flame)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ring);outline-offset:4px}
+
+/* Buttons borrow the flame: round on three corners, a tip on the fourth */
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:0 30px 0 24px;border:0;border-radius:30px 0 30px 30px;background:var(--fire);color:var(--white);font:700 18px/1 Figtree,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-radius .3s cubic-bezier(.3,1.3,.5,1)}
+.btn svg{width:20px;height:20px;fill:var(--pink);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.btn:hover,.btn:focus-visible{background:var(--ink);border-radius:0 30px 30px 30px}
+.btn:hover svg,.btn:focus-visible svg{transform:rotate(-90deg)}
+.btn:active{transform:translateY(1px)}
+.link{white-space:nowrap;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;padding:10px 0;transition:color .2s,text-decoration-color .2s}
+.link:hover{color:#b81f06}
+
+/* Hero: the mark, full height, is the layout */
+.hero{--H:clamp(664px,min(100vh,62.5vw),1100px);position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);height:var(--H)}
+.hero>svg{height:100%;width:auto;aspect-ratio:180/240}
+.hero .copy{--F:min(8.9vw,calc(var(--H)*.152));display:grid;grid-template-rows:calc(49% - 1.76*var(--F)) auto auto 1fr;min-width:0;padding:0 var(--gut) 0 clamp(28px,3.6vw,60px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;height:96px}
+.top .logo svg{height:30px;width:auto}
+.top nav{display:flex;gap:26px;font-size:16px;font-weight:600}
+.top nav a{text-decoration:none;padding:12px 0;white-space:nowrap}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.hero h1{font-size:var(--F)}
+.hero h1 span{display:block}
+.hero h1 .f{padding-top:26px}
+.tue{display:flex;flex-direction:column;min-height:0}
+.tue .eyebrow{margin-top:auto;font-weight:700;font-size:18px;padding-bottom:18px}
+.sub{max-width:33em;margin-top:14px;font-size:18px;line-height:1.45;text-wrap:pretty}
+.act{display:flex;align-items:center;gap:32px;margin-top:22px}
+@media (prefers-reduced-motion:no-preference){
+  .hero .turn{transform-box:fill-box;transform-origin:50% 50%;animation:turn .55s cubic-bezier(.35,1.2,.45,1) both}
+  @keyframes turn{from{transform:translateY(-107%) rotate(90deg);fill:var(--fire)}to{transform:none}}
+}
+
+/* This week’s coffees: same mark, flame sized to the roast */
+.week{background:var(--pale)}
+.week header{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:88px var(--gut) 40px}
+h2{font-size:clamp(46px,6.4vw,96px)}
+.key{display:flex;align-items:center;gap:12px;font-weight:600;padding-bottom:10px}
+.key svg{fill:var(--fire)}
+.bags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.bag{--on:var(--ink);color:var(--on);display:flex;flex-direction:column;background:var(--bg);min-height:720px}
+.bag>svg{height:min(400px,27.7vw);width:auto;align-self:flex-start}
+.bag .t{margin-top:auto;padding:36px var(--gut) 40px}
+.bag h3{font-size:clamp(40px,4.3vw,64px)}
+.bag .o{font-weight:600;margin-top:4px}
+.bag .n{font-size:22px;line-height:1.3;font-weight:600;margin-top:22px}
+.bag .r{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:14px;border-top:3px solid currentColor;font-weight:600;font-size:17px}
+.huila{--bg:var(--fire);--on:var(--white);--flame:var(--pink)}
+.guji{--bg:var(--blueberry);--on:var(--white);--body:var(--pink);--flame:var(--lemon)}
+.blend{--bg:var(--toffee);--flame:var(--white)}
+
+/* How it works: the mark, labelled */
+.how{background:var(--ink);color:var(--pale);--body:var(--pink);--ring:var(--pink);padding:104px var(--gut) 112px}
+.how ol{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:clamp(28px,4vw,64px);margin-top:64px;height:620px}
+.how .mark{grid-column:2;grid-row:1/3;height:620px}
+.how .mark svg{height:100%;width:auto}
+.how li h3{font-size:clamp(38px,4.2vw,62px);line-height:.92}
+.how li p{margin-top:16px;font-size:20px;line-height:1.45;max-width:19em}
+.how .s1{grid-column:1;grid-row:1/3;align-self:center}
+.how .s2{grid-column:3;grid-row:1;align-self:center}
+.how .s3{grid-column:3;grid-row:2;align-self:center}
+.how .g{display:none}
+
+/* Plans */
+.plans{padding:104px var(--gut) 88px}
+.plans .head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+fieldset{border:0;padding:0;min-width:0}
+.tog{display:flex;gap:6px;background:var(--pale);padding:6px;border-radius:34px}
+.tog label{position:relative;cursor:pointer}
+.tog input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.tog span{display:flex;align-items:center;min-height:52px;padding:0 26px;border-radius:28px;font-weight:700;transition:background .2s,color .2s,border-radius .3s}
+.tog label:hover span{background:var(--pink)}
+.tog input:checked+span{background:var(--ink);color:var(--white)}
+.tog input:focus-visible+span{outline:3px solid var(--fire);outline-offset:3px}
+.plan{display:grid;grid-template-columns:minmax(0,3.3fr) minmax(0,4.4fr) 150px 210px;align-items:center;gap:clamp(20px,3vw,48px);border-top:4px solid var(--ink);padding:34px 0;min-height:196px}
+.rows{margin-top:56px;border-bottom:4px solid var(--ink)}
+.plan .btn{justify-self:end}
+.plan h3{font-size:clamp(44px,5.2vw,76px)}
+.pop{display:inline-block;background:var(--ink);color:var(--white);font-weight:700;font-size:15px;line-height:1;padding:9px 16px 9px 14px;border-radius:17px 0 17px 17px;margin-top:12px}
+.cal{display:grid;grid-template-columns:repeat(8,1fr);height:88px}
+.cal i{position:relative;border-left:4px solid var(--ink);display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding-left:4px}
+.cal svg{width:38px;height:38px;max-width:100%;fill:var(--ink);transform-origin:0 0;transition:transform .35s cubic-bezier(.3,1.2,.5,1),opacity .2s}
+.cal svg:first-child:nth-last-child(2){fill:var(--fire);transform-origin:50% 50%}
+.cal i.off svg{transform:scale(.1);opacity:0}
+.calcap{font-size:16px;font-weight:600;margin-top:12px}
+.price{font-size:clamp(60px,6.4vw,92px);line-height:.8}
+.per{font-weight:600;font-size:16px;margin-top:8px;white-space:nowrap}
+.foot{display:flex;justify-content:space-between;gap:12px 40px;flex-wrap:wrap;margin-top:24px;font-weight:600}
+.foot output{font-weight:700}
+
+/* Quote: two flames make the opening mark */
+.quote{background:var(--pale);padding:112px var(--gut) 116px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.quote .q{display:flex;align-items:flex-start;gap:6px;fill:var(--fire)}
+.quote .q svg{width:clamp(58px,8vw,116px);height:auto}
+.quote blockquote p{font-size:clamp(46px,7.6vw,112px)}
+.quote figcaption{margin-top:32px;font-weight:600;font-size:20px}
+
+footer{background:var(--fire);color:var(--white);--ring:var(--white);--body:var(--pink);--flame:var(--pink);padding:72px var(--gut) 40px}
+footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+footer label{display:block;font-family:"League Spartan",sans-serif;font-weight:800;font-size:40px;letter-spacing:-.035em;line-height:1;margin-bottom:16px}
+.news{display:flex;gap:8px}
+.news input{width:320px;min-width:0;min-height:60px;border:3px solid var(--white);border-radius:30px 30px 0 30px;background:var(--white);color:var(--ink);font:500 18px Figtree,sans-serif;padding:0 24px;transition:border-radius .3s,box-shadow .15s}
+.news input::placeholder{color:#7b5560;opacity:1}
+.news input:hover{border-color:var(--pink)}
+.news input:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px var(--pink);border-radius:30px 0 30px 30px}
+.news .btn{background:var(--ink);padding:0 28px}
+.news .btn:hover,.news .btn:focus-visible{background:var(--pink);color:var(--ink)}
+.msg{min-height:1.5em;margin-top:10px;font-weight:600}
+.links{display:flex;gap:30px;font-weight:700}
+.links a{text-decoration:none;padding:12px 0}
+.links a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+footer .wm{margin:64px 0 32px}
+footer .wm svg{width:100%;height:auto}
+.fine{display:flex;justify-content:space-between;gap:8px 32px;flex-wrap:wrap;font-weight:600;font-size:16px}
+
+@media (max-height:740px){.hero .copy{--F:calc(var(--H)*.13)}}
+@media (max-width:1180px){
+  .top nav{display:none}
+  .hero .copy{--F:calc(var(--H)*.118)}
+  .sub{font-size:16px}.act{gap:18px;margin-top:14px}
+  .plan{grid-template-columns:1fr 1.3fr auto}
+  .plan .btn{grid-column:3;justify-self:start}
+}
+@media (max-width:1000px){
+  .hero{display:block;height:auto;min-height:0;max-height:none;padding-bottom:36px}
+  .hero>svg{position:absolute;left:0;top:76px;height:min(39svh,332px)}
+  .hero .copy{display:block;padding:0 20px}
+  .top{height:76px}.top nav{display:none}.top .logo svg{height:27px}
+  .tue{display:block}.top{margin-bottom:min(39svh,332px)}
+  .tue .eyebrow{position:static;margin:0;padding:22px 0 12px;font-size:16px}
+  .hero h1{font-size:min(12.2vw,76px);line-height:.94}
+  .hero h1 .l br{display:none}
+  .hero h1 .f{padding:0}
+  .sub{font-size:17px;margin-top:14px}
+  .act{gap:8px 24px;flex-wrap:wrap;margin-top:20px}
+  .week header{display:block;padding:64px 20px 28px}
+  .key{margin-top:18px;padding:0}
+  .bags{grid-template-columns:1fr}
+  .bag{min-height:0}.bag>svg{height:260px}
+  .bag .t{padding:28px 20px 32px}.bag h3{font-size:52px}
+  .how{padding:72px 20px 76px}
+  .how ol{display:flex;flex-direction:column;height:auto;margin-top:36px}
+  .how .mark{height:300px;margin-bottom:28px;order:-1}
+  .how li:not(.mark){display:grid;grid-template-columns:44px 1fr;column-gap:20px;padding:22px 0}
+  .how .g{display:block;grid-row:1/3;width:44px;height:44px}
+  .how .s1 .g{width:20px;height:100%;min-height:80px}
+  .how li h3{font-size:38px}.how li p{font-size:18px;margin-top:8px}
+  .plans{padding:72px 20px 64px}
+  .tog{width:100%}.plans fieldset{width:100%}.tog label{flex:1}.tog span{padding:0 8px;justify-content:center;font-size:16px}
+  .rows{margin-top:36px}
+  .plan{grid-template-columns:1fr auto;gap:22px 16px;padding:28px 0 32px}
+  .plan h3{font-size:46px}.plan .c{grid-column:1/3;grid-row:2}.plan .p{grid-column:2;grid-row:1;text-align:right}
+  .plan .btn{grid-column:1/3;justify-content:center;justify-self:stretch}
+  .cal{height:80px}.cal svg{width:34px;height:34px}
+  .quote{display:block;padding:72px 20px 76px}.quote .q{margin-bottom:24px}
+  footer{padding:60px 20px 32px}
+  .news{flex-wrap:wrap}.news input{width:100%}.news .btn{width:100%;justify-content:center}
+  footer .row>*{width:100%}
+  footer .wm{margin:40px 0 24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flame" viewBox="0 0 116 116"><path d="M116.00 0.00L94.46 80.39A48.05 48.05 0 1 1 35.61 21.54Z"/></symbol>
+  <symbol id="drop" viewBox="0 0 116 116"><path d="M0.00 -0.00L80.39 21.54A48.05 48.05 0 1 1 21.54 80.39Z"/></symbol>
+  <symbol id="logo" viewBox="0 0 2360 240"><path class="m-body" fill-rule="evenodd" d="M0 0H56V240H0ZM64.00 124.00L144.39 145.54A48.05 48.05 0 1 1 85.54 204.39ZM343 211.3A80 80 0 1 1 357.9 180H248.4A35 42 0 0 0 307.6 187.9ZM248.4 144H311.6A35 42 0 0 0 248.4 144ZM393 36V84H367V122H393V188A52 52 0 0 0 445 240H464V202H445A7 14 0 0 1 438 188V122H494V188A52 52 0 0 0 546 240H565V202H546A7 14 0 0 1 539 188V122H565V84H539V36H494V84H438V36ZM590 0H635V240H590ZM797 211.3A80 80 0 1 1 811.9 180H702.4A35 42 0 0 0 761.6 187.9ZM702.4 144H765.6A35 42 0 0 0 702.4 144ZM819 84L864.2 84L883.4 155.7L902.6 84L947.8 84L967 155.7L986.2 84L1031.4 84L989.6 240L944.4 240L925.2 168.3L906 240L860.8 240ZM1052.4 84H1097.4V240H1052.4ZM1259.8 215.5A80 80 0 1 1 1259.8 108.5L1226.4 133.9A35 42 0 1 0 1226.4 190.1ZM1288.8 0H1333.8V144L1393.8 84H1454.3L1367.8 170.4L1417.9 240H1362.1L1335.4 202.9L1333.8 204.4V240H1288.8ZM1638.4 215.5A80 80 0 1 1 1638.4 108.5L1604.9 133.9A35 42 0 1 0 1604.9 190.1ZM1655.4 162A80 80 0 1 1 1815.4 162A80 80 0 1 1 1655.4 162ZM1700.4 162A35 42 0 1 0 1770.4 162A35 42 0 1 0 1700.4 162ZM1848.4 240V122H1824.4V84H1848.4V56A56 56 0 0 1 1904.4 0H1917.4V38H1904.4A11 18 0 0 0 1893.4 56V84H1943.4V56A56 56 0 0 1 1999.4 0H2012.4V38H1999.4A11 18 0 0 0 1988.4 56V84H2012.4V122H1988.4V240H1943.4V122H1893.4V240ZM2164.4 211.3A80 80 0 1 1 2179.3 180H2069.7A35 42 0 0 0 2129 187.9ZM2069.7 144H2133A35 42 0 0 0 2069.7 144ZM2343.4 211.3A80 80 0 1 1 2358.3 180H2248.7A35 42 0 0 0 2308 187.9ZM2248.7 144H2312A35 42 0 0 0 2248.7 144Z"/><path class="m-flame" d="M180.00 0.00L158.46 80.39A48.05 48.05 0 1 1 99.61 21.54ZM1101.59 20.30L1092.17 55.44A21.00 21.00 0 1 1 1066.45 29.72Z"/></symbol>
+</svg>
+
+<main>
+<section class="hero">
+  <svg viewBox="0 0 180 240" aria-hidden="true"><path class="m-body" d="M0 0H56V240H0Z"/><path class="m-flame" d="M180.00 0.00L158.46 80.39A48.05 48.05 0 1 1 99.61 21.54Z"/><path class="m-body turn" d="M64.00 124.00L144.39 145.54A48.05 48.05 0 1 1 85.54 204.39Z"/></svg>
+  <div class="copy">
+    <div class="tue">
+      <header class="top">
+        <a class="logo" href="#" aria-label="Kettlewick Coffee"><svg viewBox="0 0 2360 240" aria-hidden="true"><use href="#logo"/></svg></a>
+        <nav aria-label="Main"><a href="#how">How it works</a><a href="#plans">Plans</a></nav>
+      </header>
+      <p class="eyebrow">Small-batch coffee subscription</p>
+    </div>
+    <h1><span class="l">Roasted <br>Tuesday.</span> <span class="f">In your cup <br>by Friday.</span></h1>
+    <p class="sub">We’re a two-person roastery. We roast about 40 pounds a week, ship it the next morning, and send you whatever we’re most excited about.</p>
+    <div class="act"><a class="btn" href="#plans"><svg aria-hidden="true"><use href="#flame"/></svg>Start a subscription</a><a class="link" href="#coffees">See this week’s coffees</a></div>
+  </div>
+</section>
+
+<section class="week" id="coffees" aria-labelledby="wk">
+  <header><h2 id="wk">This week’s coffees</h2>
+    <p class="key"><svg width="16" height="16" aria-hidden="true"><use href="#flame"/></svg><svg width="26" height="26" aria-hidden="true"><use href="#flame"/></svg><svg width="38" height="38" aria-hidden="true"><use href="#flame"/></svg>Bigger flame, darker roast</p></header>
+  <div class="bags">
+    <article class="bag huila"><svg viewBox="0 0 180 240" aria-hidden="true"><path class="m-body" d="M0 0H56V240H0Z"/><path class="m-flame" d="M180.00 0.00L158.46 80.39A48.05 48.05 0 1 1 99.61 21.54Z"/><path class="m-body" d="M64.00 124.00L144.39 145.54A48.05 48.05 0 1 1 85.54 204.39Z"/></svg><div class="t"><h3>Huila</h3><p class="o">Colombia</p><p class="n">Red apple, panela, cocoa</p><p class="r"><span>Washed</span><span>Medium roast</span></p></div></article>
+    <article class="bag guji"><svg viewBox="0 0 212 240" aria-hidden="true"><path class="m-body" d="M0 0H56V240H0Z"/><path class="m-flame" d="M148.00 0.00L132.40 58.21A34.79 34.79 0 1 1 89.79 15.60Z"/><path class="m-body" d="M64.00 92.00L166.56 119.48A61.30 61.30 0 1 1 91.48 194.56Z"/></svg><div class="t"><h3>Guji</h3><p class="o">Ethiopia</p><p class="n">Blueberry, jasmine, lemon curd</p><p class="r"><span>Natural</span><span>Light roast</span></p></div></article>
+    <article class="bag blend"><svg viewBox="0 0 212 240" aria-hidden="true"><path class="m-body" d="M0 0H56V240H0Z"/><path class="m-flame" d="M212.00 -0.00L184.52 102.56A61.30 61.30 0 1 1 109.44 27.48Z"/><path class="m-body" d="M64.00 156.00L122.21 171.60A34.79 34.79 0 1 1 79.60 214.21Z"/></svg><div class="t"><h3>Kettle Blend</h3><p class="o">Brazil and Guatemala</p><p class="n">Hazelnut, milk chocolate, toffee</p><p class="r"><span>Medium-dark roast</span></p></div></article>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="hw">
+  <h2 id="hw">How it works</h2>
+  <ol>
+    <li class="s1"><svg class="g" viewBox="0 0 20 80" preserveAspectRatio="none" aria-hidden="true"><path class="m-body" d="M0 0H20V80H0Z"/></svg><h3>Pick your rhythm</h3><p>Every 2 weeks or every 4 weeks.</p></li>
+    <li class="mark" aria-hidden="true"><svg viewBox="0 0 180 240"><path class="m-body" d="M0 0H56V240H0Z"/><path class="m-flame" d="M180.00 0.00L158.46 80.39A48.05 48.05 0 1 1 99.61 21.54Z"/><path class="m-body" d="M64.00 124.00L144.39 145.54A48.05 48.05 0 1 1 85.54 204.39Z"/></svg></li>
+    <li class="s2"><svg class="g m-flame" aria-hidden="true"><use href="#flame"/></svg><h3>We roast on Tuesday</h3><p>And ship Wednesday morning.</p></li>
+    <li class="s3"><svg class="g m-body" aria-hidden="true"><use href="#drop"/></svg><h3>Brew within three weeks</h3><p>Every bag has its roast date on the front.</p></li>
+  </ol>
+</section>
+
+<section class="plans" id="plans" aria-labelledby="pl">
+  <div class="head"><h2 id="pl">Start a subscription</h2>
+    <fieldset><legend class="sr">Delivery rhythm</legend><div class="tog">
+      <label><input type="radio" name="every" value="2" checked><span>Every 2 weeks</span></label>
+      <label><input type="radio" name="every" value="4"><span>Every 4 weeks</span></label></div></fieldset></div>
+  <div class="rows">
+    <article class="plan"><div><h3>One bag</h3></div>
+      <div class="c"><div class="cal" data-n="1" aria-hidden="true"></div><p class="calcap"></p></div>
+      <div class="p"><p class="big price">$19</p><p class="per">per delivery</p></div>
+      <button class="btn" type="button" data-plan="One bag" data-price="$19"><svg aria-hidden="true"><use href="#flame"/></svg>Start with one</button></article>
+    <article class="plan"><div><h3>Two bags</h3><span class="pop">Most popular</span></div>
+      <div class="c"><div class="cal" data-n="2" aria-hidden="true"></div><p class="calcap"></p></div>
+      <div class="p"><p class="big price">$36</p><p class="per">per delivery</p></div>
+      <button class="btn" type="button" data-plan="Two bags" data-price="$36"><svg aria-hidden="true"><use href="#flame"/></svg>Start with two</button></article>
+  </div>
+  <div class="foot"><p>Shipping is free. Skip, pause, or cancel anytime.</p><output id="pick"></output></div>
+</section>
+
+<section class="quote"><div class="q" aria-hidden="true"><svg viewBox="0 0 116 116"><use href="#flame"/></svg><svg viewBox="0 0 116 116"><use href="#flame"/></svg></div>
+  <figure><blockquote><p class="big">The only subscription I’ve never paused.</p></blockquote><figcaption>Maya R., subscriber since 2022</figcaption></figure></section>
+</main>
+
+<footer>
+  <div class="row">
+    <form id="news" novalidate><label for="em">Newsletter</label>
+      <div class="news"><input id="em" type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-describedby="nm"><button class="btn" type="submit">Subscribe</button></div>
+      <p class="msg" id="nm" role="status"></p></form>
+    <nav class="links" aria-label="Footer"><a href="#">Instagram</a><a href="#">Wholesale</a></nav>
+  </div>
+  <div class="wm"><svg viewBox="0 0 2360 240" role="img" aria-label="Kettlewick Coffee"><use href="#logo"/></svg></div>
+  <div class="fine"><span>Roasting since 2019</span><span>Two people, one 12-kilo roaster</span></div>
+</footer>
+
+<script>
+const $$=s=>[...document.querySelectorAll(s)];
+const D='<svg viewBox="0 0 116 116"><use href="#drop"/></svg>';
+$$('.cal').forEach(c=>c.innerHTML=Array.from({length:8},()=>`<i>${D.repeat(+c.dataset.n)}</i>`).join(''));
+let picked=null;
+function every(){return +document.querySelector('[name=every]:checked').value}
+function draw(){
+  const n=every();
+  $$('.cal').forEach(c=>[...c.children].forEach((w,i)=>w.classList.toggle('off',i%n!==0)));
+  $$('.calcap').forEach(p=>p.textContent=`${8/n} deliveries in 8 weeks`);
+  if(picked)document.getElementById('pick').textContent=`${picked.plan}, every ${n} weeks, ${picked.price} per delivery.`;
+}
+$$('[name=every]').forEach(r=>r.addEventListener('change',draw));
+$$('[data-plan]').forEach(b=>b.addEventListener('click',()=>{picked={plan:b.dataset.plan,price:b.dataset.price};draw()}));
+draw();
+document.getElementById('news').addEventListener('submit',e=>{
+  e.preventDefault();const i=document.getElementById('em'),ok=i.value.trim()&&i.checkValidity();
+  i.setAttribute('aria-invalid',String(!ok));
+  document.getElementById('nm').textContent=ok?'Subscribed.':'Enter an email address, like you@example.com.';
+  if(!ok)i.focus();
+});
+</script>
+</body>
+</html>

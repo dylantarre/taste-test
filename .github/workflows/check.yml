@@ -1,0 +1,31 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: python3 -m py_compile skills/taste-test/*.py maintain/*.py
+      - name: Catalog, lockfile, manifest, and README agree
+        run: |
+          python3 -I maintain/check.py
+          python3 -I maintain/readme.py --check
+      - name: Fetch a few skills and route a brief
+        env:
+          TASTE_TEST_HOME: ${{ runner.temp }}/taste-test
+        run: |
+          python3 -I skills/taste-test/fetch.py frontend-design impeccable hallmark diagram-design guizang-ppt
+          python3 -I skills/taste-test/fetch.py --check
+          python3 -I skills/taste-test/compare.py list --installed
+          python3 -I skills/taste-test/compare.py route --ask "a landing page for a bakery" --no-jev --seed 1
+          python3 -I skills/taste-test/compare.py route --job slides --models single --home gpt --seed 1
+          python3 -I skills/taste-test/compare.py show impeccable

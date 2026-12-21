@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem with a skill
+    url: https://github.com/dylantarre/taste-test/security/advisories/new
+    about: Report harmful content in a pinned skill privately.
+  - name: Questions and show-and-tell
+    url: https://github.com/dylantarre/taste-test/discussions
+    about: Share a gallery, ask how routing works, or compare picks.

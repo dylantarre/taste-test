@@ -1,0 +1,438 @@
+<!-- NOTE: This option prioritizes one true picture over decoration: Friday morning on a kitchen counter, with Tuesday's date stamped on the bag, so the hero proves the headline and everything around it stays quiet.
+Direction. Product: fresh coffee by subscription from a two-person roastery, for people who own a grinder. Character: frank, hand-weighed, early-morning. World: a kitchen counter in first light, with enamelware, maple, and rubber-stamp ink. Moments: the drawn counter scene, and a calendar that follows one bag from roast to last brew. Signature: the red roast-date stamp, where red means roast day or the one main action.
+Skipped: the approval stop, the snapshot and video scripts, and the image model the method prefers for hero scenes (the scene is inline SVG instead). Prompt for a rendered version: "A red coffee bag, a white enamel mug, and a gooseneck kettle on a maple counter, morning window light from the left on a pale blue-grey wall, cinematic photo, subject on the right half, calm empty wall on the left, no text, no logos, 16:9".
+Made with unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlewick Coffee, a small-batch coffee subscription</title>
+<meta name="description" content="A two-person roastery. Roasted Tuesday, in your cup by Friday.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..600&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#c2d2d4; --page:#f4f6f4; --card:#fcfdfb; --raised:#e5ecea;
+  --ink:#17262a; --ink2:#405156; --ink3:#5b6b70; --line:rgba(23,38,42,.1);
+  --red:#b3311d; --red-d:#96260f; --wood:#d6b081;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --display:"Bricolage Grotesque","Arial Narrow",sans-serif; --ui:"Instrument Sans",system-ui,sans-serif;
+  --gut:max(24px,calc((100vw - 1248px)/2));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16px/24px var(--ui);color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased}
+ul,ol{list-style:none} a{color:inherit} fieldset{border:0;min-width:0} svg{display:block}
+h1,h2,h3,.price,blockquote{font-family:var(--display);font-stretch:84%;font-weight:500}
+h2{font-size:48px;line-height:52px;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:24px;line-height:28px}
+section{scroll-margin-top:24px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border:0;border-radius:10px;font:500 16px/1 var(--ui);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color 150ms var(--ease),transform 150ms var(--ease)}
+.btn:active{transform:scale(.98)} .btn:focus-visible{border-radius:10px}
+.primary{background:var(--red);color:#fff} .primary:hover{background:var(--red-d)}
+.quiet{height:36px;padding:0 16px;font-size:15px;background:var(--page);color:var(--ink)} .quiet:hover{background:#fff}
+.link{display:inline-flex;align-items:center;min-height:48px;font-weight:500;text-decoration:underline;text-decoration-color:rgba(23,38,42,.35);text-underline-offset:5px;text-decoration-thickness:1.5px;transition:text-decoration-color 150ms var(--ease)}
+.link:hover{text-decoration-color:var(--ink)}
+
+/* hero */
+.hero{position:relative;background:var(--wall);height:100svh;min-height:720px;max-height:1000px;overflow:hidden;display:flex;align-items:center;padding:72px var(--gut) 200px}
+.nav{position:absolute;z-index:3;inset:0 0 auto;height:72px;padding:0 var(--gut);display:flex;align-items:center;gap:32px}
+.logo{display:flex;align-items:center;gap:8px;margin-right:auto;font:600 22px/1 var(--display);font-stretch:84%;text-decoration:none}
+.logo svg{width:24px;height:24px;fill:currentColor}
+.nav nav{display:flex;align-items:center;gap:32px}
+.nav nav a:not(.btn){font-size:15px;font-weight:500;text-decoration:none;padding:8px 0;color:var(--ink)} .nav nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+.menu{display:none}
+.scene{position:absolute;right:-40px;bottom:0;width:min(60vw,97svh,960px);height:auto;overflow:visible}
+.pitch{position:relative;z-index:2;max-width:600px}
+.eyebrow{color:var(--ink2);font-weight:500;margin-bottom:16px}
+h1{font-size:clamp(56px,min(6.8vw,10.9svh),104px);line-height:.96;letter-spacing:-.03em}
+h1 span{display:block}
+.sub{font-size:19px;line-height:28px;color:#2f4044;max-width:480px;margin:24px 0 32px}
+.acts{display:flex;align-items:center;gap:24px}
+.lab text,.stamp text{font-family:var(--display);font-stretch:80%} .lab{fill:var(--ink)} .lab .lab2 text{font-family:var(--ui);font-stretch:100%;fill:var(--ink2)}
+.stamp{fill:var(--red)}
+.press{transform-box:fill-box;transform-origin:center;animation:press 320ms var(--ease) 120ms backwards}
+@keyframes press{from{opacity:0;transform:scale(1.12)}}
+
+@media (min-width:1024px) and (max-height:799px){.hero{padding-bottom:168px}}
+
+/* coffees */
+.coffees{padding:112px var(--gut) 0}
+.shelf{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;column-gap:40px;position:relative}
+.shelf .head{padding-top:8px}
+.shelf .head p{color:var(--ink2);margin-top:16px;max-width:232px}
+.shelf ul{display:contents}
+.mini{width:216px;height:auto;overflow:visible;position:relative;z-index:1}
+.coffee{position:relative}
+.shelf::before{content:"";position:absolute;left:0;right:0;top:340px;height:16px;border-radius:4px;background:linear-gradient(#e0bd8f 0 3px,#c69c69 3px)}
+.cap{padding-top:36px}
+.origin{color:var(--ink2);margin-top:4px}.notes{margin-top:16px}
+.lvl{display:flex;align-items:center;gap:8px;color:var(--ink2);margin-top:8px}.bean{width:18px;height:18px}
+
+/* how */
+.how{padding:128px var(--gut) 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:88px;align-items:center}
+.how .by{color:var(--ink2);margin-top:12px}
+.steps{margin-top:40px;display:grid;gap:28px}
+.steps li{display:grid;grid-template-columns:20px 1fr;column-gap:12px}
+.steps .no{font:500 24px/28px var(--display);font-stretch:84%;color:var(--ink3);font-variant-numeric:tabular-nums}
+.steps p{color:var(--ink2);margin-top:4px}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.cal h3{margin-bottom:16px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow{font-size:13px;line-height:20px;color:var(--ink3);padding-bottom:8px}.dow span{padding-left:12px}
+.days{row-gap:8px}
+.days li{height:88px;padding:8px 4px 8px 12px;display:flex;flex-direction:column;justify-content:space-between;font-variant-numeric:tabular-nums}
+.days .d{font-size:15px;line-height:20px;color:var(--ink3)}
+.days .l,.days .s{font-size:14px;line-height:20px;font-weight:500;white-space:nowrap}.days .s{display:none}
+.days .fresh{background:#dbe6e6}.days .fresh .d{color:var(--ink2)}
+.days .cupday{border-radius:8px 0 0 8px}.days .last{border-radius:0 8px 8px 0}
+.days li:nth-child(7n+1).fresh{border-radius:8px 0 0 8px}.days li:nth-child(7n).fresh{border-radius:0 8px 8px 0}
+.days .ship .d{color:var(--ink)}
+.days .roast{color:var(--red);border:2.5px solid var(--red);border-radius:8px;padding:6px 2px 6px 10px;transform:rotate(-4deg);margin:0}
+.days .roast .d{color:inherit;font:600 28px/28px var(--display);font-stretch:80%}.days .roast .l{font-weight:600}
+
+/* plans */
+.plans{padding:128px var(--gut) 128px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:88px;align-items:center}
+.plans>div p{color:var(--ink2);margin-top:16px;max-width:320px}
+.order{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tog{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--raised);border-radius:10px;padding:4px}
+.tog::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:6px;background:var(--ink);transition:transform 180ms var(--ease)}
+.order:has(#f4:checked) .tog::before{transform:translateX(100%)}
+.tog label{position:relative;height:40px;display:grid;place-items:center;font-weight:500;color:var(--ink2);cursor:pointer;border-radius:6px;transition:color 150ms var(--ease)}
+.tog label:hover{color:var(--ink)} .tog label:has(:checked){color:#fff}
+.tog label:has(:focus-visible),.opt:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.opts{display:grid;grid-template-columns:5fr 6fr;gap:16px;margin-top:16px}
+.opt{position:relative;display:flex;justify-content:space-between;gap:12px;height:208px;padding:20px 20px 0;border-radius:12px;border:1px solid rgba(23,38,42,.16);cursor:pointer;overflow:hidden;transition:background-color 150ms var(--ease),border-color 150ms var(--ease)}
+.opt:hover{border-color:rgba(23,38,42,.4)}
+.opt:has(:checked){background:#dbe6e6;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt .t{display:flex;flex-direction:column;white-space:nowrap}
+.opt .nm{font-weight:500}.opt .pop{font-size:14px;line-height:20px;color:var(--ink2)}
+.price{font-size:48px;line-height:48px;letter-spacing:-.02em;margin-top:auto;font-variant-numeric:tabular-nums}
+.opt .per{font-size:14px;line-height:20px;color:var(--ink2);margin:4px 0 20px}
+.pb{height:160px;width:auto;align-self:flex-end;margin-bottom:-24px;flex:none}
+.cad{margin-top:24px}
+.cad .row{display:flex;justify-content:space-between;font-size:14px;line-height:20px;color:var(--ink2)}
+.wk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:8px;border-bottom:4px solid var(--wood)}
+.wk{position:relative;padding-bottom:0}
+.wk li{position:relative;height:40px}
+.wk .slot{position:absolute;inset:auto 0 0;display:flex;justify-content:center;gap:2px}
+.gl{width:20px;height:28px;fill:var(--red);opacity:0;transform:translateY(-6px);transition:opacity 180ms var(--ease),transform 180ms var(--ease)}
+.wk li.on .gl:first-child,.two .wk li.on .gl{opacity:1;transform:none}
+.order:not(.two) .gl:last-child{display:none}
+.wk .n{position:absolute;top:48px;left:0;right:0;text-align:center;font-size:13px;line-height:16px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.go{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.go p{font-weight:500}
+.msg{font-size:14px;line-height:20px;color:var(--ink2)} .msg:not(:empty){margin-top:12px}
+
+/* quote and footer */
+.say{background:var(--wall);padding:112px var(--gut) 0;display:flex;align-items:flex-end;justify-content:space-between;gap:48px}
+.say figure{padding-bottom:104px}
+blockquote{font-size:64px;line-height:64px;letter-spacing:-.03em;max-width:720px;text-wrap:balance}
+figcaption{margin-top:24px;color:#2f4044}
+.endcup{width:264px;flex:none;margin:0 48px -20px 0;position:relative;z-index:1;overflow:visible}
+footer{background:var(--ink);color:#e9efed;border-top:28px solid var(--wood);padding:64px var(--gut) 48px;display:grid;grid-template-columns:1fr auto;column-gap:48px;row-gap:64px;align-items:end;position:relative}
+footer .logo{margin:0;font-size:28px}footer .logo svg{width:28px;height:28px}
+footer .since,footer nav a{color:#b4c2c3}
+footer nav{display:flex;gap:32px}footer nav a{text-decoration:none;padding:4px 0}footer nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.since{text-align:right}
+.news label{display:block;font-weight:500;margin-bottom:8px}
+.news .f{display:flex;gap:8px}
+.news input{width:280px;height:48px;padding:0 16px;border-radius:10px;border:1px solid rgba(233,239,237,.28);background:#22353a;color:#fff;font:400 16px/1 var(--ui);transition:border-color 150ms var(--ease),background-color 150ms var(--ease)}
+.news input::placeholder{color:#a3b3b5}
+.news input:hover{border-color:rgba(233,239,237,.5)}
+.news input:focus{outline:2px solid #e9efed;outline-offset:2px;border-color:#e9efed;background:#2a3f45}
+.news .btn{background:#e9efed;color:var(--ink)}.news .btn:hover{background:#fff}
+footer :focus-visible{outline-color:#e9efed}footer .msg{color:#b4c2c3}
+
+@media (max-width:1200px){
+  .shelf{column-gap:24px}.how,.plans{column-gap:48px}.mini{width:184px}.shelf::before{top:290px}
+}
+@media (max-width:1023px){
+  .hero{height:auto;max-height:none;min-height:0;display:block;padding:104px 24px 0}
+  .scene{position:relative;right:auto;display:block;width:620px;margin:-72px 0 0 max(-56px,calc(50vw - 420px))}
+  .pitch{max-width:none}.scene .hi{display:none}
+  .nav{height:64px;padding:0 24px}
+  .menu{display:inline-flex;height:40px;padding:0 16px;font-size:15px;background:var(--page);color:var(--ink)}
+  .nav nav{display:none;position:absolute;top:60px;right:24px;left:24px;flex-direction:column;align-items:stretch;gap:0;padding:12px 16px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .nav nav.open{display:flex}.nav nav a:not(.btn){padding:12px 0}.nav nav .btn{height:48px;margin-top:8px;background:var(--ink);color:#fff}
+  .how,.plans{grid-template-columns:minmax(0,1fr);row-gap:40px;padding-top:96px}
+  .plans{padding-bottom:96px}
+  .shelf{display:block}.shelf::before{display:none}.shelf .head p{max-width:none}
+  .shelf ul{display:block;margin-top:24px}
+  .coffee{display:grid;grid-template-columns:112px 1fr;column-gap:24px;align-items:center;padding-top:24px;border-bottom:8px solid var(--wood)}
+  .mini{width:112px}.cap{padding:0 0 16px}
+  .coffees{padding-top:80px}
+}
+@media (max-width:640px){
+  h1{font-size:46px}h2{font-size:36px;line-height:40px}
+  .eyebrow{margin-bottom:12px}.sub{font-size:18px;margin:16px 0 24px}
+  .acts{flex-direction:column;align-items:stretch;gap:4px}.acts .link{justify-content:center}
+  .cal{padding:16px 12px}.cal h3{padding-left:4px}.dow span{padding-left:4px}
+  .days li{height:56px;padding:4px 0 4px 4px}.days .roast{padding:2px 0 2px 3px}.days .roast .d{font-size:20px;line-height:22px}
+  .days .d{font-size:14px}.days .l{display:none}.days .s{display:block;font-size:12px;line-height:16px;letter-spacing:0}
+  .order{padding:16px}.opts{grid-template-columns:1fr;gap:8px}.opt{height:160px;padding:16px 16px 0}.opt .per{margin-bottom:16px}.pb{height:140px}
+  .go{flex-direction:column;align-items:stretch;gap:16px}
+  .tog label{font-size:15px}
+  .say{display:block;padding-top:80px}.say figure{padding-bottom:40px}blockquote{font-size:44px;line-height:46px}.endcup{width:168px;margin:0 0 -16px auto}
+  footer{grid-template-columns:1fr;row-gap:40px;padding-top:48px}.since{text-align:left}.news input{width:auto;flex:1;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="nav">
+    <a class="logo" href="#top"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M6.2 9.2h9.6l2 9.8a1 1 0 0 1-1 1.2H5.2a1 1 0 0 1-1-1.2l.5-2.6C2.6 15.6 2.4 12 .8 10.6l1.3-1.5c1.9 1.300 2 3.500 3.200 4.500z"/><path d="M7 7.900a4 3.300 0 0 1 8 0z"/><circle cx="11" cy="3.600" r="1.300"/><path d="M17.200 10.300c4-1.300 5.300 3.600 1.500 6.200" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>Kettlewick Coffee</a>
+    <button class="btn menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav id="links" aria-label="Main"><a href="#coffees">This week's coffees</a><a href="#how">How it works</a><a href="#plans">Plans</a><a class="btn quiet" href="#plans">Start a subscription</a></nav>
+  </div>
+  <div class="pitch">
+    <p class="eyebrow">Small-batch coffee subscription</p>
+    <h1><span>Roasted Tuesday.</span> <span>In your cup</span> <span>by Friday.</span></h1>
+    <p class="sub">We're a two-person roastery. We roast about 40 pounds a week, ship it the next morning, and send you whatever we're most excited about.</p>
+    <div class="acts"><a class="btn primary" href="#plans">Start a subscription</a><a class="link" href="#coffees">See this week's coffees</a></div>
+  </div>
+  <svg class="scene" viewBox="0 0 880 820" role="img" aria-label="A kitchen counter in morning light. A red bag of Kettlewick coffee with its roast date stamped on the front stands next to a full enamel mug and a kettle.">
+<defs>
+<linearGradient id="front"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".3" stop-color="#fff" stop-opacity=".04"/><stop offset=".62" stop-color="#000" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+<linearGradient id="foot" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+<linearGradient id="roll" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+<linearGradient id="enamel"><stop offset="0" stop-color="#e9e6da"/><stop offset=".22" stop-color="#fdfbf3"/><stop offset=".55" stop-color="#ece9dc"/><stop offset=".86" stop-color="#bfc0b6"/><stop offset="1" stop-color="#cfd0c6"/></linearGradient>
+<linearGradient id="wood" x2="0" y2="1"><stop offset="0" stop-color="#cfa675"/><stop offset="1" stop-color="#deba8b"/></linearGradient>
+<filter id="b3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="b10" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="b1" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.800"/></filter>
+<clipPath id="lit"><path class=hi d="M150 -60l150 34v150l-150 -34z"/><path class=hi d="M316 -22l150 34v150l-150 -34z"/><path class=hi d="M482 16l150 34v150l-150 -34z"/><path d="M150 106l150 34v150l-150 -34z"/><path d="M316 144l150 34v150l-150 -34z"/><path d="M482 182l150 34v150l-150 -34z"/><path d="M150 272l150 34v150l-150 -34z"/><path d="M316 310l150 34v150l-150 -34z"/><path d="M482 348l150 34v150l-150 -34z"/></clipPath>
+</defs>
+<g fill="#dfe8e2" filter="url(#b1)"><path class=hi d="M150 -60l150 34v150l-150 -34z"/><path class=hi d="M316 -22l150 34v150l-150 -34z"/><path class=hi d="M482 16l150 34v150l-150 -34z"/><path d="M150 106l150 34v150l-150 -34z"/><path d="M316 144l150 34v150l-150 -34z"/><path d="M482 182l150 34v150l-150 -34z"/><path d="M150 272l150 34v150l-150 -34z"/><path d="M316 310l150 34v150l-150 -34z"/><path d="M482 348l150 34v150l-150 -34z"/></g>
+<g clip-path="url(#lit)"><path d="M204 262H508C536 380 560 500 556 640H190Z" fill="#a9bfc3" filter="url(#b3)"/><path d="M716 640V520C716 480 760 462 800 462S880 480 880 520V640Z" fill="#a9bfc3" filter="url(#b3)"/></g>
+<rect x="-3000" y="612" width="7000" height="164" fill="url(#wood)"/>
+<g stroke="#8a6136" stroke-opacity=".28" stroke-width="1.500"><path d="M-3000 650H4000M-3000 704H4000"/></g>
+<rect x="-3000" y="612" width="7000" height="5" fill="#7d5830" opacity=".35"/>
+<rect x="-3000" y="776" width="7000" height="60" fill="#a87c4b"/><rect x="-3000" y="776" width="7000" height="3" fill="#f0d3a8"/>
+<g fill="#4a2f16" filter="url(#b10)"><path opacity=".5" d="M120 706L446 700L600 662L520 634L440 640Z"/><path opacity=".7" d="M116 696L388 698L446 676L470 684L400 712L124 708Z"/><path opacity=".42" d="M600 676L820 676L960 650L900 628L800 632Z"/><path opacity=".45" d="M486 744L566 746L660 724L620 706L560 712Z"/></g>
+<g>
+<path d="M786 520C858 492 890 524 880 580C874 616 856 636 822 640" fill="none" stroke="#1d3940" stroke-width="18" stroke-linecap="round"/><path d="M790 515C856 490 884 520 875 574" fill="none" stroke="#4d6d74" stroke-width="4" stroke-linecap="round"/>
+<path d="M604 624C546 622 566 540 548 492C538 464 520 458 496 466" fill="none" stroke="#b9b9ae" stroke-width="22"/><path d="M604 620C552 618 564 536 546 490C536 464 518 456 496 463" fill="none" stroke="#f3f0e4" stroke-width="14"/><path d="M570 604C556 580 558 530 543 492" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<path d="M499 453L494 477" stroke="#1d3940" stroke-width="5" stroke-linecap="round"/>
+<path fill="#e2dfd2" d="M618 574C590 588 584 612 590 646L612 652Z"/>
+<path fill="url(#enamel)" d="M584 660C586 604 608 536 622 502Q702 516 782 502C796 536 818 604 820 660Q702 688 584 660Z"/>
+<path d="M584 660Q702 688 820 660" fill="none" stroke="#1d3940" stroke-width="6" stroke-linecap="round"/>
+<path d="M640 532C626 570 616 610 614 646" stroke="#fff" stroke-width="11" stroke-linecap="round" fill="none" opacity=".85"/>
+<path fill="url(#enamel)" d="M626 500C630 472 662 456 702 456C742 456 774 472 778 500Q702 516 626 500Z"/><path d="M622 502Q702 518 782 502" fill="none" stroke="#1d3940" stroke-width="6" stroke-linecap="round"/>
+<path d="M652 486C660 474 676 468 692 466" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M696 446H708V460H696Z" fill="#1d3940"/><ellipse cx="702" cy="438" rx="17" ry="13" fill="#1d3940"/><path d="M691 434C694 429 700 428 706 428" stroke="#6e8b91" stroke-width="3" stroke-linecap="round" fill="none"/>
+</g>
+<g transform="translate(100 146)"><g>
+<path fill="#c03a22" d="M290 96C292 220 290 400 287 552L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#0d0a08" opacity=".36" d="M290 96C292 220 290 400 287 552L314 542C319 420 318 250 296 96Z"/>
+<path fill="#0d0a08" opacity=".2" d="M296 96C318 250 319 420 314 542L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#c03a22" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#front)" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#foot)" d="M12 430C11 470 12 510 14 536Q15 550 30 551C110 556 200 556 287 552L289 430Z"/>
+<g filter="url(#b3)"><path fill="#fff" opacity=".16" d="M58 100L44 236L82 100Z"/><path fill="#000" opacity=".14" d="M90 100L104 176L122 100Z"/><path fill="#000" opacity=".16" d="M226 100L250 250L262 100Z"/><path fill="#fff" opacity=".12" d="M196 100L206 170L222 100Z"/><path fill="#fff" opacity=".1" d="M270 300C262 400 268 480 280 540L286 300Z"/></g>
+<path d="M290 100C292 220 290 400 287 550" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.500"/>
+<path d="M18 98H292V116Q150 108 17 118Z" fill="#000" opacity=".3" filter="url(#b3)"/>
+<path fill="#c03a22" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="url(#roll)" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="#f1ede2" d="M6 62Q6 58 10 58H308Q314 58 314 63V72Q314 76 309 76H10Q6 76 6 72Z"/>
+<path fill="#0d0a08" opacity=".2" d="M6 70H314V72Q314 76 309 76H10Q6 76 6 72ZM298 58H308Q314 58 314 63V72Q314 76 309 76H298ZM6 62Q6 58 10 58H20V76H10Q6 76 6 72Z"/>
+<rect x="34" y="150" width="228" height="334" rx="6" fill="#000" opacity=".22" filter="url(#b3)"/><rect x="34" y="148" width="228" height="334" rx="6" fill="#f7f5ec"/>
+<g class="lab"><svg x="50" y="165" width="26" height="26" viewBox="0 0 22 22" color="#17262a" fill="#17262a"><path d="M6.2 9.2h9.6l2 9.8a1 1 0 0 1-1 1.2H5.2a1 1 0 0 1-1-1.2l.5-2.6C2.6 15.6 2.4 12 .8 10.6l1.3-1.5c1.9 1.300 2 3.500 3.200 4.500z"/><path d="M7 7.900a4 3.300 0 0 1 8 0z"/><circle cx="11" cy="3.600" r="1.300"/><path d="M17.200 10.300c4-1.300 5.300 3.600 1.500 6.200" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg><text x="84" y="186" font-size="23" font-weight="600">Kettlewick</text>
+<path d="M50 206H246" stroke="#17262a" stroke-opacity=".16"/>
+<text x="49" y="249" font-size="40" font-weight="500" letter-spacing="-.6">Huila,</text><text x="49" y="287" font-size="40" font-weight="500" letter-spacing="-.6">Colombia</text>
+<g class="lab2" font-size="16"><text x="50" y="318">Washed, medium roast</text><text x="50" y="340">Red apple, panela, cocoa</text></g></g>
+<g transform="rotate(-4 148 414)"><g class="stamp press"><rect x="54" y="366" width="188" height="98" rx="8" fill="none" stroke="#b3311d" stroke-width="3.500"/><text x="148" y="393" text-anchor="middle" font-size="22" font-weight="600">Roasted Tuesday</text><text class="js-date" x="148" y="448" text-anchor="middle" font-size="58" font-weight="600" letter-spacing="-1">Dec 15</text></g></g></g></g>
+<g transform="translate(462 634)"><g><path d="M124 40C162 32 166 84 116 88" fill="none" stroke="#c9c8bd" stroke-width="12"/><path d="M124 38C160 31 163 82 116 85" fill="none" stroke="#f4f1e6" stroke-width="7"/>
+<path fill="url(#enamel)" d="M4 16C5 58 12 90 22 103Q66 117 110 103C120 90 127 58 128 16Z"/>
+<path d="M22 103Q66 117 110 103" fill="none" stroke="#1d3940" stroke-width="4"/>
+<clipPath id="cupinF"><ellipse cx="66" cy="16" rx="60" ry="14"/></clipPath><ellipse cx="66" cy="16" rx="62" ry="15" fill="#d5d3c6"/><g clip-path="url(#cupinF)"><ellipse cx="66" cy="22" rx="55" ry="11.500" fill="#3a1e12"/><path d="M20 19C30 12 50 10.500 66 10.500" stroke="#a8754d" stroke-width="2" fill="none" opacity=".8"/></g>
+<ellipse cx="66" cy="16" rx="62" ry="15" fill="none" stroke="#1d3940" stroke-width="4.500"/>
+<path d="M20 42C22 66 26 82 31 94" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"/></g></g>
+<g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#b3)" opacity=".62"><path stroke-width="9" d="M516 626C500 596 534 580 518 546"/><path stroke-width="7" d="M544 622C534 602 556 586 546 562"/></g>
+</svg>
+</header>
+<main>
+<section class="coffees" id="coffees" aria-labelledby="h-c">
+  <div class="shelf"><div class="head"><h2 id="h-c">This week's coffees</h2></div>
+  <ul><li class="coffee"><svg class="mini" viewBox="0 0 350 560" aria-hidden="true"><ellipse cx="190" cy="548" rx="160" ry="10" fill="#1b1008" opacity=".4" filter="url(#b3)"/><g>
+<path fill="#c03a22" d="M290 96C292 220 290 400 287 552L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#0d0a08" opacity=".36" d="M290 96C292 220 290 400 287 552L314 542C319 420 318 250 296 96Z"/>
+<path fill="#0d0a08" opacity=".2" d="M296 96C318 250 319 420 314 542L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#c03a22" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#front)" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#foot)" d="M12 430C11 470 12 510 14 536Q15 550 30 551C110 556 200 556 287 552L289 430Z"/>
+<g filter="url(#b3)"><path fill="#fff" opacity=".16" d="M58 100L44 236L82 100Z"/><path fill="#000" opacity=".14" d="M90 100L104 176L122 100Z"/><path fill="#000" opacity=".16" d="M226 100L250 250L262 100Z"/><path fill="#fff" opacity=".12" d="M196 100L206 170L222 100Z"/><path fill="#fff" opacity=".1" d="M270 300C262 400 268 480 280 540L286 300Z"/></g>
+<path d="M290 100C292 220 290 400 287 550" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.500"/>
+<path d="M18 98H292V116Q150 108 17 118Z" fill="#000" opacity=".3" filter="url(#b3)"/>
+<path fill="#c03a22" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="url(#roll)" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="#f1ede2" d="M6 62Q6 58 10 58H308Q314 58 314 63V72Q314 76 309 76H10Q6 76 6 72Z"/>
+<path fill="#0d0a08" opacity=".2" d="M6 70H314V72Q314 76 309 76H10Q6 76 6 72ZM298 58H308Q314 58 314 63V72Q314 76 309 76H298ZM6 62Q6 58 10 58H20V76H10Q6 76 6 72Z"/>
+<rect x="34" y="172" width="228" height="290" rx="6" fill="#000" opacity=".22" filter="url(#b3)"/><rect x="34" y="170" width="228" height="290" rx="6" fill="#f7f5ec"/>
+<g class="lab"><svg x="50" y="188" width="34" height="34" viewBox="0 0 22 22" color="#17262a" fill="#17262a"><path d="M6.2 9.2h9.6l2 9.8a1 1 0 0 1-1 1.2H5.2a1 1 0 0 1-1-1.2l.5-2.6C2.6 15.6 2.4 12 .8 10.6l1.3-1.5c1.9 1.300 2 3.500 3.200 4.500z"/><path d="M7 7.900a4 3.300 0 0 1 8 0z"/><circle cx="11" cy="3.600" r="1.300"/><path d="M17.200 10.300c4-1.300 5.300 3.600 1.500 6.200" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>
+<text x="49" y="282" font-size="54" font-weight="500" letter-spacing="-1">Huila</text><text x="49" y="330" font-size="54" font-weight="500" letter-spacing="-1">Colombia</text></g>
+<g transform="rotate(-4 148 402)"><g class="stamp"><rect x="54" y="364" width="188" height="76" rx="8" fill="none" stroke="#b3311d" stroke-width="4"/><text class="js-date" x="148" y="423" text-anchor="middle" font-size="60" font-weight="600" letter-spacing="-1">Dec 15</text></g></g></g></svg>
+<div class="cap"><h3>Huila, Colombia</h3><p class="origin">Washed</p><p class="notes">Red apple, panela, cocoa</p><p class="lvl"><svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="7.500" ry="10.500" transform="rotate(38 12 12)" fill="#7a4526"/><path d="M17.500 5.200C12 8 14.500 13.500 6.400 19" fill="none" stroke="#f4f6f4" stroke-width="1.500" stroke-linecap="round"/></svg>Medium roast</p></div></li><li class="coffee"><svg class="mini" viewBox="0 0 350 560" aria-hidden="true"><ellipse cx="190" cy="548" rx="160" ry="10" fill="#1b1008" opacity=".4" filter="url(#b3)"/><g>
+<path fill="#3c5488" d="M290 96C292 220 290 400 287 552L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#0d0a08" opacity=".36" d="M290 96C292 220 290 400 287 552L314 542C319 420 318 250 296 96Z"/>
+<path fill="#0d0a08" opacity=".2" d="M296 96C318 250 319 420 314 542L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#3c5488" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#front)" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#foot)" d="M12 430C11 470 12 510 14 536Q15 550 30 551C110 556 200 556 287 552L289 430Z"/>
+<g filter="url(#b3)"><path fill="#fff" opacity=".16" d="M58 100L44 236L82 100Z"/><path fill="#000" opacity=".14" d="M90 100L104 176L122 100Z"/><path fill="#000" opacity=".16" d="M226 100L250 250L262 100Z"/><path fill="#fff" opacity=".12" d="M196 100L206 170L222 100Z"/><path fill="#fff" opacity=".1" d="M270 300C262 400 268 480 280 540L286 300Z"/></g>
+<path d="M290 100C292 220 290 400 287 550" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.500"/>
+<path d="M18 98H292V116Q150 108 17 118Z" fill="#000" opacity=".3" filter="url(#b3)"/>
+<path fill="#3c5488" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="url(#roll)" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="#f1ede2" d="M6 62Q6 58 10 58H308Q314 58 314 63V72Q314 76 309 76H10Q6 76 6 72Z"/>
+<path fill="#0d0a08" opacity=".2" d="M6 70H314V72Q314 76 309 76H10Q6 76 6 72ZM298 58H308Q314 58 314 63V72Q314 76 309 76H298ZM6 62Q6 58 10 58H20V76H10Q6 76 6 72Z"/>
+<rect x="34" y="172" width="228" height="290" rx="6" fill="#000" opacity=".22" filter="url(#b3)"/><rect x="34" y="170" width="228" height="290" rx="6" fill="#f7f5ec"/>
+<g class="lab"><svg x="50" y="188" width="34" height="34" viewBox="0 0 22 22" color="#17262a" fill="#17262a"><path d="M6.2 9.2h9.6l2 9.8a1 1 0 0 1-1 1.2H5.2a1 1 0 0 1-1-1.2l.5-2.6C2.6 15.6 2.4 12 .8 10.6l1.3-1.5c1.9 1.300 2 3.500 3.200 4.500z"/><path d="M7 7.900a4 3.300 0 0 1 8 0z"/><circle cx="11" cy="3.600" r="1.300"/><path d="M17.200 10.300c4-1.300 5.300 3.600 1.500 6.200" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>
+<text x="49" y="282" font-size="54" font-weight="500" letter-spacing="-1">Guji</text><text x="49" y="330" font-size="54" font-weight="500" letter-spacing="-1">Ethiopia</text></g>
+<g transform="rotate(-4 148 402)"><g class="stamp"><rect x="54" y="364" width="188" height="76" rx="8" fill="none" stroke="#b3311d" stroke-width="4"/><text class="js-date" x="148" y="423" text-anchor="middle" font-size="60" font-weight="600" letter-spacing="-1">Dec 15</text></g></g></g></svg>
+<div class="cap"><h3>Guji, Ethiopia</h3><p class="origin">Natural</p><p class="notes">Blueberry, jasmine, lemon curd</p><p class="lvl"><svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="7.500" ry="10.500" transform="rotate(38 12 12)" fill="#a9703c"/><path d="M17.500 5.200C12 8 14.500 13.500 6.400 19" fill="none" stroke="#f4f6f4" stroke-width="1.500" stroke-linecap="round"/></svg>Light roast</p></div></li><li class="coffee"><svg class="mini" viewBox="0 0 350 560" aria-hidden="true"><ellipse cx="190" cy="548" rx="160" ry="10" fill="#1b1008" opacity=".4" filter="url(#b3)"/><g>
+<path fill="#a8743f" d="M290 96C292 220 290 400 287 552L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#0d0a08" opacity=".36" d="M290 96C292 220 290 400 287 552L314 542C319 420 318 250 296 96Z"/>
+<path fill="#0d0a08" opacity=".2" d="M296 96C318 250 319 420 314 542L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#a8743f" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#front)" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#foot)" d="M12 430C11 470 12 510 14 536Q15 550 30 551C110 556 200 556 287 552L289 430Z"/>
+<g filter="url(#b3)"><path fill="#fff" opacity=".16" d="M58 100L44 236L82 100Z"/><path fill="#000" opacity=".14" d="M90 100L104 176L122 100Z"/><path fill="#000" opacity=".16" d="M226 100L250 250L262 100Z"/><path fill="#fff" opacity=".12" d="M196 100L206 170L222 100Z"/><path fill="#fff" opacity=".1" d="M270 300C262 400 268 480 280 540L286 300Z"/></g>
+<path d="M290 100C292 220 290 400 287 550" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.500"/>
+<path d="M18 98H292V116Q150 108 17 118Z" fill="#000" opacity=".3" filter="url(#b3)"/>
+<path fill="#a8743f" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="url(#roll)" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="#f1ede2" d="M6 62Q6 58 10 58H308Q314 58 314 63V72Q314 76 309 76H10Q6 76 6 72Z"/>
+<path fill="#0d0a08" opacity=".2" d="M6 70H314V72Q314 76 309 76H10Q6 76 6 72ZM298 58H308Q314 58 314 63V72Q314 76 309 76H298ZM6 62Q6 58 10 58H20V76H10Q6 76 6 72Z"/>
+<rect x="34" y="172" width="228" height="290" rx="6" fill="#000" opacity=".22" filter="url(#b3)"/><rect x="34" y="170" width="228" height="290" rx="6" fill="#f7f5ec"/>
+<g class="lab"><svg x="50" y="188" width="34" height="34" viewBox="0 0 22 22" color="#17262a" fill="#17262a"><path d="M6.2 9.2h9.6l2 9.8a1 1 0 0 1-1 1.2H5.2a1 1 0 0 1-1-1.2l.5-2.6C2.6 15.6 2.4 12 .8 10.6l1.3-1.5c1.9 1.300 2 3.500 3.200 4.500z"/><path d="M7 7.900a4 3.300 0 0 1 8 0z"/><circle cx="11" cy="3.600" r="1.300"/><path d="M17.200 10.300c4-1.300 5.300 3.600 1.500 6.200" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>
+<text x="49" y="282" font-size="54" font-weight="500" letter-spacing="-1">Kettle</text><text x="49" y="330" font-size="54" font-weight="500" letter-spacing="-1">Blend</text></g>
+<g transform="rotate(-4 148 402)"><g class="stamp"><rect x="54" y="364" width="188" height="76" rx="8" fill="none" stroke="#b3311d" stroke-width="4"/><text class="js-date" x="148" y="423" text-anchor="middle" font-size="60" font-weight="600" letter-spacing="-1">Dec 15</text></g></g></g></svg>
+<div class="cap"><h3>Kettle Blend</h3><p class="origin">Brazil and Guatemala</p><p class="notes">Hazelnut, milk chocolate, toffee</p><p class="lvl"><svg class="bean" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="7.500" ry="10.500" transform="rotate(38 12 12)" fill="#4a2716"/><path d="M17.500 5.200C12 8 14.500 13.500 6.400 19" fill="none" stroke="#f4f6f4" stroke-width="1.500" stroke-linecap="round"/></svg>Medium-dark roast</p></div></li></ul></div>
+</section>
+<section class="how" id="how" aria-labelledby="h-h">
+  <div><h2 id="h-h">How it works</h2><p class="by">Two people, one 12-kilo roaster</p>
+  <ol class="steps">
+    <li><span class="no" aria-hidden="true">1</span><div><h3>Pick your rhythm</h3><p>Every 2 weeks or every 4 weeks</p></div></li>
+    <li><span class="no" aria-hidden="true">2</span><div><h3>We roast on Tuesday</h3><p>And ship Wednesday morning</p></div></li>
+    <li><span class="no" aria-hidden="true">3</span><div><h3>Brew within three weeks</h3><p>Every bag has its roast date on the front</p></div></li>
+  </ol></div>
+  <div class="cal"><h3>One bag, roast to last brew</h3>
+    <div class="dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+    <ol class="days"><li class=""><span class="d">13</span></li><li class=""><span class="d">14</span></li><li class="roast"><span class="d">15</span><span class="l">Roasted</span><span class="s" aria-hidden="true">Roast</span></li><li class="ship"><span class="d">16</span><span class="l">Shipped</span><span class="s" aria-hidden="true">Ship</span></li><li class=""><span class="d">17</span></li><li class="fresh cupday"><span class="d">18</span><span class="l">In your cup</span><span class="s" aria-hidden="true">Cup</span></li><li class="fresh"><span class="d">19</span></li><li class="fresh"><span class="d">20</span></li><li class="fresh"><span class="d">21</span></li><li class="fresh"><span class="d">22</span></li><li class="fresh"><span class="d">23</span></li><li class="fresh"><span class="d">24</span></li><li class="fresh"><span class="d">25</span></li><li class="fresh"><span class="d">26</span></li><li class="fresh"><span class="d">27</span></li><li class="fresh"><span class="d">28</span></li><li class="fresh"><span class="d">29</span></li><li class="fresh"><span class="d">30</span></li><li class="fresh"><span class="d">31</span></li><li class="fresh"><span class="d">1</span></li><li class="fresh"><span class="d">2</span></li><li class="fresh"><span class="d">3</span></li><li class="fresh"><span class="d">4</span></li><li class="fresh last"><span class="d">5</span><span class="l">Brew by</span><span class="s" aria-hidden="true">Last</span></li><li class=""><span class="d">6</span></li><li class=""><span class="d">7</span></li><li class=""><span class="d">8</span></li><li class=""><span class="d">9</span></li></ol></div>
+</section>
+<section class="plans" id="plans" aria-labelledby="h-p">
+  <div><h2 id="h-p">One bag or two, on your schedule</h2><p>Shipping is free. Skip, pause, or cancel anytime.</p></div>
+  <form class="order two" id="order">
+    <fieldset><legend class="sr">How often</legend><div class="tog">
+      <label><input class="sr" type="radio" name="freq" id="f2" value="2" checked>Every 2 weeks</label>
+      <label><input class="sr" type="radio" name="freq" id="f4" value="4">Every 4 weeks</label></div></fieldset>
+    <fieldset><legend class="sr">How many bags</legend><div class="opts">
+      <label class="opt"><input class="sr" type="radio" name="bags" value="1"><span class="t"><span class="nm">One bag</span><span class="price">$19</span><span class="per">per delivery</span></span><svg class="pb" viewBox="0 30 350 530" aria-hidden="true"><g transform="translate(0 0)"><g>
+<path fill="#c03a22" d="M290 96C292 220 290 400 287 552L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#0d0a08" opacity=".36" d="M290 96C292 220 290 400 287 552L314 542C319 420 318 250 296 96Z"/>
+<path fill="#0d0a08" opacity=".2" d="M296 96C318 250 319 420 314 542L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#c03a22" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#front)" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#foot)" d="M12 430C11 470 12 510 14 536Q15 550 30 551C110 556 200 556 287 552L289 430Z"/>
+<g filter="url(#b3)"><path fill="#fff" opacity=".16" d="M58 100L44 236L82 100Z"/><path fill="#000" opacity=".14" d="M90 100L104 176L122 100Z"/><path fill="#000" opacity=".16" d="M226 100L250 250L262 100Z"/><path fill="#fff" opacity=".12" d="M196 100L206 170L222 100Z"/><path fill="#fff" opacity=".1" d="M270 300C262 400 268 480 280 540L286 300Z"/></g>
+<path d="M290 100C292 220 290 400 287 550" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.500"/>
+<path d="M18 98H292V116Q150 108 17 118Z" fill="#000" opacity=".3" filter="url(#b3)"/>
+<path fill="#c03a22" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="url(#roll)" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="#f1ede2" d="M6 62Q6 58 10 58H308Q314 58 314 63V72Q314 76 309 76H10Q6 76 6 72Z"/>
+<path fill="#0d0a08" opacity=".2" d="M6 70H314V72Q314 76 309 76H10Q6 76 6 72ZM298 58H308Q314 58 314 63V72Q314 76 309 76H298ZM6 62Q6 58 10 58H20V76H10Q6 76 6 72Z"/>
+<rect x="34" y="172" width="228" height="290" rx="6" fill="#000" opacity=".22" filter="url(#b3)"/><rect x="34" y="170" width="228" height="290" rx="6" fill="#f7f5ec"/>
+<g class="lab"><svg x="50" y="188" width="34" height="34" viewBox="0 0 22 22" color="#17262a" fill="#17262a"><path d="M6.2 9.2h9.6l2 9.8a1 1 0 0 1-1 1.2H5.2a1 1 0 0 1-1-1.2l.5-2.6C2.6 15.6 2.4 12 .8 10.6l1.3-1.5c1.9 1.300 2 3.500 3.200 4.500z"/><path d="M7 7.900a4 3.300 0 0 1 8 0z"/><circle cx="11" cy="3.600" r="1.300"/><path d="M17.200 10.300c4-1.300 5.300 3.600 1.500 6.200" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>
+<text x="49" y="282" font-size="54" font-weight="500" letter-spacing="-1">Huila</text><text x="49" y="330" font-size="54" font-weight="500" letter-spacing="-1">Colombia</text></g>
+<g transform="rotate(-4 148 402)"><g class="stamp"><rect x="54" y="364" width="188" height="76" rx="8" fill="none" stroke="#b3311d" stroke-width="4"/><text class="js-date" x="148" y="423" text-anchor="middle" font-size="60" font-weight="600" letter-spacing="-1">Dec 15</text></g></g></g></g></svg></label>
+      <label class="opt"><input class="sr" type="radio" name="bags" value="2" checked><span class="t"><span class="nm">Two bags</span><span class="pop">Most popular</span><span class="price">$36</span><span class="per">per delivery</span></span><svg class="pb" viewBox="0 30 656 530" aria-hidden="true"><g transform="translate(306 0)"><g>
+<path fill="#3c5488" d="M290 96C292 220 290 400 287 552L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#0d0a08" opacity=".36" d="M290 96C292 220 290 400 287 552L314 542C319 420 318 250 296 96Z"/>
+<path fill="#0d0a08" opacity=".2" d="M296 96C318 250 319 420 314 542L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#3c5488" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#front)" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#foot)" d="M12 430C11 470 12 510 14 536Q15 550 30 551C110 556 200 556 287 552L289 430Z"/>
+<g filter="url(#b3)"><path fill="#fff" opacity=".16" d="M58 100L44 236L82 100Z"/><path fill="#000" opacity=".14" d="M90 100L104 176L122 100Z"/><path fill="#000" opacity=".16" d="M226 100L250 250L262 100Z"/><path fill="#fff" opacity=".12" d="M196 100L206 170L222 100Z"/><path fill="#fff" opacity=".1" d="M270 300C262 400 268 480 280 540L286 300Z"/></g>
+<path d="M290 100C292 220 290 400 287 550" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.500"/>
+<path d="M18 98H292V116Q150 108 17 118Z" fill="#000" opacity=".3" filter="url(#b3)"/>
+<path fill="#3c5488" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="url(#roll)" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="#f1ede2" d="M6 62Q6 58 10 58H308Q314 58 314 63V72Q314 76 309 76H10Q6 76 6 72Z"/>
+<path fill="#0d0a08" opacity=".2" d="M6 70H314V72Q314 76 309 76H10Q6 76 6 72ZM298 58H308Q314 58 314 63V72Q314 76 309 76H298ZM6 62Q6 58 10 58H20V76H10Q6 76 6 72Z"/>
+<rect x="34" y="172" width="228" height="290" rx="6" fill="#000" opacity=".22" filter="url(#b3)"/><rect x="34" y="170" width="228" height="290" rx="6" fill="#f7f5ec"/>
+<g class="lab"><svg x="50" y="188" width="34" height="34" viewBox="0 0 22 22" color="#17262a" fill="#17262a"><path d="M6.2 9.2h9.6l2 9.8a1 1 0 0 1-1 1.2H5.2a1 1 0 0 1-1-1.2l.5-2.6C2.6 15.6 2.4 12 .8 10.6l1.3-1.5c1.9 1.300 2 3.500 3.200 4.500z"/><path d="M7 7.900a4 3.300 0 0 1 8 0z"/><circle cx="11" cy="3.600" r="1.300"/><path d="M17.200 10.300c4-1.300 5.300 3.600 1.500 6.200" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>
+<text x="49" y="282" font-size="54" font-weight="500" letter-spacing="-1">Guji</text><text x="49" y="330" font-size="54" font-weight="500" letter-spacing="-1">Ethiopia</text></g>
+<g transform="rotate(-4 148 402)"><g class="stamp"><rect x="54" y="364" width="188" height="76" rx="8" fill="none" stroke="#b3311d" stroke-width="4"/><text class="js-date" x="148" y="423" text-anchor="middle" font-size="60" font-weight="600" letter-spacing="-1">Dec 15</text></g></g></g></g><g><g>
+<path fill="#c03a22" d="M290 96C292 220 290 400 287 552L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#0d0a08" opacity=".36" d="M290 96C292 220 290 400 287 552L314 542C319 420 318 250 296 96Z"/>
+<path fill="#0d0a08" opacity=".2" d="M296 96C318 250 319 420 314 542L338 533Q344 530 344 522C346 420 340 250 300 96Z"/>
+<path fill="#c03a22" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#front)" d="M18 96C12 220 8 400 14 536Q15 550 30 551C110 556 200 556 287 552C290 400 292 220 290 96Z"/>
+<path fill="url(#foot)" d="M12 430C11 470 12 510 14 536Q15 550 30 551C110 556 200 556 287 552L289 430Z"/>
+<g filter="url(#b3)"><path fill="#fff" opacity=".16" d="M58 100L44 236L82 100Z"/><path fill="#000" opacity=".14" d="M90 100L104 176L122 100Z"/><path fill="#000" opacity=".16" d="M226 100L250 250L262 100Z"/><path fill="#fff" opacity=".12" d="M196 100L206 170L222 100Z"/><path fill="#fff" opacity=".1" d="M270 300C262 400 268 480 280 540L286 300Z"/></g>
+<path d="M290 100C292 220 290 400 287 550" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.500"/>
+<path d="M18 98H292V116Q150 108 17 118Z" fill="#000" opacity=".3" filter="url(#b3)"/>
+<path fill="#c03a22" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="url(#roll)" d="M15 44Q15 38 22 38L290 38Q299 38 300 46L302 96Q160 103 16 98Z"/>
+<path fill="#f1ede2" d="M6 62Q6 58 10 58H308Q314 58 314 63V72Q314 76 309 76H10Q6 76 6 72Z"/>
+<path fill="#0d0a08" opacity=".2" d="M6 70H314V72Q314 76 309 76H10Q6 76 6 72ZM298 58H308Q314 58 314 63V72Q314 76 309 76H298ZM6 62Q6 58 10 58H20V76H10Q6 76 6 72Z"/>
+<rect x="34" y="172" width="228" height="290" rx="6" fill="#000" opacity=".22" filter="url(#b3)"/><rect x="34" y="170" width="228" height="290" rx="6" fill="#f7f5ec"/>
+<g class="lab"><svg x="50" y="188" width="34" height="34" viewBox="0 0 22 22" color="#17262a" fill="#17262a"><path d="M6.2 9.2h9.6l2 9.8a1 1 0 0 1-1 1.2H5.2a1 1 0 0 1-1-1.2l.5-2.6C2.6 15.6 2.4 12 .8 10.6l1.3-1.5c1.9 1.300 2 3.500 3.200 4.500z"/><path d="M7 7.900a4 3.300 0 0 1 8 0z"/><circle cx="11" cy="3.600" r="1.300"/><path d="M17.200 10.300c4-1.300 5.300 3.600 1.500 6.200" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>
+<text x="49" y="282" font-size="54" font-weight="500" letter-spacing="-1">Huila</text><text x="49" y="330" font-size="54" font-weight="500" letter-spacing="-1">Colombia</text></g>
+<g transform="rotate(-4 148 402)"><g class="stamp"><rect x="54" y="364" width="188" height="76" rx="8" fill="none" stroke="#b3311d" stroke-width="4"/><text class="js-date" x="148" y="423" text-anchor="middle" font-size="60" font-weight="600" letter-spacing="-1">Dec 15</text></g></g></g></g></svg></label></div></fieldset>
+    <div class="cad"><div class="row"><span>Your first 8 weeks</span><span id="count">4 deliveries</span></div><ol class="wk" aria-hidden="true"><li data-w="1"><span class="slot"><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg></span><span class="n">1</span></li><li data-w="2"><span class="slot"><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg></span><span class="n">2</span></li><li data-w="3"><span class="slot"><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg></span><span class="n">3</span></li><li data-w="4"><span class="slot"><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg></span><span class="n">4</span></li><li data-w="5"><span class="slot"><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg></span><span class="n">5</span></li><li data-w="6"><span class="slot"><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg></span><span class="n">6</span></li><li data-w="7"><span class="slot"><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg></span><span class="n">7</span></li><li data-w="8"><span class="slot"><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg><svg class="gl" viewBox="0 0 20 28" aria-hidden="true"><path d="M3 1.500h14v5H3zM2.500 8h15l.8 17.500a1 1 0 0 1-1 1H2.700a1 1 0 0 1-1-1z"/></svg></span><span class="n">8</span></li></ol></div>
+    <div class="go"><p id="sum" aria-live="polite">Two bags every 2 weeks, $36 per delivery</p><button class="btn primary" type="submit">Start a subscription</button></div>
+    <p class="msg" role="status"></p>
+  </form>
+</section>
+<section class="say" aria-label="From a subscriber"><figure><blockquote>“The only subscription I've never paused.”</blockquote><figcaption>Maya R., subscriber since 2022</figcaption></figure><svg class="endcup" viewBox="0 0 170 116" aria-hidden="true"><ellipse cx="78" cy="106" rx="62" ry="5" fill="#3a220e" opacity=".45" filter="url(#b3)"/><g><path d="M124 40C162 32 166 84 116 88" fill="none" stroke="#c9c8bd" stroke-width="12"/><path d="M124 38C160 31 163 82 116 85" fill="none" stroke="#f4f1e6" stroke-width="7"/>
+<path fill="url(#enamel)" d="M4 16C5 58 12 90 22 103Q66 117 110 103C120 90 127 58 128 16Z"/>
+<path d="M22 103Q66 117 110 103" fill="none" stroke="#1d3940" stroke-width="4"/>
+<clipPath id="cupinE"><ellipse cx="66" cy="16" rx="60" ry="14"/></clipPath><ellipse cx="66" cy="16" rx="62" ry="15" fill="#d5d3c6"/><g clip-path="url(#cupinE)"><path d="M4 20C24 5 108 5 128 20V32H4Z" fill="#a98566" opacity=".38"/><path d="M4 20C24 5 108 5 128 20" stroke="#6b3d22" stroke-width="2" fill="none" opacity=".75"/><path d="M4 28C30 17 102 17 128 28V34H4Z" fill="#5a3119" opacity=".55"/></g>
+<ellipse cx="66" cy="16" rx="62" ry="15" fill="none" stroke="#1d3940" stroke-width="4.500"/>
+<path d="M20 42C22 66 26 82 31 94" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"/></g></svg></section>
+</main>
+<footer>
+  <a class="logo" href="#top"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M6.2 9.2h9.6l2 9.8a1 1 0 0 1-1 1.2H5.2a1 1 0 0 1-1-1.2l.5-2.6C2.6 15.6 2.4 12 .8 10.6l1.3-1.5c1.9 1.300 2 3.500 3.200 4.500z"/><path d="M7 7.900a4 3.300 0 0 1 8 0z"/><circle cx="11" cy="3.600" r="1.300"/><path d="M17.200 10.300c4-1.300 5.300 3.600 1.500 6.200" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>Kettlewick Coffee</a>
+  <form class="news" id="news"><label for="email">Newsletter</label><div class="f"><input id="email" type="email" name="email" placeholder="Email" autocomplete="email" required><button class="btn" type="submit">Subscribe</button></div><p class="msg" role="status"></p></form>
+  <nav aria-label="Footer"><a href="#">Instagram</a><a href="#">Wholesale</a></nav>
+  <p class="since">Roasting since 2019</p>
+</footer>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, all=function(s){return [].slice.call(document.querySelectorAll(s))};
+  // Stamp every bag with the most recent Tuesday, and start the calendar from that week
+  var t=new Date(); t.setHours(12,0,0,0); t.setDate(t.getDate()-(t.getDay()+5)%7);
+  var short=t.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  all('.js-date').forEach(function(e){e.textContent=short});
+  all('.days .d').forEach(function(e,i){var d=new Date(t); d.setDate(t.getDate()-2+i); e.textContent=d.getDate()});
+
+  var order=$('#order');
+  function paint(){
+    var f=+order.freq.value, b=+order.bags.value;
+    order.classList.toggle('two',b===2);
+    all('.wk li').forEach(function(li){li.classList.toggle('on',(li.dataset.w-1)%f===0)});
+    $('#count').textContent=8/f+' deliveries';
+    $('#sum').textContent=(b===2?'Two bags':'One bag')+' every '+f+' weeks, $'+(b===2?36:19)+' per delivery';
+    order.querySelector('.msg').textContent='';
+  }
+  order.addEventListener('change',paint); paint();
+  order.addEventListener('submit',function(e){e.preventDefault();order.querySelector('.msg').textContent='This is a demo page, so checkout stops here'});
+  $('#news').addEventListener('submit',function(e){e.preventDefault();this.querySelector('.msg').textContent='This is a demo page, so nothing was sent'});
+
+  var m=$('.menu'), n=$('#links');
+  function menu(o){n.classList.toggle('open',o);m.setAttribute('aria-expanded',o)}
+  m.addEventListener('click',function(){menu(!n.classList.contains('open'))});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){menu(false);m.focus()}});
+})();
+</script>
+</body>
+</html>

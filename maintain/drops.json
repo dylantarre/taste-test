@@ -1,0 +1,361 @@
+{
+ "note": "Files removed from each skill after the 2026-12-21 review: telemetry, installers, self-updaters, global-config writers, paid-API callers, and maintainer tools. refresh.py re-applies them on every refresh; fetch.py never downloads them.",
+ "strip_frontmatter_keys": [
+  "hooks",
+  "allowed-tools",
+  "allowed_tools"
+ ],
+ "drops": {
+  "archify": [
+   "references/pr-review.md",
+   "references/update-awareness.md"
+  ],
+  "auteur": [
+   ".claude-plugin/marketplace.json",
+   "scripts/moodboard.mjs",
+   "scripts/refscout.mjs",
+   "scripts/source.mjs"
+  ],
+  "avoid-ai-design": [
+   "docs/LAUNCH.md",
+   "docs/SEO.md"
+  ],
+  "awesome-design-md": [
+   "design-md/1win/README.md",
+   "design-md/airbnb/README.md",
+   "design-md/airtable/README.md",
+   "design-md/aljazeera/README.md",
+   "design-md/apple/README.md",
+   "design-md/binance/README.md",
+   "design-md/bmw-m/README.md",
+   "design-md/bmw/README.md",
+   "design-md/bugatti/README.md",
+   "design-md/cal/README.md",
+   "design-md/claude/README.md",
+   "design-md/clay/README.md",
+   "design-md/clickhouse/README.md",
+   "design-md/cohere/README.md",
+   "design-md/coinbase/README.md",
+   "design-md/composio/README.md",
+   "design-md/cursor/README.md",
+   "design-md/dell-1996/README.md",
+   "design-md/dji/README.md",
+   "design-md/elevenlabs/README.md",
+   "design-md/expo/README.md",
+   "design-md/ferrari/README.md",
+   "design-md/figma/README.md",
+   "design-md/framer/README.md",
+   "design-md/hashicorp/README.md",
+   "design-md/hp/README.md",
+   "design-md/ibm/README.md",
+   "design-md/intercom/README.md",
+   "design-md/jobright/README.md",
+   "design-md/kraken/README.md",
+   "design-md/lamborghini/README.md",
+   "design-md/linear.app/README.md",
+   "design-md/lovable/README.md",
+   "design-md/mastercard/README.md",
+   "design-md/mercury/README.md",
+   "design-md/meta/README.md",
+   "design-md/minimax/README.md",
+   "design-md/mintlify/README.md",
+   "design-md/miro/README.md",
+   "design-md/mistral.ai/README.md",
+   "design-md/mongodb/README.md",
+   "design-md/mydealz/README.md",
+   "design-md/nerdwallet/README.md",
+   "design-md/nike/README.md",
+   "design-md/nintendo-2001/README.md",
+   "design-md/notion/README.md",
+   "design-md/nvidia/README.md",
+   "design-md/ollama/README.md",
+   "design-md/opencode.ai/README.md",
+   "design-md/oracle/README.md",
+   "design-md/oura/README.md",
+   "design-md/pinterest/README.md",
+   "design-md/playstation/README.md",
+   "design-md/posthog/README.md",
+   "design-md/raycast/README.md",
+   "design-md/renault/README.md",
+   "design-md/replicate/README.md",
+   "design-md/resend/README.md",
+   "design-md/revolut/README.md",
+   "design-md/runwayml/README.md",
+   "design-md/sanity/README.md",
+   "design-md/sap/README.md",
+   "design-md/sentry/README.md",
+   "design-md/shopify/README.md",
+   "design-md/spacex/README.md",
+   "design-md/spotify/README.md",
+   "design-md/starbucks/README.md",
+   "design-md/stripe/README.md",
+   "design-md/supabase/README.md",
+   "design-md/superhuman/README.md",
+   "design-md/tesla/README.md",
+   "design-md/theverge/README.md",
+   "design-md/together.ai/README.md",
+   "design-md/uber/README.md",
+   "design-md/vercel/README.md",
+   "design-md/vodafone/README.md",
+   "design-md/voltagent/README.md",
+   "design-md/warp/README.md",
+   "design-md/webflow/README.md",
+   "design-md/wired/README.md",
+   "design-md/wise/README.md",
+   "design-md/x.ai/README.md",
+   "design-md/zapier/README.md"
+  ],
+  "baoyu-slides": [
+   "references/codex-imagegen.md"
+  ],
+  "bmad-ux": [
+   "bmod.toml"
+  ],
+  "charles": [
+   "charles-create-graphics/kit/fusion/matte.py",
+   "charles-create-graphics/scripts/looks.mjs",
+   "charles-extract-aesthetic/kit/essence.py",
+   "charles-store-screenshots/scripts/shots.py",
+   "charles-unreasonable-craft/agents/openai.yaml",
+   "charles-unreasonable-craft/references/assets.md"
+  ],
+  "cinetic": [
+   "kit/scripts/assets.mjs",
+   "kit/scripts/library-docs.mjs",
+   "kit/scripts/logos.mjs",
+   "kit/scripts/new-film.mjs",
+   "kit/scripts/sfx.mjs"
+  ],
+  "craft": [
+   "craft-sync",
+   "using-craft"
+  ],
+  "design-how": [
+   "make-logo/scripts/fetch_arena.mjs",
+   "make-logo/scripts/trace_ref.py",
+   "make-motion/template",
+   "migrate-design-system/scripts/land.mjs"
+  ],
+  "design-review-workflow": [
+   "design-review-claude-md-snippet.md",
+   "design-review-slash-command.md"
+  ],
+  "diagram-design": [
+   "scripts/mcp_server.py",
+   "scripts/report_issue.py"
+  ],
+  "genjutsu": [
+   "_jutsu/orchestration",
+   "_jutsu/room",
+   "bunshin"
+  ],
+  "guizang-ppt": [
+   "README.md"
+  ],
+  "hallmark": [
+   "scripts/imagegen.mjs",
+   "scripts/install-hook.mjs",
+   "scripts/install.mjs",
+   "scripts/lint-hook.mjs"
+  ],
+  "huashu": [
+   "scripts/cloud/ai-review-video.py",
+   "scripts/cloud/tts-doubao.mjs",
+   "scripts/gen_image.py",
+   "scripts/learn.py"
+  ],
+  "hue": [
+   "docs/2026-04-17-cross-platform-codex.md",
+   "scripts/validate.mjs"
+  ],
+  "hyperframes": [
+   "references/plugin-installation.md",
+   "references/skill-lifecycle.md",
+   "scripts"
+  ],
+  "icon-design": [
+   "scripts/test_icon_tool.py"
+  ],
+  "impeccable": [
+   "reference/doctor.md",
+   "reference/hooks.md"
+  ],
+  "jakub-skills": [
+   "interface-review"
+  ],
+  "kubai-icons": [
+   "styles/line/build.mjs",
+   "styles/line/catalog-md.mjs",
+   "styles/line/check.mjs",
+   "styles/line/passed.mjs"
+  ],
+  "logo-design": [
+   "assets/library/classifications.json",
+   "assets/library/gallery.html",
+   "scripts/build_catalog.py"
+  ],
+  "logo-generator": [
+   "README.md",
+   "requirements.txt",
+   "scripts/generate_showcase.py"
+  ],
+  "lottie-motion": [
+   "reference/export-and-render.md"
+  ],
+  "minimax-frontend": [
+   "references/env-setup.md",
+   "references/minimax-cli-reference.md",
+   "references/minimax-image-guide.md",
+   "references/minimax-music-guide.md",
+   "references/minimax-tts-guide.md",
+   "references/minimax-video-guide.md",
+   "references/minimax-voice-catalog.md",
+   "references/troubleshooting.md",
+   "scripts/minimax_image.py",
+   "scripts/minimax_music.py",
+   "scripts/minimax_tts.py",
+   "scripts/minimax_video.py"
+  ],
+  "mondo-poster": [
+   "README.md",
+   "requirements.txt",
+   "scripts/generate_mondo.py",
+   "scripts/generate_mondo_enhanced.py"
+  ],
+  "motion-video-kit": [
+   "scripts/offline-mix.py"
+  ],
+  "oil-ui": [
+   "scripts/check_update.py",
+   "scripts/oiloil-image.mjs"
+  ],
+  "openmotion": [
+   "openmotion",
+   "openmotion-design",
+   "openmotion-production/fonts/catalog.json",
+   "openmotion-production/references/context.md",
+   "openmotion-production/references/fonts.md",
+   "openmotion-production/references/native.md",
+   "openmotion-production/references/portable-project.md",
+   "openmotion-production/references/production.md",
+   "openmotion-production/references/templates.md"
+  ],
+  "pixel2motion": [
+   "README.md",
+   "docs/google362cc0ff683da909.html",
+   "docs/index.html",
+   "scripts/export_claude_videos.mjs"
+  ],
+  "qiaomu-design": [
+   "references/evolution-protocol.md",
+   "scripts/qiaomu-design-evolution.mjs",
+   "scripts/qiaomu-design-preview-server.mjs",
+   "scripts/qiaomu-design-watch-selection.mjs"
+  ],
+  "raphael-skills": [
+   "bots",
+   "gather",
+   "package-my-work",
+   "product-shot",
+   "rule",
+   "ship",
+   "sketchbook"
+  ],
+  "remotion": [
+   "remotion-best-practices/remotion-elements",
+   "remotion-best-practices/remotion-license",
+   "remotion-best-practices/remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs",
+   "remotion-best-practices/remotion-markup/remotion-maps",
+   "remotion-best-practices/remotion-saas",
+   "remotion-best-practices/remotion-upgrade",
+   "remotion-create"
+  ],
+  "scroll-craft": [
+   "scripts/kie.mjs"
+  ],
+  "senlin-taste": [
+   "references/export-formats.md"
+  ],
+  "styleseed": [
+   "workflows/ss-reference/scripts/measure-reference.mjs",
+   "workflows/ss-update/WORKFLOW.md",
+   "workflows/ss-update/references/update-preflight.md",
+   "workflows/ss-update/references/upgrade-notice.json",
+   "workflows/ss-update/scripts/artifact-impact.mjs",
+   "workflows/ss-update/scripts/check-update.mjs",
+   "workflows/ss-update/scripts/consolidate-skills.mjs"
+  ],
+  "taste-skill": [
+   "assets/layout/sig.mjs",
+   "assets/ui/_lab/build-index.mjs",
+   "scripts/blocks-index.mjs",
+   "scripts/scenes-index.mjs",
+   "scripts/section-index.mjs",
+   "scripts/studied-import.mjs",
+   "tools/build-lab.mjs"
+  ],
+  "tastemaker": [
+   "scripts/install_cursor.py"
+  ],
+  "typeui-looks": [
+   "index.json"
+  ],
+  "ui-craft": [
+   "ui-craft/references/agents.md",
+   "ui-craft/references/brief.md",
+   "ui-craft/references/loops.md",
+   "ui-craft/references/spec.md",
+   "ui-craft/references/stack.md"
+  ],
+  "unslop-anything": [
+   "scripts/hook.js"
+  ],
+  "video-shotcraft": [
+   "references/jianying-export.md",
+   "references/publish-upload-post.md",
+   "references/sfx-sourcing.md",
+   "references/workbench.md",
+   "shot-polish/BRAND-BRIEF.md",
+   "shot-polish/build-compare.py",
+   "shot-polish/build-final.py",
+   "shot-polish/compare.template.html",
+   "shot-polish/decisions.json",
+   "shot-polish/final-notes",
+   "shot-polish/final.template.html",
+   "shot-polish/notes",
+   "shot-polish/serve.py",
+   "shot-polish/sheet.py",
+   "shot-polish/test_sheet.py",
+   "template/THEMES.md",
+   "template/package.json",
+   "template/public",
+   "template/remotion.config.ts",
+   "template/scripts",
+   "template/src/aifl",
+   "template/src/index.ts",
+   "template/src/themes/palette-assets.json",
+   "template/src/themes/palette-assets.ts",
+   "template/src/workbench.ts",
+   "template/themes",
+   "template/tsconfig.json"
+  ],
+  "visual-explainer": [
+   "commands/generate-video.md",
+   "extension.ts",
+   "mcp/README.md",
+   "mcp/server.mjs",
+   "references/video.md",
+   "video/driver.js",
+   "video/media.mjs",
+   "video/render.mjs"
+  ],
+  "xias": [
+   "critique",
+   "gate",
+   "governance",
+   "observe",
+   "scaffold-project",
+   "ship"
+  ]
+ }
+}

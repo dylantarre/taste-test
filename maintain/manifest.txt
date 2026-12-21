@@ -1,0 +1,95 @@
+# slug|tier|repo|paths|extra excludes|pinned commit
+# paths: dir/ = its contents go to the skill root; a dir or file without / keeps its name; . = the repo root; a/b.md=>c.md renames a file.
+# A slug may take several lines (one per repo). A pinned commit (full SHA) freezes a repo; otherwise refresh.py takes the default branch.
+impeccable|existing|pbakaus/impeccable|.claude/skills/impeccable/ LICENSE|
+taste-skill|existing|Leonxlnx/taste-skill|skills/taste-skill/ LICENSE|
+frontend-design|existing|anthropics/skills|skills/frontend-design/|
+hallmark|existing|Nutlope/hallmark|skills/hallmark/ LICENSE|
+huashu|existing|alchaincyf/huashu-design|SKILL.md references assets scripts LICENSE|*.jsx
+ui-ux-pro-max|existing|nextlevelbuilder/ui-ux-pro-max-skill|.claude/skills/ui-ux-pro-max/ LICENSE|
+emil|existing|emilkowalski/skills|skills/emil-design-eng/ ui-cheatsheet.md performance-cheatsheet.md LICENSE|
+feel-better|existing|jakubkrehel/make-interfaces-feel-better|skills/make-interfaces-feel-better/ LICENSE|
+ui-wiki|existing|raphaelsalaja/userinterface-wiki|skills/ license.md|
+# ui-skills: later upstream commits removed these skills, so the repo stays at 8185e64 (2026-11-30).
+ui-skills|existing|ibelick/ui-skills|skills/baseline-ui skills/fixing-accessibility skills/improve-ui DESIGN.md LICENSE||8185e64690b8f5e4e7a18df600ea2e67cf3a7128
+vercel-guidelines|existing|vercel-labs/web-interface-guidelines|command.md|
+vercel-guidelines|existing|vercel-labs/agent-skills|skills/web-design-guidelines/SKILL.md=>web-design-guidelines-SKILL.md|
+emil-apple|popular|emilkowalski/skills|skills/apple-design/ LICENSE|
+agency-agents|popular|msitarzewski/agency-agents|design/design-ui-designer.md design/design-ux-architect.md design/design-ui-finish-gate-reviewer.md design/design-visual-storyteller.md design/design-whimsy-injector.md LICENSE|
+awesome-design-md|popular|VoltAgent/awesome-design-md|README.md design-md LICENSE|
+addy-frontend-ui|popular|addyosmani/agent-skills|skills/frontend-ui-engineering/ LICENSE|
+bmad-ux|popular|bmad-code-org/BMAD-METHOD|skills/method/bmad-agent-ux-designer/ LICENSE|
+wshobson-ui|popular|wshobson/agents|plugins/ui-design/ LICENSE|
+copilot-web-review|popular|github/awesome-copilot|skills/web-design-reviewer/ LICENSE|
+anthropic-critique|popular|anthropics/knowledge-work-plugins|design/skills/design-critique/ LICENSE|
+unslop|popular|heydamir/unslop|skills/unslop/ LICENSE|
+landing-page-design|popular|elayadesign/ai-design-skills|skills/landing-page-design/ LICENSE|
+web-design-engineer|popular|ConardLi/garden-skills|skills/web-design-engineer/ LICENSE|
+jakub-skills|popular|jakubkrehel/skills|skills/build-design skills/variant skills/better-interface skills/better-ui skills/better-typography skills/better-colors skills/better-layout skills/better-motion skills/better-accessibility skills/interface-review LICENSE|
+minimax-frontend|popular|MiniMax-AI/skills|skills/frontend-dev/ LICENSE|
+openai-design|popular|openai/plugins|plugins/build-web-apps/skills/frontend-app-builder plugins/product-design/skills/ideate plugins/product-design/skills/image-to-code|
+mengto|popular|MengTo/Skills|agent-skills/web-design/build-awwwards-quality-sites agent-skills/ui/no-ai-design-slop LICENSE|
+anti-slop|popular|miqdadbadjuber/anti-slop|skills/antislop skills/antislop-ui LICENSE|
+apple-design|popular|dickwu/apple-design-skill|plugin/skills/apple-design/ LICENSE|
+gemini-frontend|popular|google-gemini/demolab|skills/gemini-frontend-design/ LICENSE|
+waza-ui|popular|tw93/Waza|skills/ui/ LICENSE|
+transitions-dev|popular|Jakubantalik/transitions.dev|skills/transitions-polish skills/transitions-ui-generation LICENSE|
+scroll-craft|popular|nateherkai/scroll-craft|plugins/nateherk-design/skills/scroll-craft/ LICENSE|
+appllama|popular|Appllama/appllama-skills|skills/appllama-app-design-skill/ LICENSE|
+interface-design|popular|Dammyjay93/interface-design|.claude/skills/interface-design/ LICENSE|
+unslop-anything|popular|erkamyaman/unslop-anything|skills/unslop-anything/ LICENSE|
+lottie-motion|popular|LottieFiles/motion-design-skill|skills/motion-design/ LICENSE|
+oil-ui|popular|oil-oil/oil-ui|SKILL.md references assets scripts skills LICENSE|
+design-review-workflow|popular|OneRedOak/claude-code-workflows|design-review/ LICENSE|
+designer-skills|popular|Owl-Listener/designer-skills|ui-design visual-critique LICENSE|
+wondelai|popular|wondelai/skills|top-design refactoring-ui LICENSE|
+xias|popular|plugin87/ux-ui-agent-skills|.claude/skills/ LICENSE|
+uncodixfy|popular|cyxzdev/Uncodixfy|SKILL.md Uncodixfy.md LICENSE|
+design-dna|popular|zanwei/design-dna|SKILL.md references scripts LICENSE|
+motion-principles|popular|kylezantos/design-motion-principles|skills/design-motion-principles/ LICENSE|
+dashboard-design|popular|abdiraimov-otabek/dashboard-design-skill|skills/dashboard-design/ LICENSE|
+unslop-ui|popular|felipebasurto/unslop-ui|skills/unslop-ui/ LICENSE|
+nothing-design|gem|dominikmartn/nothing-design-skill|nothing-design/ LICENSE|
+typeui|gem|bergside/typeui|skills/fundamentals/|
+typeui-looks|popular|bergside/awesome-design-skills|skills/ LICENSE|
+styleseed|gem|bitjaru/styleseed|skills/styleseed/ LICENSE|
+genjutsu|gem|AThevon/genjutsu|skills/paint skills/cast skills/bunshin skills/_jutsu LICENSE|
+hue|gem|dominikmartn/hue|.|
+auteur|gem|agiwhitelist/auteur|.|package.json package-lock.json skills.sh.json
+qiaomu-design|gem|joeseesun/qiaomu-design|.|reports/
+tastemaker|gem|codeswithroh/tastemaker|skills/tastemaker/ LICENSE|
+refactoring-ui|gem|edisonmbli/refactoring-ui-skill|skills/refactoring-ui/ LICENSE|
+craft|gem|diego3g/craft|skills/ LICENSE|
+ui-craft|gem|educlopez/ui-craft|skills/ui-craft skills/ui-craft-editorial skills/ui-craft-dense-dashboard skills/ui-craft-minimal LICENSE|
+bencium|gem|bencium/bencium-marketplace|bencium-innovative-ux-designer/skills/bencium-innovative-ux-designer bencium-controlled-ux-designer/skills/bencium-controlled-ux-designer typography/skills/typography design-audit/skills/design-audit LICENSE|
+design-how|gem|arla6ka/design.how|skills/ LICENSE|
+charles|gem|LemonFace0309/charles-skills|skills/design/ LICENSE|
+designtaste|gem|ethanplusai/designtaste|skills/design-taste/ LICENSE|
+avoid-ai-design|gem|funboy322/avoid-ai-design|.|
+senlin-taste|gem|senlindesign/taste-skill|.|
+raphael-skills|gem|raphaelsalaja/skills|skills/ LICENSE|
+ojo|gem|touchine-ojo/OJO-Design-Skills|skills/ LICENSE|
+diagram-design|job|cathrynlavery/diagram-design|skills/diagram-design/ LICENSE|
+archify|job|tt-a1i/archify|archify/SKILL.md archify/references archify/recipes archify/examples archify/LICENSE|
+visual-explainer|job|nicobailon/visual-explainer|plugins/visual-explainer/ LICENSE|
+baoyu-diagram|job|JimLiu/baoyu-skills|skills/baoyu-diagram/ LICENSE|
+baoyu-slides|job|JimLiu/baoyu-skills|skills/baoyu-slide-deck/ LICENSE|
+ppt-master|job|hugohe3/ppt-master|skills/ppt-master/SKILL.md skills/ppt-master/references skills/ppt-master/workflows skills/ppt-master/templates skills/ppt-master/LICENSE|
+frontend-slides|job|zarazhangrui/frontend-slides|SKILL.md STYLE_PRESETS.md html-template.md animation-patterns.md viewport-base.css bold-template-pack scripts LICENSE|
+guizang-ppt|job|op7418/guizang-ppt-skill|.|
+theme-factory|job|anthropics/skills|skills/theme-factory/|
+canvas-design|job|anthropics/skills|skills/canvas-design/|
+algorithmic-art|job|anthropics/skills|skills/algorithmic-art/|
+hyperframes|job|heygen-com/hyperframes|skills/hyperframes/ LICENSE|
+remotion|job|remotion-dev/skills|skills/remotion-best-practices skills/remotion-create|*.tsx
+cinetic|job|Leonxlnx/cinetic|skills/cinetic/ LICENSE|*.tsx
+video-shotcraft|job|Vincentwei1021/video-shotcraft|SKILL.md references template shot-polish agents LICENSE|*.tsx
+openmotion|job|nexu-io/openmotion|skills/openmotion skills/openmotion-design skills/openmotion-director skills/openmotion-production LICENSE|
+motion-video-kit|job|echris6/motion-video-kit|business-motion-film/ LICENSE|
+logo-design|job|kaankiziltug/logo-design-skill|skills/logo-design/ LICENSE|
+logo-generator|job|op7418/logo-generator-skill|.|
+icon-design|job|Jaksenc/icon-design|skills/icon-design/ LICENSE|
+kubai-icons|job|kubai087/kubai-icons|SKILL.md PROMPT.md styles LICENSE LICENSING.md|
+pixel2motion|job|nolangz/pixel2motion|.|
+mondo-poster|job|joeseesun/qiaomu-mondo-poster-design|.|
+gsap|job|greensock/gsap-skills|skills/ LICENSE|

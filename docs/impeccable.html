@@ -1,0 +1,488 @@
+<!-- NOTE: This option prioritizes the one thing only Kettlewick can say, its weekly clock, by building the page as a single bolt of day-of-the-week kitchen toweling: seven columns for seven days, with "Roasted Tuesday" starting on Tuesday's stripe and "In your cup by Friday" starting on Friday's. Every large word, picture and stripe is woven thread by thread on canvas from live HTML text, so tasting notes become stripe colors, roast level becomes the crossing thread, and the plan toggle re-weaves an eight-week delivery calendar. Skipped: Impeccable's engine (direction roll, decision page, detector, separate finish reviewer, DESIGN.md), because the launcher isn't available here; and the eyebrow slot, which the method bans, so "Small-batch coffee subscription" sits in the hem beside the name instead. -->
+<!-- DIRECTION CONTRACT
+THESIS: The week is the product, so the week is the layout. Refuses the cream, serif and kraft-bag coffee page and its black-and-neon opposite.
+OWN-WORLD: Woven toweling. Pink ground, oxblood lettering, tomato Tuesday stripe, yellow Friday stripe, cobalt panels, linen white; twill where threads cross, satin where words sit, stitched tabs for buttons.
+STORY: Sees roast-to-cup in three days, believes it because the schedule is drawn, picks a rhythm and a bag count.
+FIRST VIEWPORT: Seven day columns. Headline steps from Tuesday's column down to Friday's, woven cup above Friday, cobalt panel with subhead and yellow primary button under Tuesday.
+FORM: Day-of-the-week kitchen towel, first of seven. seed: none (unavailable). Runners-up: lithographed coffee tin, tear-off wall calendar, railway timetable, tide table, cycling stage profile, enamel shop sign.
+FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance" (not run here: no engine; self-checked from screenshots; ships no rasters).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlewick Coffee: small-batch coffee subscription</title>
+<meta name="description" content="A two-person roastery. Roasted Tuesday, shipped Wednesday morning, in your cup by Friday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@800;900&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#f3abc5; --ink:#470c20; --tomato:#e5402b; --yellow:#f9c81f; --cobalt:#2049c4; --linen:#fff3f1; --sky:#a8d3f4;
+  --col:calc(100% / 7);
+  --pad:clamp(1.25rem,2.8vw,2.5rem);
+  --big:"Darker Grotesque","Arial Narrow",sans-serif;
+  --text:"Familjen Grotesk","Helvetica Neue",sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--ink) var(--pink);-webkit-text-size-adjust:100%}
+body{font:500 1.125rem/1.5 var(--text);color:var(--ink);background:var(--linen);overflow-x:hidden}
+::selection{background:var(--cobalt);color:var(--linen)}
+ul,ol{list-style:none;padding:0}
+fieldset{border:0;padding:0;min-width:0}
+h1,h2,h3{font-weight:inherit;font-size:inherit}
+
+/* one bolt of cloth: every section carries its own woven canvas */
+.cloth{position:relative;isolation:isolate;overflow:hidden}
+.cloth>canvas{position:absolute;inset:0 auto auto 0;z-index:-1;image-rendering:pixelated;pointer-events:none}
+[data-w]{display:block;width:max-content;font-family:var(--big);font-weight:900;line-height:.69;white-space:nowrap}
+.woven [data-w]{color:transparent}
+.woven [data-w]::selection{color:transparent;background:rgb(32 73 196/.3)}
+
+/* flat colour until the cloth is woven, or if scripts are off */
+html:not(.woven) [data-satin=ink]{background:var(--ink)}html:not(.woven) [data-satin=linen]{background:var(--linen)}html:not(.woven) [data-satin=cobalt]{background:var(--cobalt)}
+html:not(.woven) [data-satin=yellow]{background:var(--yellow)}html:not(.woven) [data-satin=pink]{background:var(--pink)}html:not(.woven) [data-satin=sky]{background:var(--sky)}
+html:not(.woven) .notes li{background:var(--c)}html:not(.woven) .roast{background:var(--r)}html:not(.woven) :is(.how h2,.foot .fname){color:var(--pink)}
+
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.28em;transition:text-underline-offset .2s var(--out),text-decoration-thickness .2s var(--out)}
+a:hover{text-underline-offset:.14em;text-decoration-thickness:4px}
+:focus-visible{outline:3px solid var(--focus,var(--cobalt));outline-offset:4px;border-radius:2px}
+
+/* stitched tab */
+.tab{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:3.75rem;padding:.9rem 1.9rem;border:0;border-radius:3px;
+  background:var(--tab,var(--yellow));color:var(--tabink,var(--ink));font:700 1.1875rem/1.1 var(--text);text-decoration:none;cursor:pointer;transition:background-color .2s var(--out),color .2s var(--out)}
+.tab::after{content:"";position:absolute;inset:5px;border:2px dashed currentColor;border-radius:1px;opacity:.55;transition:inset .25s var(--out),opacity .2s}
+.tab:hover{background:var(--tabhover,var(--linen))}
+.tab:hover::after{inset:8px;opacity:1}
+.tab:active::after{inset:10px;border-style:solid}
+
+/* hem */
+.hem{display:flex;align-items:center;gap:1.5rem;min-height:64px;padding:0 var(--pad);color:var(--linen);--focus:var(--yellow)}
+.name{font:900 2rem/1 var(--big);letter-spacing:-.01em;text-decoration:none;padding-bottom:.18em;white-space:nowrap}
+.hem p{font-size:1rem;white-space:nowrap;color:var(--pink)}
+.hem nav{margin-left:auto;display:flex;gap:2rem;font-size:1rem;font-weight:600}
+.hem nav a{text-decoration-color:transparent;padding:.6rem 0}
+.hem nav a:hover{text-decoration-color:currentColor}
+.days{display:grid;grid-template-columns:repeat(7,1fr);font-size:1rem;line-height:1.2}
+.days li{padding:.65rem .75rem .65rem .9rem;white-space:nowrap}
+.days li:first-child{padding-left:var(--pad)}
+.days b{font-weight:700}
+.days i{display:none;font-style:normal}
+
+/* hero */
+.hero{background:var(--pink);min-height:clamp(800px,100svh,1100px);display:flex;flex-direction:column}
+.stage{flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto auto;align-content:center;padding:6px 0 66px;--f:min(13.3vw,21.3svh,15rem)}
+.stage h1{grid-area:1/1/3/8;display:grid;grid-template-columns:subgrid;grid-template-rows:subgrid;font-size:max(var(--f),8rem)}
+.stage h1 .a{grid-area:1/2/2/7;padding-left:.03em}
+.stage h1 .b{grid-area:2/5/3/8;padding-left:.03em}
+.cup{grid-area:1/5/2/8;justify-self:center;align-self:end;width:72%;aspect-ratio:440/292;margin:0 0 3% 14%}
+.ship{grid-area:2/3/3/5;height:27px;margin-top:2.6rem}
+.offer{grid-area:2/2/3/5;align-self:end;color:var(--linen);padding:2rem 2.25rem 1.9rem;--focus:var(--yellow);z-index:1}
+.offer p{font-size:1.3125rem;line-height:1.42;max-width:32em;text-wrap:pretty}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:1.5rem}
+.go>a:last-child{font-weight:600;padding:.6rem 0}
+
+/* coffees */
+.coffees{background:var(--linen)}
+.head{padding:clamp(4.5rem,8vw,7.5rem) var(--pad) clamp(2.25rem,4vw,3.5rem);font-size:clamp(4.1rem,11vw,10rem)}
+.coffee{display:grid;grid-template-columns:4fr 1fr 1fr 1fr;grid-template-rows:1fr auto;min-height:19rem}
+.coffee .who{padding:2.6rem var(--pad) 1.5rem}
+.coffee h3{font-size:clamp(3.1rem,8.4vw,8rem)}
+.coffee h3 [data-w]{font-weight:800}
+.coffee .who p{font-size:1.5rem;margin-top:1.75rem}
+.notes{display:grid;grid-template-columns:subgrid;grid-column:2/5}
+.notes li{padding:1.5rem .75rem 1rem .9rem;font-weight:700;font-size:clamp(1.0625rem,1.7vw,1.625rem);line-height:1.15}
+.roast{grid-column:1/2;padding:1.05rem var(--pad);font-weight:700;font-size:1.3125rem}
+
+/* how */
+.how{background:var(--ink);color:var(--linen);--focus:var(--yellow);display:grid;grid-template-columns:repeat(7,1fr);padding:clamp(4.5rem,8vw,7.5rem) 0}
+.how .bag{grid-area:1/1/3/4;width:min(68%,390px);aspect-ratio:260/372;justify-self:center;align-self:center}
+.how h2{grid-area:1/4/2/8;font-size:clamp(4.1rem,10vw,9rem);padding-bottom:3.25rem}
+.how ol{grid-area:2/4/3/8;padding-right:var(--pad)}
+.how li{padding:1.75rem 0 2rem}
+.how h3{font:700 clamp(1.6rem,2.5vw,2.25rem)/1.15 var(--text);letter-spacing:-.015em}
+.how li p{font-size:1.25rem;margin-top:.4rem;color:var(--pink)}
+
+/* plans */
+.plans{background:var(--linen);display:grid;grid-template-columns:4fr 3fr;scroll-margin-top:0}
+.rhythm{padding:clamp(4.5rem,7vw,6.5rem) clamp(1.5rem,4.5vw,4.5rem) 4.5rem var(--pad)}
+.rhythm h2{font-size:clamp(4.1rem,10vw,9rem)}
+.switch{display:flex;margin-top:2.75rem;width:max-content;max-width:100%}
+.switch label{position:relative;cursor:pointer}
+.switch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.switch span{position:relative;display:grid;place-items:center;min-height:3.5rem;padding:.7rem 1.7rem;font-weight:700;font-size:1.125rem;white-space:nowrap;background:var(--linen);box-shadow:inset 0 0 0 2px var(--cobalt);color:var(--cobalt);transition:background-color .2s var(--out),color .2s var(--out)}
+.switch label+label span{margin-left:-2px}
+.switch span::after{content:"";position:absolute;inset:6px;border:2px dashed transparent;transition:border-color .2s}
+.switch label:hover span{background:var(--sky)}
+.switch input:checked+span{background:var(--cobalt);color:var(--linen)}
+.switch input:checked+span::after{border-color:var(--sky)}
+.switch input:focus-visible+span{outline:3px solid var(--tomato);outline-offset:4px;z-index:2}
+.cal{display:grid;grid-template-columns:4.6rem 1fr;margin-top:2rem;font-size:1rem}
+.cal .top{grid-column:2;display:grid;grid-template-columns:repeat(7,1fr);line-height:1.2;padding-bottom:.6rem;align-items:end}
+.cal .top li{text-align:center;font-weight:700}
+.cal .top em{display:block;font-style:normal;font-weight:500}
+.cal .wk{display:grid;grid-template-rows:repeat(8,1fr);font-variant-numeric:tabular-nums}
+.cal .wk li{align-self:center}
+.weave{height:clamp(20rem,28vw,25.5rem)}
+.say{margin-top:1.4rem;max-width:36em}
+.pick{display:grid;grid-template-rows:1fr 1.25fr}
+.plan{padding:3rem var(--pad) 3rem 2.5rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.plan h3{font-weight:700;font-size:1.75rem;line-height:1.2;display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:baseline;letter-spacing:-.01em}
+.plan h3 small{font-size:1.0625rem;font-weight:700;letter-spacing:0;color:var(--linen);background:var(--cobalt);padding:.32rem .75rem .36rem}
+.plan .price{display:flex;align-items:flex-end;flex-wrap:wrap;gap:1rem 1.25rem;margin:1.9rem 0 3.7rem;line-height:1.3;font-size:1.1875rem}
+.plan .price [data-w]{font-size:clamp(6.5rem,11vw,10rem)}
+.plan.two .price{margin-bottom:5.5rem}
+.plan.two .price [data-w]{font-size:clamp(8rem,15vw,13.5rem)}
+.plan .tab{--tab:var(--ink);--tabink:var(--linen);--tabhover:var(--cobalt)}
+.status{text-wrap:balance;min-height:1.5em;font-weight:600;margin-top:.9rem}
+.status:empty{min-height:0;margin:0}
+.free{grid-column:1/-1;padding:1.35rem var(--pad);color:var(--linen);font-weight:600;font-size:1.25rem}
+
+/* quote */
+.quote{background:var(--sky);padding:clamp(5rem,10vw,9rem) var(--pad)}
+.quote blockquote{font-size:clamp(4.35rem,15.4vw,14.4rem)}
+.quote blockquote p{margin-left:-.02em}
+.quote [data-w]{line-height:.76}
+.quote footer{margin-top:3rem;margin-left:calc((100% + 2*var(--pad))*4/7 - var(--pad));font-size:1.25rem;line-height:1.4}
+.quote footer b{display:block}
+
+/* foot */
+.foot{background:var(--cobalt);color:var(--linen);--focus:var(--yellow);display:grid;grid-template-columns:4fr 3fr;gap:3.5rem 0;padding:clamp(4rem,7vw,6rem) 0 3.25rem}
+.foot>div{padding:0 var(--pad)}
+.foot .fname{font-size:clamp(4.3rem,10vw,9.2rem)}
+.foot .fname span+span{margin-top:.02em}
+.foot label{font-weight:700;font-size:1.5rem;display:block;margin-bottom:.9rem}
+.field{display:flex;gap:.75rem}
+.field input{flex:1;min-width:0;min-height:3.75rem;padding:0 1.1rem;font:500 1.125rem var(--text);color:var(--ink);background:var(--linen);border:0;border-radius:3px;caret-color:var(--tomato);box-shadow:inset 0 0 0 2px var(--linen);transition:box-shadow .2s var(--out),background-color .2s}
+.field input::placeholder{color:#84505f;opacity:1}
+.field input:hover{background:#fff}
+.field input:focus{outline:3px solid var(--yellow);outline-offset:3px;background:#fff;box-shadow:inset 0 -5px 0 var(--tomato)}
+.field input[aria-invalid=true]{box-shadow:inset 0 0 0 3px var(--tomato)}
+.foot ul{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem 2.25rem;padding:0 var(--pad);align-items:center}
+.foot ul a{display:inline-block;padding:.6rem 0;font-weight:600}
+.foot ul li:first-child{margin-right:auto}
+.fringe{height:52px;background:
+  linear-gradient(to bottom,transparent 60%,var(--linen) 100%),
+  repeating-linear-gradient(90deg,var(--cobalt) 0 3px,transparent 3px 5px,#1a3ca3 5px 8px,transparent 8px 14px)}
+
+@media (max-width:1180px){.hem p{display:none}.days span{display:none}}
+@media (max-width:820px){
+  .days{font-size:.9375rem}.days b{display:none}.days i{display:block;font-weight:700}.days li,.days li:first-child{padding:.5rem 0;text-align:center}
+  .hem{min-height:56px;gap:1rem}.name{font-size:1.6rem}.hem nav{gap:1.1rem}.hem nav .opt{display:none}
+  .hero{min-height:0}
+  .stage{grid-template-rows:auto auto auto auto;padding:1.6rem 0 3.4rem}
+  .stage h1{grid-area:1/1/2/8;grid-template-rows:auto auto;font-size:min(22.8vw,11rem);padding-bottom:.07em}
+  .stage h1 .a{grid-area:1/2/2/8}.stage h1 .b{grid-area:2/3/3/8}
+  .offer{grid-area:2/1/3/8;margin:1.5rem 0 0;padding:1.5rem var(--pad) 1.1rem}
+  .offer p{font-size:1.125rem}.go{gap:.4rem 1.5rem;margin-top:1.1rem}
+  .ship{display:none}
+  .cup{grid-area:3/1/4/8;width:min(76%,340px);margin:1.75rem 0 0}
+  .coffee{grid-template-columns:repeat(3,1fr);grid-template-rows:auto 8.5rem auto}
+  .coffee .who,.roast{grid-column:1/-1}.notes{grid-column:1/-1}
+  .coffee .who{padding:2.2rem var(--pad) 1.6rem}.coffee .who p{margin-top:1rem;font-size:1.1875rem}
+  .notes li{padding:.9rem .6rem .9rem 1rem;font-size:1.0625rem}.notes li:first-child{padding-left:var(--pad)}
+  .coffee h3{font-size:min(14.6vw,6.4rem)}
+  .how{display:block;padding:4.5rem var(--pad)}.how ol{padding:0}.how .bag{margin:2.75rem auto 0;width:62%}
+  .how h2{padding-bottom:1.75rem}
+  .plans{grid-template-columns:1fr}.rhythm{padding:4.5rem var(--pad) 3.25rem}
+  .switch{width:100%}.switch label{flex:1}.switch span{padding:.7rem .4rem;font-size:1.0625rem}
+  .cal{grid-template-columns:1.9rem 1fr;font-size:.875rem}.cal .wk span{display:none}.cal .top em{display:none}.cal .top b{font-weight:700}
+  .cal .top b span{display:none}
+  .weave{height:19rem}
+  .plan{padding:2.75rem var(--pad)}.plan.two .price [data-w]{font-size:7.6rem}.plan .price{margin-bottom:2.6rem}.plan.two .price{margin-bottom:3.2rem}.plan .tab{width:100%}
+  .quote blockquote{font-size:17.4vw}
+  .quote footer{margin-left:0;margin-top:2.25rem}
+  .foot{grid-template-columns:1fr;gap:3rem}.foot ul{flex-direction:column;align-items:flex-start;gap:0}
+}
+@media (max-width:560px){.go .tab{width:100%}}
+@media (max-width:460px){.field{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{transition-duration:.01ms!important}}
+@media (forced-colors:active){.cloth>canvas{display:none}.woven [data-w]{color:CanvasText}}
+</style>
+</head>
+<body>
+
+<header class="cloth hero" data-cloth="hero">
+  <div class="hem" data-satin="ink">
+    <a class="name" href="#top" id="top">Kettlewick Coffee</a>
+    <p>Small-batch coffee subscription</p>
+    <nav aria-label="Main"><a href="#coffees" class="opt1">Coffees</a><a href="#how" class="opt">How it works</a><a href="#plans">Plans</a></nav>
+  </div>
+  <ul class="days" data-satin="linen" aria-label="Our week">
+    <li><b>Monday</b><i>Mon</i></li>
+    <li><b>Tuesday</b><i>Tue</i> <span>we roast</span></li>
+    <li><b>Wednesday</b><i>Wed</i> <span>we ship</span></li>
+    <li><b>Thursday</b><i>Thu</i></li>
+    <li><b>Friday</b><i>Fri</i> <span>in your cup</span></li>
+    <li><b>Saturday</b><i>Sat</i></li>
+    <li><b>Sunday</b><i>Sun</i></li>
+  </ul>
+  <div class="stage">
+    <h1>
+      <span class="a"><span data-w="ink">Roasted </span><span data-w="ink">Tuesday. </span></span>
+      <span class="b"><span data-w="ink">In your </span><span data-w="ink">cup by </span><span data-w="ink">Friday.</span></span>
+    </h1>
+    <div class="cup" data-motif="cup" role="img" aria-label="A woven coffee cup with leaves and coffee cherries on it"></div>
+    <div class="ship" aria-hidden="true"></div>
+    <div class="offer" data-satin="cobalt">
+      <p>We’re a two-person roastery. We roast about 40 pounds a week, ship it the next morning, and send you whatever we’re most excited about.</p>
+      <div class="go"><a class="tab" href="#plans">Start a subscription</a><a href="#coffees">See this week’s coffees</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="cloth coffees" id="coffees" data-cloth="coffees" aria-labelledby="h-c">
+  <h2 class="head" id="h-c"><span data-w="ink">This week’s </span><span data-w="ink">coffees</span></h2>
+  <ul>
+    <li class="coffee" data-roast="#9a5226" style="--r:#9a5226">
+      <div class="who" data-satin="yellow"><h3><span data-w="ink">Huila, Colombia</span></h3><p>Washed</p></div>
+      <ul class="notes" aria-label="Notes"><li data-warp="#d8321f" style="--c:#d8321f;color:#fff">red apple</li><li data-warp="#e39a3c" style="--c:#e39a3c">panela</li><li data-warp="#59281c" style="--c:#59281c;color:#fff">cocoa</li></ul>
+      <p class="roast" style="color:#fff">Medium roast</p>
+    </li>
+    <li class="coffee" data-roast="#dca763" style="--r:#dca763">
+      <div class="who" data-satin="sky"><h3><span data-w="ink">Guji, Ethiopia</span></h3><p>Natural</p></div>
+      <ul class="notes" aria-label="Notes"><li data-warp="#3b3a97" style="--c:#3b3a97;color:#fff">blueberry</li><li data-warp="#fbf6e6" style="--c:#fbf6e6">jasmine</li><li data-warp="#f8d94a" style="--c:#f8d94a">lemon curd</li></ul>
+      <p class="roast">Light roast</p>
+    </li>
+    <li class="coffee" data-roast="#5a2a1a" style="--r:#5a2a1a">
+      <div class="who" data-satin="pink"><h3><span data-w="ink">Kettle Blend</span></h3><p>Brazil and Guatemala</p></div>
+      <ul class="notes" aria-label="Notes"><li data-warp="#cfa272" style="--c:#cfa272">hazelnut</li><li data-warp="#83492c" style="--c:#83492c;color:#fff">milk chocolate</li><li data-warp="#e08a35" style="--c:#e08a35">toffee</li></ul>
+      <p class="roast" style="color:#fff">Medium-dark roast</p>
+    </li>
+  </ul>
+</section>
+
+<section class="cloth how" id="how" data-cloth="how" aria-labelledby="h-h">
+  <h2 id="h-h"><span data-w="pink">How it works</span></h2>
+  <ol>
+    <li data-rule="tomato"><h3>Pick your rhythm</h3><p>Every 2 weeks or every 4 weeks.</p></li>
+    <li data-rule="yellow"><h3>We roast on Tuesday</h3><p>And ship Wednesday morning.</p></li>
+    <li data-rule="sky"><h3>Brew within three weeks</h3><p>Every bag has its roast date on the front.</p></li>
+  </ol>
+  <div class="bag" data-motif="bag" role="img" aria-label="A coffee bag with its roast day on the front label"></div>
+</section>
+
+<section class="cloth plans" id="plans" data-cloth="plans" aria-labelledby="h-p">
+  <div class="rhythm">
+    <h2 id="h-p"><span data-w="ink">Plans</span></h2>
+    <fieldset class="switch"><legend style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Delivery rhythm</legend>
+      <label><input type="radio" name="r" value="2" checked><span>Every 2 weeks</span></label>
+      <label><input type="radio" name="r" value="4"><span>Every 4 weeks</span></label>
+    </fieldset>
+    <div class="cal" aria-hidden="true">
+      <ul class="top"><li><b>M<span>on</span></b></li><li><em>roast</em><b>T<span>ue</span></b></li><li><em>ship</em><b>W<span>ed</span></b></li><li><b>T<span>hu</span></b></li><li><em>cup</em><b>F<span>ri</span></b></li><li><b>S<span>at</span></b></li><li><b>S<span>un</span></b></li></ul>
+      <ul class="wk"><li><span>Week </span>1</li><li><span>Week </span>2</li><li><span>Week </span>3</li><li><span>Week </span>4</li><li><span>Week </span>5</li><li><span>Week </span>6</li><li><span>Week </span>7</li><li><span>Week </span>8</li></ul>
+      <div class="weave" id="weave"></div>
+    </div>
+    <p class="say" id="say" role="status">Your first eight weeks: fresh coffee in weeks 1, 3, 5, and 7.</p>
+  </div>
+  <div class="pick">
+    <article class="plan one" data-satin="pink">
+      <h3>One bag</h3>
+      <p class="price"><span data-w="ink">$19</span><span>per delivery,<br><span class="every">every 2 weeks</span></span></p>
+      <button class="tab" type="button" data-plan="One bag, $19">Start with one bag</button><p class="status" role="status"></p>
+    </article>
+    <article class="plan two" data-satin="yellow">
+      <h3>Two bags <small>Most popular</small></h3>
+      <p class="price"><span data-w="ink">$36</span><span>per delivery,<br><span class="every">every 2 weeks</span></span></p>
+      <button class="tab" type="button" data-plan="Two bags, $36">Start with two bags</button><p class="status" role="status"></p>
+    </article>
+  </div>
+  <p class="free" data-satin="cobalt">Shipping is free. Skip, pause, or cancel anytime.</p>
+</section>
+
+<section class="cloth quote" data-cloth="quote" aria-label="From a subscriber">
+  <blockquote><p><span data-w="ink">“The only </span><span data-w="ink">subscription </span><span data-w="ink">I’ve never </span><span data-w="ink">paused.”</span></p></blockquote>
+  <footer><b>Maya R.</b>Subscriber since 2022</footer>
+</section>
+</main>
+
+<footer class="cloth foot" data-cloth="foot">
+  <div class="fname" aria-hidden="true"><span data-w="pink">Kettlewick</span><span data-w="pink">Coffee</span></div>
+  <div>
+    <form id="news" novalidate>
+      <label for="em">Newsletter</label>
+      <div class="field"><input id="em" type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-describedby="nm"><button class="tab" type="submit">Subscribe</button></div>
+      <p class="status" id="nm" role="status"></p>
+    </form>
+  </div>
+  <ul><li>Kettlewick Coffee. Roasting since 2019. Two people, one 12-kilo roaster.</li><li><a href="#top">Instagram</a></li><li><a href="#top">Wholesale</a></li></ul>
+</footer>
+<div class="fringe" aria-hidden="true"></div>
+
+<script>
+(() => {
+const css = getComputedStyle(document.documentElement);
+const named = n => n[0] === '#' ? n : css.getPropertyValue('--' + n).trim();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pal = [], ids = {};
+const id = n => ids[n] ??= pal.push([1, 3, 5].map(i => parseInt(named(n).substr(i, 2), 16))) - 1;
+const slub = n => { const r = Math.sin(n * 127.1) * 43758.5; return (r - Math.floor(r) - .5) * 9; };
+// weave structures: 0 plain, 1 even twill, 2 satin (weft on top), 3 warp-heavy twill
+const lifts = [(x, y) => (x + y) & 1, (x, y) => ((x + y) & 3) < 2, (x, y) => (x * 3 + y * 5) % 16 === 0, (x, y) => ((x + y) & 3) < 3];
+
+class Cloth {
+  constructor(el) {
+    this.el = el; this.cv = document.createElement('canvas'); el.prepend(this.cv); this.ctx = this.cv.getContext('2d');
+  }
+  size() {
+    const C = this.C = innerWidth <= 820 ? 2 : 3, r = this.box = this.el.getBoundingClientRect();
+    this.W = Math.ceil(r.width / C); this.H = Math.ceil(r.height / C);
+    const n = this.W * this.H; this.a = new Uint8Array(n); this.b = new Uint8Array(n); this.s = new Uint8Array(n);
+    const o = this.o = document.createElement('canvas'); o.width = this.W; o.height = this.H; this.g = o.getContext('2d', { willReadFrequently: true });
+  }
+  rect(el) { const r = el.getBoundingClientRect(), C = this.C, x = Math.round((r.left - this.box.left) / C), y = Math.round((r.top - this.box.top) / C);
+    return { x, y, w: Math.round((r.right - this.box.left) / C) - x, h: Math.round((r.bottom - this.box.top) / C) - y }; }
+  fill(r, o) { const { W, H, a, b, s } = this;
+    for (let y = Math.max(0, r.y); y < Math.min(H, r.y + r.h); y++) for (let x = Math.max(0, r.x); x < Math.min(W, r.x + r.w); x++) { const i = y * W + x;
+      if (o.weft) a[i] = id(o.weft); if (o.warp) b[i] = id(o.warp); if (o.s != null) s[i] = o.s; } }
+  satin(r, c) { this.fill(r, { weft: c, warp: c, s: 2 }); }
+  stamp(c, draw) { const { g, W, H, a, b, s } = this; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.save(); g.fillStyle = g.strokeStyle = '#000'; draw(g); g.restore();
+    const d = g.getImageData(0, 0, W, H).data, k = id(c); for (let i = 0; i < W * H; i++) if (d[i * 4 + 3] > 120) { a[i] = b[i] = k; s[i] = 2; } }
+  text(el) { const cs = getComputedStyle(el), r = el.getBoundingClientRect(), C = this.C;
+    this.stamp(el.dataset.w, g => { g.scale(1 / C, 1 / C); g.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const m = g.measureText('H'), A = m.fontBoundingBoxAscent, D = m.fontBoundingBoxDescent;
+      g.fillText(el.textContent.trim(), r.left - this.box.left, r.top - this.box.top + (r.height - A - D) / 2 + A); }); }
+  motif(el) { const r = this.rect(el), [vw, layers] = motifs[el.dataset.motif], k = r.w / vw;
+    for (const [c, draw] of layers) this.stamp(c, g => { g.translate(r.x, r.y); g.scale(k, k); g.lineCap = 'round'; draw(g); }); }
+  image() { const { W, H, C, a, b, s } = this, I = this.ctx.createImageData(W * C, H * C), d = I.data;
+    const pr = C === 3 ? [-13, 9, -8] : [6, -8], en = C === 3 ? [-7, 4, -6] : [2, -5];
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, up = lifts[s[i]](x, y), c = pal[up ? b[i] : a[i]], v = up ? slub(x + 900) : slub(y);
+      for (let j = 0; j < C; j++) for (let k = 0; k < C; k++) { const p = ((y * C + j) * W * C + x * C + k) * 4, e = v * (s[i] === 2 ? .7 : 1) + (s[i] === 2 ? .75 : 1) * (up ? pr[k] + en[j] : pr[j] + (s[i] === 2 ? 0 : en[k]));
+        d[p] = c[0] + e; d[p + 1] = c[1] + e; d[p + 2] = c[2] + e; d[p + 3] = 255; } }
+    return I; }
+  paint() { this.size(); const { W, H, C } = this;
+    painters[this.el.dataset.cloth](this);
+    const all = q => this.el.querySelectorAll(q);
+    all('[data-satin]').forEach(e => this.satin(this.rect(e), e.dataset.satin));
+    painters.late[this.el.dataset.cloth]?.(this);
+    all('[data-motif]').forEach(e => this.motif(e));
+    this.cv.width = W * C; this.cv.height = H * C; this.cv.style.width = W * C + 'px';
+    this.words = [...all('[data-w]')];
+  }
+  show() { this.run = null; clearTimeout(this.t); this.paint(); this.words.forEach(e => this.text(e)); this.ctx.putImageData(this.image(), 0, 0); }
+  // lay new picks top to bottom over what is already on the loom
+  relay(r, ms) { const C = this.C, I = this.image(), t0 = performance.now(), X = r.x * C, Y = r.y * C, w = r.w * C, h = r.h * C; let done = false; clearTimeout(this.t);
+    const run = this.run = {}, end = () => { if (!done && run === this.run) { done = true; this.ctx.putImageData(I, 0, 0); } };
+    if (reduce) return end();
+    const step = now => { if (done || run !== this.run) return; const p = Math.min(1, Math.max(0, now - t0) / ms); if (p >= 1) return end();
+      this.ctx.putImageData(I, 0, 0, X, Y, w, Math.round(h * (1 - Math.pow(1 - p, 3)) / C) * C); requestAnimationFrame(step); };
+    requestAnimationFrame(step); this.t = setTimeout(end, ms + 60); }
+}
+
+const leaf = (g, x, y, l, w) => { g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + w, y - l * .5, x, y - l); g.quadraticCurveTo(x - w, y - l * .5, x, y); g.fill(); };
+const cupBody = g => { g.beginPath(); g.moveTo(70, 84); g.lineTo(326, 84); g.lineTo(322, 150); g.quadraticCurveTo(312, 258, 198, 258); g.quadraticCurveTo(84, 258, 74, 150); g.closePath(); };
+const leaves = [100, 149, 198, 247, 296];
+const motifs = {
+  cup: [440, [
+    ['linen', g => { g.lineWidth = 11; for (const x of [146, 198, 250]) { g.beginPath(); g.moveTo(x, 50); g.bezierCurveTo(x - 24, 34, x + 24, 22, x, 6); g.stroke(); } }],
+    ['cobalt', g => { g.beginPath(); g.moveTo(20, 254); g.lineTo(396, 254); g.quadraticCurveTo(370, 288, 290, 288); g.lineTo(126, 288); g.quadraticCurveTo(46, 288, 20, 254); g.fill(); }],
+    ['linen', g => { g.lineWidth = 22; g.beginPath(); g.ellipse(334, 146, 52, 42, 0, 0, 7); g.stroke(); }],
+    ['linen', g => { cupBody(g); g.fill(); g.beginPath(); g.ellipse(198, 84, 128, 19, 0, 0, 7); g.fill(); }],
+    ['ink', g => { g.beginPath(); g.ellipse(198, 85, 113, 11, 0, 0, 7); g.fill(); }],
+    ['cobalt', g => { cupBody(g); g.clip(); leaves.forEach(x => leaf(g, x, 232, 104, 33)); g.fillRect(60, 238, 280, 8); }],
+    ['linen', g => { cupBody(g); g.clip(); g.lineWidth = 5; leaves.forEach(x => { g.beginPath(); g.moveTo(x, 230); g.lineTo(x, 152); for (const y of [212, 192, 172]) { g.moveTo(x - 11, y - 12); g.lineTo(x, y); g.lineTo(x + 11, y - 12); } g.stroke(); }); }],
+    ['tomato', g => { [124.5, 173.5, 222.5, 271.5].forEach(x => { g.beginPath(); g.arc(x, 134, 11, 0, 7); g.fill(); }); }]
+  ]],
+  bag: [260, [
+    ['linen', g => { g.fillRect(16, 40, 228, 328); g.fillRect(26, 4, 208, 30); }],
+    ['tomato', g => g.fillRect(8, 26, 244, 17)],
+    ['cobalt', g => { [43, 86.5, 130, 173.5, 217].forEach(x => leaf(g, x, 124, 66, 21)); g.fillRect(16, 300, 228, 10); g.fillRect(16, 340, 228, 10); }],
+    ['linen', g => { g.lineWidth = 3.5; [43, 86.5, 130, 173.5, 217].forEach(x => { g.beginPath(); g.moveTo(x, 122); g.lineTo(x, 74); for (const y of [111, 97, 84]) { g.moveTo(x - 7, y - 8); g.lineTo(x, y); g.lineTo(x + 7, y - 8); } g.stroke(); }); }],
+    ['yellow', g => { g.fillRect(26, 146, 208, 132); g.fillRect(16, 316, 228, 18); }],
+    ['ink', g => { g.textAlign = 'center'; g.font = '800 52px "Darker Grotesque"'; g.fillText('Roasted', 130, 190); g.font = '900 65px "Darker Grotesque"'; g.fillText('Tue.', 130, 248); }]
+  ]]
+};
+
+const all = c => ({ x: 0, y: 0, w: c.W, h: c.H });
+let every = 2;
+const painters = {
+  hero(c) {
+    c.fill(all(c), { weft: 'pink', warp: 'pink', s: 0 });
+    const d = [...c.el.querySelectorAll('.days li')].map(e => c.rect(e));
+    c.fill({ ...d[1], y: 0, h: c.H }, { warp: 'tomato', s: 1 });
+    c.fill({ ...d[4], y: 0, h: c.H }, { warp: 'yellow', s: 3 });
+    const sh = c.rect(c.el.querySelector('.ship')); if (sh.h > 0) c.fill(sh, { weft: 'cobalt', warp: 'linen', s: 1 });
+    // border picks above the next panel
+    for (const [y, h, k] of [[14, 2, 'ink'], [11, 6, 'linen'], [4, 4, 'ink']]) c.fill({ x: 0, y: c.H - y, w: c.W, h }, { weft: k, s: 1 });
+  },
+  coffees(c) {
+    c.satin(all(c), 'linen');
+    c.el.querySelectorAll('.coffee').forEach(li => {
+      const R = c.rect(li), roast = c.rect(li.querySelector('.roast')), k = li.dataset.roast;
+      li.querySelectorAll('[data-warp]').forEach(n => { const r = c.rect(n); c.satin({ ...r, y: R.y, h: R.h }, n.dataset.warp); c.fill({ ...r, y: roast.y, h: roast.h }, { weft: k, warp: n.dataset.warp, s: 1 }); });
+      if (innerWidth > 820) c.satin(roast, k);
+    });
+  },
+  how(c) { c.satin(all(c), 'ink');
+    c.el.querySelectorAll('[data-rule]').forEach(e => { const r = c.rect(e); c.satin({ x: r.x, y: r.y, w: c.W - r.x, h: 2 }, e.dataset.rule); }); },
+  plans(c) { c.satin(all(c), 'linen'); },
+  quote(c) { c.satin(all(c), 'sky');
+    for (const [y, h, k] of [[0, 5, 'tomato'], [8, 2, 'tomato'], [c.H - 5, 5, 'tomato'], [c.H - 10, 2, 'tomato']]) c.satin({ x: 0, y, w: c.W, h }, k); },
+  foot(c) { c.satin(all(c), 'cobalt');  },
+  late: {
+    coffees(c) { if (innerWidth <= 820) c.el.querySelectorAll('.coffee').forEach(li => {
+      const r = c.rect(li.querySelector('.roast')), n = c.rect(li.querySelector('.notes')); c.satin(r, li.dataset.roast);
+      li.querySelectorAll('[data-warp]').forEach(e => { const q = c.rect(e); c.fill({ ...q, y: n.y + n.h - 18, h: 18 }, { weft: li.dataset.roast, warp: e.dataset.warp, s: 1 }); }); }); },
+    plans(c) { calendar(c); }
+  }
+};
+function calendar(c) {
+  const r = c.rect(document.getElementById('weave')), X = i => r.x + Math.round(r.w * i / 7), Y = i => r.y + Math.round(r.h * i / 8);
+  const cell = (x, y, x2 = x + 1) => ({ x: X(x), y: Y(y), w: X(x2) - X(x), h: Y(y + 1) - Y(y) });
+  c.fill(r, { weft: 'pink', warp: 'pink', s: 0 });
+  c.fill({ ...cell(1, 0), h: r.h }, { warp: 'tomato', s: 1 }); c.fill({ ...cell(4, 0), h: r.h }, { warp: 'yellow', s: 1 });
+  for (let y = 0; y <= 8; y++) c.satin({ x: r.x, y: Math.min(Y(y), r.y + r.h - 1), w: r.w, h: 1 }, 'linen');
+  for (let w = 0; w < 8; w += every) {
+    const m = Y(w) + Math.round((Y(w + 1) - Y(w)) / 2);
+    c.satin(cell(1, w), 'tomato'); c.fill(cell(2, w, 4), { weft: 'cobalt', warp: 'linen', s: 1 }); c.satin(cell(4, w), 'yellow');
+    const f = cell(4, w), u = f.h / 16, cx = f.x + f.w / 2;                       // a small cup lands on Friday
+    c.stamp('ink', g => { g.translate(cx, m); g.scale(u, u); g.beginPath(); g.moveTo(-6, -4); g.lineTo(5, -4); g.quadraticCurveTo(5, 4, 1, 4); g.lineTo(-2, 4); g.quadraticCurveTo(-6, 4, -6, -4); g.fill(); g.lineWidth = 1.5; g.beginPath(); g.arc(5.6, -1, 2.4, -1.5, 1.6); g.stroke(); g.fillRect(-7, 5, 13, 1.4); });
+  }
+}
+
+const cloths = {};
+document.querySelectorAll('.cloth').forEach(el => cloths[el.dataset.cloth] = new Cloth(el));
+function weaveAll(first) {
+  for (const k in cloths) { const c = cloths[k];
+    if (first && k === 'hero' && !reduce) { c.paint(); c.ctx.putImageData(c.image(), 0, 0); c.words.forEach(e => c.text(e)); c.relay(all(c), 480); }
+    else c.show(); }
+  document.documentElement.classList.add('woven');
+}
+let ready = false;
+const start = () => { if (!ready) { ready = true; weaveAll(true); } };
+Promise.all([document.fonts.load('900 100px "Darker Grotesque"'), document.fonts.load('800 100px "Darker Grotesque"'), document.fonts.load('500 18px "Familjen Grotesk"'), document.fonts.load('700 18px "Familjen Grotesk"')]).then(() => requestAnimationFrame(start), start);
+setTimeout(start, 1200);
+document.fonts.ready.then(() => ready && weaveAll());
+// re-weave in the same frame as a resize, so cloth and text never drift apart; drags settle on a trailing pass
+let t, last = 0, burst = 0;
+const stale = c => { const r = c.el.getBoundingClientRect(); return Math.abs(r.width - c.box.width) > .5 || Math.abs(r.height - c.box.height) > .5; };
+const fit = () => { if (!ready || innerWidth < 200) return; clearTimeout(t); const now = performance.now();
+  burst = now - last < 120 ? burst + 1 : 0;
+  if (burst > 3) { burst = 0; t = setTimeout(fit, 130); return; }
+  for (const k in cloths) if (stale(cloths[k])) cloths[k].show(); last = performance.now(); };
+const ro = new ResizeObserver(fit); for (const k in cloths) ro.observe(cloths[k].el);
+
+document.querySelectorAll('.switch input').forEach(i => i.addEventListener('change', () => {
+  every = +i.value;
+  document.querySelectorAll('.every').forEach(e => e.textContent = `every ${every} weeks`);
+  document.getElementById('say').textContent = `Your first eight weeks: fresh coffee in weeks ${every === 2 ? '1, 3, 5, and 7' : '1 and 5'}.`;
+  document.querySelectorAll('.plan .status').forEach(s => s.textContent = '');
+  const c = cloths.plans; if (!ready) return; calendar(c); c.relay(c.rect(document.getElementById('weave')), 520);
+}));
+document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.plan .status').forEach(s => s.textContent = '');
+  b.nextElementSibling.textContent = `${b.dataset.plan} every ${every} weeks. Checkout isn’t connected in this demo.`;
+}));
+const f = document.getElementById('news'), em = document.getElementById('em'), nm = document.getElementById('nm');
+f.addEventListener('submit', e => { e.preventDefault(); const ok = em.value.trim() && em.validity.valid; em.setAttribute('aria-invalid', !ok);
+  nm.textContent = ok ? 'That address works. Sign-up isn’t connected in this demo.' : 'Enter a full email address, like you@example.com.'; if (!ok) em.focus(); });
+em.addEventListener('input', () => { em.removeAttribute('aria-invalid'); nm.textContent = ''; });
+})();
+</script>
+</body>
+</html>

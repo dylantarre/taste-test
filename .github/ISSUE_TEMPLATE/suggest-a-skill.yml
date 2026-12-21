@@ -1,0 +1,36 @@
+name: Suggest a design skill
+description: Point Taste Test at a design skill worth comparing.
+title: "Skill: "
+labels: ["skill suggestion"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: Link to the skill's GitHub repository (and the folder, if it lives inside a larger repo).
+      placeholder: https://github.com/owner/repo/tree/main/skills/name
+    validations:
+      required: true
+  - type: dropdown
+    id: jobs
+    attributes:
+      label: What does it design best?
+      multiple: true
+      options: [Landing pages, Websites, App screens, Dashboards, Mobile, Components, Slides, Diagrams, Logos, Icons, Brand systems, Posters and graphics, Motion, Video, Reviews and fixes]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What makes its taste distinctive?
+      description: The specific rules or looks that set it apart from skills already in the catalog. A link to an example it made helps.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: It works from files an agent can read, without an account, paid API, or hosted canvas.
+          required: true
+        - label: I'm its author.

@@ -1,0 +1,13 @@
+{
+  "name": "taste-test",
+  "version": "1.0.0",
+  "description": "One design brief, a dozen AI design skills, side by side. Routes a brief to about 12 of 90 reviewed design skills (frontend-design, Impeccable, Taste Skill, Hallmark, and more), runs each in its own subagent, and shows the results in a gallery with a blind mode.",
+  "author": {
+    "name": "Dylan Tarre",
+    "url": "https://github.com/dylantarre"
+  },
+  "homepage": "https://dylantarre.github.io/taste-test/",
+  "repository": "https://github.com/dylantarre/taste-test",
+  "license": "MIT",
+  "keywords": ["design", "ui-design", "frontend-design", "design-skills", "landing-page", "agent-skills", "comparison", "blind-test"]
+}

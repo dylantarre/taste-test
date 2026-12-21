@@ -1,0 +1,330 @@
+<!-- NOTE: This option bets everything on the roast day. The headline is the hero, set poster-size in blackletter on one flat field of ultramarine, with the front of a bag beside it showing its roast date, because freshness you can check is the strongest true thing Kettlewick has. Hallmark's Vellum theme (its own match for a roastery: parchment, umber ink, Grenze Gotisch, one pigment) supplies the material, and the rest of the page is a ruled day book that ends on a working order form. Skipped from the method: library photographs (the brief bans stock photos), the scripted theme deal and draw, the render lint and the second-agent review (theme picked by hand, screens checked by eye); the "Small-batch coffee subscription" eyebrow is dropped because Hallmark never sets one. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlewick Coffee: roasted Tuesday, in your cup by Friday</title>
+<meta name="description" content="A small-batch coffee subscription from a two-person roastery. Roasted Tuesday, shipped Wednesday morning, with the roast date on every bag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Grenze:wght@400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Marquee Hero over a day book · genre: editorial · theme: Vellum (deal: manual) · job: buy · draw: manual · copy: verbatim
+ * hero: Poster · nav: masthead, centred wordmark over a double rule · footer: mast, the wordmark over the newsletter and links · imagery: none, the bag front set in type · signature: the front of the bag with its roast date · vellum: parchment
+ * axes: light/blackletter/cool · posture: committed, the hero is the field · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, a type-only hero could sell any weekday delivery; set the bag front with its roast date beside the headline */
+/* Hallmark · waive 85 · the footer form is the newsletter field the brief lists by name · the page itself closes on the subscription order, not on this newsletter */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem;
+  --text-poster: clamp(4rem, min(13.6vw, 21.8svh), 12.25rem);
+  --text-mast: clamp(2.75rem, 14.3vw, 12.875rem);
+  --text-figure: clamp(4.5rem, 8.4vw, 7.5rem);
+  --text-quote: clamp(2.75rem, 9.2vw, 8.25rem);
+  --text-name: clamp(2.5rem, 3vw + 1rem, 3.75rem);
+  --text-section: clamp(2.5rem, 3vw + 1.5rem, 4.25rem);
+  --text-notes: clamp(1.375rem, 1vw + 1rem, 1.875rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+  --text-wordmark: 2.375rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px;
+  --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-toast: 500;
+  --color-paper: oklch(94% 0.024 82); --color-paper-2: oklch(90% 0.032 80); --color-paper-3: oklch(86% 0.036 78);
+  --color-ink: oklch(23% 0.025 55); --color-ink-2: oklch(31% 0.024 58); --color-muted: oklch(46% 0.024 64);
+  --color-rule: oklch(75% 0.035 72);
+  --color-accent: oklch(43% 0.17 268); --color-accent-deep: oklch(35% 0.15 268); --color-accent-soft: oklch(89% 0.035 268); --color-accent-ink: oklch(95% 0.02 82);
+  --color-focus: oklch(50% 0.18 268); --color-field: var(--color-accent); --color-field-rule: oklch(66% 0.09 268);
+  --color-error: oklch(47% 0.17 27);
+  --font-display: "Grenze Gotisch", "Gotisch Fallback", Georgia, serif; --font-body: "Hanken Grotesk", ui-sans-serif, sans-serif;
+  --font-outlier: "Grenze", ui-serif, Georgia, serif;
+  --radius-card: 2px; --rule-hair: 1px; --rule-double: 4px;
+  --tracking-display: -0.01em; --display-weight: 600; --fibre: 0.5;
+}
+@font-face { font-family: "Gotisch Fallback"; src: local("Georgia Bold"), local("Georgia-Bold"); font-weight: 600; size-adjust: 72%; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-lg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; font-synthesis: none; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, var(--color-paper)); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 0.92; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h2 { max-width: 30ch; font-size: var(--text-section); }
+p { margin: 0; text-wrap: pretty; }
+ol, ul { margin: 0; padding: 0; list-style: none; }
+button, input { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+.fibre { position: relative; isolation: isolate; }
+.fibre::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--fibre); mix-blend-mode: multiply; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.02' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62 0 0 0 0 0.52 0 0 0 0 0.36 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"); }
+.skip { position: absolute; left: var(--space-md); top: 0; transform: translateY(-120%); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { transform: none; }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--space-lg); border: var(--rule-hair) solid currentColor; border-radius: var(--radius-card); background: transparent; color: inherit; font-weight: 500; font-size: var(--text-md); line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn--primary { background: var(--action); border-color: var(--action); color: var(--action-ink); }
+.btn--primary:hover { background: var(--action-hover); border-color: var(--action-hover); }
+.btn--quiet:hover { background: var(--quiet-hover); }
+:root { --action: var(--color-accent); --action-ink: var(--color-accent-ink); --action-hover: var(--color-accent-deep); --quiet-hover: var(--color-accent-soft); }
+
+/* the field: hero */
+.field { --action: var(--color-paper); --action-ink: var(--color-accent-deep); --action-hover: var(--color-paper-3); --quiet-hover: var(--color-accent-deep); --color-focus: var(--color-accent-ink); background: var(--color-field); color: var(--color-accent-ink); min-height: 100svh; display: flex; flex-direction: column; }
+.mast { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 80px; border-bottom: var(--rule-double) double var(--color-accent-ink); font-weight: 600; }
+.mast a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; }
+.mast a:hover { text-decoration: underline; }
+.mast > :last-child { justify-self: end; }
+.wordmark { font-family: var(--font-display); font-size: var(--text-wordmark); line-height: 1; letter-spacing: var(--tracking-display); }
+.mast .wordmark:hover { text-decoration: none; }
+.hero { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--space-xl) + var(--space-sm)); padding-block: var(--space-xl); }
+.hero__top { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hero__top > * { grid-area: 1 / 1; }
+.hero h1 { font-size: var(--text-poster); line-height: 0.88; text-wrap: initial; }
+.hero h1 span { display: block; white-space: nowrap; }
+.hero h1 .word { display: inline; }
+.hero__foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2xl); }
+.hero__foot .lead { max-width: 58ch; }
+.actions { display: flex; gap: var(--space-md); }
+
+/* the front of the bag */
+.bag { justify-self: end; align-self: end; width: 26.5rem; max-width: 32.3%; padding: var(--space-lg); background: var(--color-paper); color: var(--color-ink); border-radius: var(--radius-card); font-size: var(--text-md); font-weight: 500; line-height: 1.4; }
+.bag__head { display: flex; justify-content: space-between; gap: var(--space-md); padding-bottom: var(--space-sm); border-bottom: var(--rule-double) double var(--color-ink); }
+.bag__date { display: block; padding-block: var(--space-md) var(--space-sm); }
+.bag time { display: block; margin-top: var(--space-2xs); font: var(--display-weight) clamp(4rem, 8.4vw, 7.5rem)/0.88 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-accent); white-space: nowrap; }
+.bag__foot { display: flex; justify-content: space-between; gap: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-ink); }
+
+/* this week's coffees */
+.coffees { padding-top: var(--section-gap-s); }
+.book { margin-top: var(--space-2xl); border-top: var(--rule-double) double var(--color-ink); }
+.book li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 5fr) minmax(0, 2fr); column-gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.book li:last-child { border-bottom-color: var(--color-ink); }
+.book__n { font: var(--display-weight) var(--text-name)/0.92 var(--font-display); color: var(--color-accent); }
+.book h3 { font-size: var(--text-name); }
+.book__from { margin-top: var(--space-sm); color: var(--color-muted); font-weight: 500; }
+.book__notes { font: 400 var(--text-notes)/1.15 var(--font-outlier); }
+.book__roast { font-weight: 500; text-align: right; }
+
+/* the quote */
+.quote { margin: 0; padding-top: var(--section-gap-l); }
+.quote blockquote { margin: 0; max-width: 21ch; font: 400 var(--text-quote)/0.94 var(--font-outlier); letter-spacing: -0.015em; text-indent: -0.4em; padding-left: 0.4em; text-wrap: balance; }
+.quote figcaption { margin-top: var(--space-lg); padding-left: calc(var(--text-quote) * 0.42); font-weight: 500; color: var(--color-muted); }
+
+/* how it works */
+.how { padding-block: var(--section-gap-l) var(--section-gap); }
+.steps { display: grid; grid-template-columns: 4fr 4fr 4fr; margin-top: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-ink); }
+.steps li { padding: var(--space-lg) var(--space-xl) 0; border-left: var(--rule-hair) solid var(--color-rule); }
+.steps li:first-child { padding-left: 0; border-left: 0; }
+.steps li:last-child { padding-right: 0; }
+.steps b { display: block; font: var(--display-weight) var(--text-figure)/0.92 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-accent); white-space: nowrap; }
+.steps p { margin-top: var(--space-lg); max-width: 34ch; font-size: var(--text-lead); line-height: 1.45; }
+
+/* the order */
+.order { background: var(--color-paper-2); border-top: var(--rule-double) double var(--color-ink); padding-block: var(--section-gap-s); }
+.order__grid { display: grid; grid-template-columns: minmax(0, 416fr) minmax(0, 864fr); column-gap: var(--gap-columns); }
+.order .lead { margin-top: var(--space-lg); max-width: 24ch; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: var(--space-sm); font-weight: 600; }
+.cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-card); }
+.cell { position: relative; }
+.cell + .cell { border-left: var(--rule-hair) solid var(--color-ink); }
+.cell input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.cell label { display: flex; height: 100%; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+.cell label:hover { background: var(--color-paper-3); }
+.cell input:checked + label { background: var(--color-ink); color: var(--color-paper); }
+.cell input:focus-visible + label { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.cell input:focus-visible { outline: none; }
+.rhythm label { align-items: center; justify-content: center; min-height: 52px; padding-inline: var(--space-sm); font-weight: 500; }
+.bags { margin-top: var(--space-xl); }
+.bags label { flex-direction: column; padding: var(--space-lg) var(--space-xl) var(--space-xl); }
+.bags .name { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); font-size: var(--text-title); font-weight: 600; line-height: 1.2; }
+.bags .tag { white-space: nowrap; font-size: var(--text-md); font-weight: 500; }
+.bags .price { margin-top: var(--space-xl); font: var(--display-weight) clamp(5.5rem, 12vw, 10.5rem)/0.8 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.bags .per { margin-top: var(--space-lg); }
+.answer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-lg); margin-top: var(--space-xl); }
+.answer output { font: 400 var(--text-notes)/1.15 var(--font-outlier); }
+.help { min-height: 1lh; margin-top: var(--space-sm); color: var(--color-ink-2); }
+
+/* footer */
+.foot { border-top: var(--rule-double) double var(--color-ink); padding-block: var(--space-2xl) var(--space-xl); }
+.foot .wordmark { display: block; font-size: var(--text-mast); line-height: 0.92; white-space: nowrap; }
+.foot__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); column-gap: var(--gap-columns); align-items: start; margin-top: var(--space-xl); }
+.foot__row > p { line-height: 1.65; }
+.news label { display: block; font-weight: 600; margin-bottom: var(--space-xs); }
+.news__row { display: flex; gap: var(--space-xs); }
+.news input { flex: 1; min-width: 0; height: 52px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); }
+.news input::placeholder { color: var(--color-muted); opacity: 1; }
+.news input:hover { background: var(--color-paper-2); }
+.news input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 0; background: var(--color-paper); }
+.news input[aria-invalid] { border-color: var(--color-error); }
+.links { justify-self: end; display: grid; font-weight: 600; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.links a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; }
+  .field { min-height: 0; }
+  .hero__top, .hero__foot { display: contents; }
+  .hero .bag { order: 3; align-self: start; width: 100%; max-width: 26.5rem; }
+  .order__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .order .lead { max-width: 52ch; }
+  .book li { grid-template-columns: 3.5rem minmax(0, 1fr); row-gap: var(--space-md); }
+  .book__notes, .book__roast { grid-column: 2; text-align: left; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps li, .steps li:first-child, .steps li:last-child { padding: var(--space-lg) 0 var(--space-xl); border-left: 0; }
+  .steps li + li { border-top: var(--rule-hair) solid var(--color-rule); }
+  .foot__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
+  .links { justify-self: start; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --section-gap-s: 64px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; --text-poster: clamp(3.5rem, 20.6vw, 7rem); --text-wordmark: 2rem; }
+  .mast { grid-template-columns: 1fr auto; min-height: 64px; }
+  .mast > :first-child { display: none; }
+  .hero { gap: var(--space-lg); padding-block: var(--space-lg) var(--space-xl); }
+  .hero h1 .word { display: block; }
+  .bag time { font-size: 5.5rem; }
+  .actions { flex-direction: column; align-items: stretch; gap: var(--space-sm); }
+  .book li { padding-block: var(--space-lg); }
+  .bags label { padding: var(--space-md) var(--space-md) var(--space-lg); }
+  .bags .name { flex-direction: column; gap: 0; min-height: 3.6rem; }
+  .bags .price { margin-top: var(--space-md); }
+  .answer { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="field">
+  <div class="container">
+    <header class="mast">
+      <a href="#coffees">This week’s coffees</a>
+      <a class="wordmark" href="#main" aria-label="Kettlewick Coffee, home">Kettlewick Coffee</a>
+      <a href="#subscribe">Plans</a>
+    </header>
+  </div>
+  <main id="main" class="container hero">
+    <div class="hero__top">
+      <h1><span><span class="word">Roasted</span> <span class="word">Tuesday.</span></span> <span>In your cup</span> <span>by Friday.</span></h1>
+      <div class="bag fibre" role="group" aria-label="The front of this week’s first bag">
+        <p class="bag__head"><span>Huila, Colombia</span><span>Washed</span></p>
+        <p class="bag__date">Roasted <time data-roast>Tuesday</time></p>
+        <p class="bag__foot"><span>Red apple, panela, cocoa</span><span>Medium</span></p>
+      </div>
+    </div>
+    <div class="hero__foot">
+      <p class="lead">We’re a two-person roastery. We roast about 40 pounds a week, ship it the next morning, and send you whatever we’re most excited about.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#subscribe">Start a subscription</a>
+        <a class="btn btn--quiet" href="#coffees">See this week’s coffees</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section class="coffees container" id="coffees" aria-labelledby="coffees-h">
+  <h2 id="coffees-h">This week’s coffees</h2>
+  <ol class="book">
+    <li><span class="book__n" aria-hidden="true">1</span><div><h3>Huila</h3><p class="book__from">Colombia, washed</p></div><p class="book__notes">Red apple, panela, cocoa</p><p class="book__roast">Medium roast</p></li>
+    <li><span class="book__n" aria-hidden="true">2</span><div><h3>Guji</h3><p class="book__from">Ethiopia, natural</p></div><p class="book__notes">Blueberry, jasmine, lemon curd</p><p class="book__roast">Light roast</p></li>
+    <li><span class="book__n" aria-hidden="true">3</span><div><h3>Kettle Blend</h3><p class="book__from">Brazil and Guatemala</p></div><p class="book__notes">Hazelnut, milk chocolate, toffee</p><p class="book__roast">Medium-dark roast</p></li>
+  </ol>
+</section>
+
+<figure class="quote container">
+  <blockquote>“The only subscription I’ve never paused.”</blockquote>
+  <figcaption>Maya R., subscriber since 2022</figcaption>
+</figure>
+
+<section class="how container" aria-labelledby="how-h">
+  <h2 id="how-h">From our roaster to your grinder</h2>
+  <ol class="steps">
+    <li><b>2 or 4</b><p>Pick your rhythm: every 2 weeks or every 4&nbsp;weeks.</p></li>
+    <li><b>Tuesday</b><p>We roast on Tuesday and ship Wednesday morning.</p></li>
+    <li><b>3 weeks</b><p>Brew within three weeks. Every bag has its roast date on the front.</p></li>
+  </ol>
+</section>
+
+<section class="order fibre" id="subscribe" aria-labelledby="order-h">
+  <div class="container order__grid">
+    <div>
+      <h2 id="order-h">Start your subscription</h2>
+      <p class="lead">Shipping is free. Skip, pause, or cancel anytime.</p>
+    </div>
+    <form id="order" data-endpoint="">
+      <fieldset class="rhythm">
+        <legend>How often</legend>
+        <div class="cells">
+          <div class="cell"><input type="radio" name="rhythm" id="r2" value="every 2 weeks" checked><label for="r2">Every 2 weeks</label></div>
+          <div class="cell"><input type="radio" name="rhythm" id="r4" value="every 4 weeks"><label for="r4">Every 4 weeks</label></div>
+        </div>
+      </fieldset>
+      <fieldset class="bags">
+        <legend>How much</legend>
+        <div class="cells">
+          <div class="cell"><input type="radio" name="bags" id="b1" value="One bag" data-price="$19"><label for="b1"><span class="name">One bag</span><span class="price">$19</span><span class="per">per delivery, <span data-rhythm>every 2 weeks</span></span></label></div>
+          <div class="cell"><input type="radio" name="bags" id="b2" value="Two bags" data-price="$36" checked><label for="b2"><span class="name">Two bags <span class="tag">Most popular</span></span><span class="price">$36</span><span class="per">per delivery, <span data-rhythm>every 2 weeks</span></span></label></div>
+        </div>
+      </fieldset>
+      <div class="answer">
+        <output for="r2 r4 b1 b2">Two bags every 2 weeks, $36 per delivery.</output>
+        <button class="btn btn--primary" type="submit">Start a subscription</button>
+      </div>
+      <p class="help" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot" id="footer">
+  <div class="container">
+    <span class="wordmark">Kettlewick Coffee</span>
+    <div class="foot__row">
+      <p>Roasting since 2019.<br>Two people, one 12-kilo roaster.</p>
+      <form class="news" data-endpoint="" novalidate>
+        <label for="email">Newsletter</label>
+        <div class="news__row">
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="email-help" required>
+          <button class="btn btn--quiet" type="submit">Subscribe</button>
+        </div>
+        <p class="help" id="email-help" aria-live="polite"></p>
+      </form>
+      <nav class="links" aria-label="Footer"><a href="#footer">Instagram</a><a href="#footer">Wholesale</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // The bag carries the latest roast: today if it is Tuesday, otherwise the Tuesday before.
+  const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 5) % 7));
+  const t = document.querySelector('[data-roast]');
+  t.textContent = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  t.dateTime = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+
+  const order = document.getElementById('order'), out = order.querySelector('output'), help = order.querySelector('.help');
+  const sync = () => {
+    const rhythm = order.elements.rhythm.value, bag = order.querySelector('[name=bags]:checked');
+    order.querySelectorAll('[data-rhythm]').forEach((s) => { s.textContent = rhythm; });
+    out.textContent = `${bag.value} ${rhythm}, ${bag.dataset.price} per delivery.`;
+    help.textContent = '';
+  };
+  order.addEventListener('change', sync); sync();
+  order.addEventListener('submit', (e) => { e.preventDefault(); help.textContent = 'Nothing was ordered: this form is not connected yet.'; });
+
+  const news = document.querySelector('.news'), input = news.querySelector('input'), nh = news.querySelector('.help');
+  news.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ok = input.checkValidity();
+    if (ok) input.removeAttribute('aria-invalid'); else { input.setAttribute('aria-invalid', 'true'); input.focus(); }
+    nh.textContent = ok ? 'Nothing was sent: this form is not connected yet.' : 'That address looks incomplete. Write it as name@example.com.';
+  });
+})();
+</script>
+</body>
+</html>

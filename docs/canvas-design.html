@@ -1,0 +1,439 @@
+<!-- NOTE: This option treats the page as one tall poster: the hero is a roast curve (the plunge, the turn, the long climb) drawn from about two thousand individual beans that go from raw green to dark as they travel, and each section's ground is the next color a bean passes through. It puts the drawing first and keeps words few, so every picture carries information: roast levels on the curve, tasting notes as bean colors, three weeks of freshness as shrinking beans, and deliveries on an eight-week strip that the plan toggle redraws. National Park and Smooch Sans load from Google Fonts in place of the skill's .ttf files, and the skill's separate .md and .pdf/.png outputs were skipped because the brief asks for one HTML file, so the philosophy sits in the next comment. The skill wants almost no text, but a landing page has to sell, so all the brief's selling copy stays. -->
+<!-- PHILOSOPHY: "Slow Combustion"
+Change is the only subject. A single small form, repeated thousands of times with painstaking attention, records what heat and time do to it. No mark matters alone. The field matters, and it must look counted, placed, and labored over by one patient hand.
+
+Color is a clock. The palette is not chosen, it is observed: green, straw, cinnamon, chestnut, black, always in that order. A viewer should be able to read how far along they are from color alone.
+
+Space is shaped by movement. One great gesture crosses the canvas and leaves two silences, one above and one below. Type lives in the silences and never on the gesture. Master-level execution means the gap is as deliberate as the mark.
+
+Scale carries meaning. The same form may be a grain in a crowd or a monument on its own, and the distance between those sizes measures time. Repetition gives rhythm, and shrinking gives an ending.
+
+Words are thin, round-ended, and few, set like labels in the notebook of a careful observer. Everything else is said by the drawing, meticulously crafted until nothing can be taken away.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kettlewick Coffee: small-batch coffee subscription</title>
+<meta name="description" content="Roasted Tuesday. In your cup by Friday. A coffee subscription from a two-person roastery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@200..800&family=Smooch+Sans:wght@100..900&display=swap">
+<style>
+:root{
+  --green:#c8d4b1; --straw:#e2c974; --cinnamon:#bf7238; --chestnut:#43200f; --ink:#1e0f08;
+  --m:clamp(20px,2.8vw,40px);
+  --body:"National Park",ui-rounded,system-ui,sans-serif;
+  --tall:"Smooch Sans","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.45 var(--body);color:var(--ink);background:var(--green);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+h1,h2,h3,blockquote{font-weight:300;letter-spacing:-.03em;line-height:.94;text-wrap:balance}
+h2{font-size:clamp(44px,5vw,72px)}
+.lab{font:500 20px/1.1 var(--tall);letter-spacing:.015em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 32px 1px;border:0;border-radius:60px;background:var(--ink);color:var(--green);font:500 19px/1 var(--body);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .18s,color .18s,transform .18s}
+.btn:hover{background:#7d3c1a;color:#fff}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline-color:var(--ink);border-radius:60px}
+
+/* I. the curve */
+.hero{position:relative;height:100svh;min-height:760px;max-height:1100px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.word{position:absolute;top:34px;left:29.2%;font:400 31px/1 var(--body);letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.word .i{position:relative;display:inline-block}
+.word .i svg{position:absolute;left:50%;top:.02em;width:.3em;height:.22em;transform:translateX(-50%) rotate(-38deg);overflow:visible}
+.nav{position:absolute;top:37px;right:var(--m);display:flex;gap:30px}
+.nav a{font-size:17px;text-decoration:none;padding:4px 0}
+.nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.stop{position:absolute;text-decoration:none;transform:translateX(-1px);padding-left:10px;border-left:1.5px solid var(--ink);line-height:1.12;white-space:nowrap}
+.stop b{font-weight:650;margin-right:.4em}
+.stop i{font-style:normal}
+.stop:hover b{text-decoration:underline;text-underline-offset:.2em}
+.say{position:absolute;left:48%;right:var(--m);bottom:38px}
+.eyebrow{position:absolute;top:76px;left:29.2%;font-size:22px}
+h1{font-size:min(6.86vw,10.6svh,116px);margin-left:-.045em}
+h1 span{display:block;white-space:nowrap}
+.act{display:flex;gap:44px;align-items:center;margin-top:28px}
+.act p{flex:1;max-width:25.5em;font-size:17px;line-height:1.42}
+.go{display:flex;flex-direction:column;align-items:center;gap:11px}
+
+/* II. three coffees */
+.coffees{background:var(--straw);padding:104px var(--m) 112px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin-top:52px;list-style:none;padding:0}
+.row canvas{width:100%;aspect-ratio:1;display:block}
+.row h3{font-size:clamp(30px,2.9vw,42px);margin:30px 0 10px}
+.row p{font-size:18px}
+.notes{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:6px 20px}
+.notes li{display:flex;align-items:center;gap:8px;font-size:22px}
+.notes svg{width:25px;height:18px;flex:none;overflow:visible}
+
+/* III. three weeks */
+.how{background:var(--cinnamon);padding:104px var(--m) 84px}
+.how .top{display:grid;grid-template-columns:4fr 8fr;gap:28px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.steps b{display:block;font:200 84px/.74 var(--tall);margin-bottom:22px}
+.steps li{font-size:19px;line-height:1.4;max-width:16.5em;text-wrap:pretty}
+.days{display:block;width:100%;height:auto;margin-top:22px;overflow:visible}
+.days text{font:500 20px var(--tall);fill:var(--ink)}
+.days.tall{display:none}
+
+/* IV. plans */
+.plans{background:var(--chestnut);color:var(--green);padding:104px var(--m) 96px}
+.plans form{max-width:1360px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+fieldset{border:0;padding:0;min-width:0}
+.tog{display:flex;border:1.5px solid var(--green);border-radius:60px;padding:5px}
+.tog label{position:relative;cursor:pointer}
+.tog input,.plan input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.tog span{display:flex;align-items:center;min-height:50px;padding:0 26px;border-radius:50px;font-size:18px;font-weight:500;white-space:nowrap;transition:background-color .18s,color .18s}
+.tog label:hover span{background:#693921}
+.tog input:checked+span{background:var(--green);color:var(--ink)}
+.tog input:focus-visible+span{outline:3px solid var(--straw);outline-offset:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;margin:64px calc(var(--m)*-1) 0}
+.plan{position:relative;display:block;padding:34px var(--m) 40px;border:solid #8a5a3c;border-width:1.5px 0;cursor:pointer;transition:background-color .18s}
+.plan:hover{background:#4f2814}
+.plan:has(:checked){background:#683719}
+.plan:has(:focus-visible){outline:3px solid var(--straw);outline-offset:-8px;border-radius:0}
+.plan .n{display:flex;align-items:center;gap:14px;font-size:27px;letter-spacing:-.015em;line-height:1.1}
+.plan .n svg{width:36px;height:26px;overflow:visible;flex:none}
+.plan .n path{fill:none;stroke:var(--green);stroke-width:4}
+.plan .n .c{stroke:none}
+.plan:has(:checked) .n path{fill:var(--straw);stroke:none}
+.plan:has(:checked) .n .c{fill:var(--chestnut)}
+.pop{margin-left:auto;color:var(--straw);font-size:22px}
+.price{display:flex;align-items:flex-end;gap:18px;margin:40px 0 44px -.2em}
+.price strong{font:200 clamp(160px,21vw,320px)/.72 var(--tall);letter-spacing:-.02em}
+.price strong{margin-left:-.02em}
+.price span{font-size:20px;line-height:1;padding-bottom:2px}
+.wk{display:block;width:100%;height:auto;overflow:visible}
+.wk text{font:500 17px var(--tall);fill:var(--green);text-anchor:middle}
+.wk .bag{transform-box:fill-box;transform-origin:center;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.wk .off{transform:scale(.2);opacity:0}
+.wk circle{fill:#b98a68}
+.end{display:flex;align-items:center;justify-content:space-between;gap:28px 40px;margin-top:44px;flex-wrap:wrap}
+.end .sum{font-size:27px;letter-spacing:-.015em;line-height:1.2}
+.end .sum small{display:block;font-size:18px;letter-spacing:0;margin-top:8px;line-height:1.4}
+.plans .btn{background:var(--straw);color:var(--ink)}
+.plans .btn:hover{background:var(--green)}
+.plans .btn:focus-visible{outline-color:var(--green)}
+.said{min-height:1.5em;margin-top:22px;color:var(--straw)}
+
+/* V. the cup */
+.cup{position:relative;height:900px;display:grid;place-items:center;overflow:hidden}
+.cup>svg{position:absolute;left:50%;top:50%;width:1800px;height:1800px;transform:translate(-50%,-50%)}
+.cup figure{position:relative;width:min(500px,76vw);text-align:center;color:var(--green)}
+.cup blockquote{font-size:clamp(38px,4.6vw,64px);line-height:1}
+.cup figcaption{margin-top:30px;font-size:22px}
+
+footer{background:var(--green);border-top:1.5px solid var(--ink);margin:0 var(--m);padding:44px 0 48px;display:grid;grid-template-columns:4fr 8fr;gap:28px;align-items:end}
+footer .word{position:static}
+footer .l p{margin-top:12px}
+.r{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.r nav{display:flex;gap:28px;padding-bottom:16px}
+.news label{display:block;margin-bottom:9px}
+.news .f{display:flex;gap:10px}
+.news input{width:286px;min-width:0;height:56px;padding:0 24px;border:1.5px solid var(--ink);border-radius:60px;background:transparent;color:var(--ink);font:400 18px var(--body);transition:background-color .18s,box-shadow .18s}
+.news input::placeholder{color:#4c4a34;opacity:1}
+.news input:hover{background:#d6dfc3}
+.news input:focus{outline:0;background:#f0f4e6;box-shadow:0 0 0 3px var(--ink)}
+.news .btn{min-height:56px;padding:0 26px 1px}
+.news output{display:block;min-height:1.5em;font-size:16px;margin-top:8px}
+.r nav{margin-bottom:32px}
+
+@media (min-width:901px) and (max-width:1180px){
+  .say{left:44%;bottom:26px}
+  h1{font-size:min(6.3vw,10svh)}
+  .act{flex-direction:column;align-items:flex-start;gap:16px;margin-top:20px}
+  .act p{max-width:none;font-size:16px;flex:none}
+  .go{flex-direction:row;gap:26px}
+}
+@media (max-width:900px){
+  body{font-size:17px}
+  .hero{min-height:720px;max-height:940px}
+  .word{font-size:27px;top:24px;left:39%}
+  footer .word{font-size:29px}
+  .nav{display:none}
+  .stop{font-size:18px;padding-left:7px}.stop i{display:none}.stop[data-at='2']{transform:translateX(-100%);padding:0 7px 0 0;border-left:0;border-right:1.5px solid}.stop b{margin:0}
+  .say{left:var(--m);bottom:24px}
+  .eyebrow{font-size:19px;top:58px;left:39%}
+  h1{font-size:min(12.5vw,7svh)}
+  .act{flex-direction:column;align-items:stretch;gap:20px;margin-top:18px}
+  .act p{font-size:16.5px;flex:none}
+  .go{gap:14px;align-items:stretch;max-width:460px;text-align:center}.go a:last-child{align-self:center}
+  .go .btn{width:100%}
+  .coffees,.how,.plans{padding-top:72px;padding-bottom:76px}
+  .row{grid-template-columns:1fr;gap:64px;margin-top:36px}
+  .row canvas{max-width:460px}
+  .row h3{font-size:36px;margin-top:24px}
+  .go .btn,.end .btn{max-width:460px}
+  .how .top{display:block}
+  .days.wide{display:none}
+  .wrap{position:relative;margin-top:44px;padding-left:142px;min-height:600px}
+  .days.tall{display:block;position:absolute;left:0;top:0;width:118px;height:600px;margin:0}
+  .steps{grid-template-columns:1fr;gap:44px}
+  .steps b{font-size:72px;margin-bottom:16px}
+  .tog{width:100%}.tog label{flex:1}.tog span{justify-content:center;padding:0 8px;font-size:17px}
+  .ph fieldset{width:100%}
+  .two{grid-template-columns:1fr;margin-top:32px}.wk text{font-size:27px}
+  .plan{padding:26px var(--m) 28px}.plan+.plan{border-top:0}
+  .plan .n{font-size:24px;gap:11px}
+  .end .btn{width:100%}
+  .cup{height:620px}
+  .cup>svg{width:1130px;height:1130px}
+  .cup figure{width:266px}
+  footer{grid-template-columns:1fr;gap:34px;padding-top:36px}
+  .r{flex-direction:column-reverse;align-items:stretch;gap:22px}
+  .r nav{padding:0;margin:0}
+  .news input{flex:1;width:0}
+}
+@media (min-width:901px){.wrap{display:contents}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="b" d="M-50 0C-50-24-28-36 2-36C30-36 50-22 50 1C50 23 28 36 0 36C-30 36-50 22-50 0Z"/>
+  <path id="c" d="M-49 2C-32-14-12-12 1-3C12 5 30 9 49-2C32 17 10 12-1 3C-12-5-30-8-49 2Z"/>
+</defs></svg>
+
+<header class="hero" id="top">
+  <canvas id="curve" role="img" aria-label="A stream of coffee beans in the shape of a roast curve: it falls, turns, and climbs, going from raw green to dark brown."></canvas>
+  <a class="word" href="#top" aria-label="Kettlewick Coffee"><span aria-hidden="true">Kettlew<span class="i">ı<svg viewBox="-50 -36 100 72"><use href="#b" fill="currentColor"/></svg></span>ck Coffee</span></a>
+  <p class="eyebrow lab">Small-batch coffee subscription</p>
+  <nav class="nav" aria-label="Main"><a href="#coffees">This week’s coffees</a><a href="#how">How it works</a><a href="#plans">Plans</a></nav>
+  <a class="stop lab" data-at="0" href="#guji"><b>Light</b><i>Guji</i></a>
+  <a class="stop lab" data-at="1" href="#huila"><b>Medium</b><i>Huila</i></a>
+  <a class="stop lab" data-at="2" href="#kettle"><b>Medium-dark</b><i>Kettle Blend</i></a>
+  <div class="say">
+    <h1><span>Roasted Tuesday.</span> <span>In your cup</span> <span>by Friday.</span></h1>
+    <div class="act">
+      <p>We’re a two-person roastery. We roast about 40 pounds a week, ship it the next morning, and send you whatever we’re most excited about.</p>
+      <div class="go"><a class="btn" href="#plans">Start a subscription</a><a href="#coffees">See this week’s coffees</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="coffees" id="coffees" aria-labelledby="h-c">
+  <h2 id="h-c">This week’s coffees</h2>
+  <ul class="row">
+    <li id="huila"><canvas data-disc="huila" aria-hidden="true"></canvas><h3>Huila, Colombia</h3><p>Washed. Medium roast.</p><ul class="notes lab" data-notes="huila"><li>red apple</li><li>panela</li><li>cocoa</li></ul></li>
+    <li id="guji"><canvas data-disc="guji" aria-hidden="true"></canvas><h3>Guji, Ethiopia</h3><p>Natural. Light roast.</p><ul class="notes lab" data-notes="guji"><li>blueberry</li><li>jasmine</li><li>lemon curd</li></ul></li>
+    <li id="kettle"><canvas data-disc="kettle" aria-hidden="true"></canvas><h3>Kettle Blend</h3><p>Brazil and Guatemala. Medium-dark roast.</p><ul class="notes lab" data-notes="kettle"><li>hazelnut</li><li>milk chocolate</li><li>toffee</li></ul></li>
+  </ul>
+</section>
+
+<section class="how" id="how" aria-labelledby="h-h">
+  <div class="top">
+    <h2 id="h-h">How it works</h2>
+    <div class="wrap">
+      <svg class="days tall" aria-hidden="true"></svg>
+      <ol class="steps">
+        <li><b aria-hidden="true">1</b>Pick your rhythm: every 2 weeks or every 4 weeks.</li>
+        <li><b aria-hidden="true">2</b>We roast on Tuesday and ship Wednesday morning.</li>
+        <li><b aria-hidden="true">3</b>Brew within three weeks. Every bag has its roast date on the front.</li>
+      </ol>
+    </div>
+  </div>
+  <svg class="days wide" role="img" aria-label="Twenty-two beans, one for each day from roast day to three weeks, each smaller and paler than the last."></svg>
+</section>
+
+<section class="plans" id="plans" aria-labelledby="h-p">
+  <form id="order">
+    <div class="ph">
+      <h2 id="h-p">Pick your rhythm</h2>
+      <fieldset><legend class="vh">How often</legend><div class="tog">
+        <label><input type="radio" name="every" value="2" checked><span>Every 2 weeks</span></label>
+        <label><input type="radio" name="every" value="4"><span>Every 4 weeks</span></label>
+      </div></fieldset>
+    </div>
+    <fieldset><legend class="vh">How many bags</legend><div class="two">
+      <label class="plan"><input type="radio" name="bags" value="1">
+        <span class="n"><svg viewBox="-50 -36 100 72" aria-hidden="true"><use href="#b" class="x"/></svg>One bag</span>
+        <span class="price"><strong>$19</strong><span>per delivery</span></span>
+        <svg class="wk" data-bags="1" aria-hidden="true"></svg></label>
+      <label class="plan"><input type="radio" name="bags" value="2" checked>
+        <span class="n"><svg viewBox="-50 -36 100 72" aria-hidden="true"></svg>Two bags<span class="pop lab">Most popular</span></span>
+        <span class="price"><strong>$36</strong><span>per delivery</span></span>
+        <svg class="wk" data-bags="2" aria-hidden="true"></svg></label>
+    </div></fieldset>
+    <div class="end">
+      <p class="sum"><span id="sum" aria-live="polite">Two bags every 2 weeks, $36 per delivery.</span><small>Shipping is free. Skip, pause, or cancel anytime.</small></p>
+      <button class="btn">Start a subscription</button>
+    </div>
+    <p class="said" id="said" role="status"></p>
+  </form>
+</section>
+
+<section class="cup" aria-label="From a subscriber">
+  <svg id="rings" viewBox="-900 -900 1800 1800" aria-hidden="true"></svg>
+  <figure><blockquote>“The only subscription I’ve never paused.”</blockquote><figcaption class="lab">Maya R., subscriber since 2022</figcaption></figure>
+</section>
+</main>
+
+<footer>
+  <div class="l"><a class="word" href="#top" aria-label="Kettlewick Coffee"><span aria-hidden="true">Kettlew<span class="i">ı<svg viewBox="-50 -36 100 72"><use href="#b" fill="currentColor"/></svg></span>ck Coffee</span></a><p>Roasting since 2019. Two people, one 12-kilo roaster.</p></div>
+  <div class="r">
+    <nav aria-label="Footer"><a href="#top">Instagram</a><a href="#top">Wholesale</a></nav>
+    <form class="news" id="news"><label for="em">Newsletter</label><div class="f"><input id="em" type="email" required autocomplete="email" placeholder="Email address"><button class="btn">Subscribe</button></div><output id="nout"></output></form>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const BODY=document.getElementById('b').getAttribute('d'),CREASE=document.getElementById('c').getAttribute('d');
+const HALF="M-49 2C-31-12-12-8 0 0C11 8 31 13 49-2C50 23 28 36 0 36C-30 36-50 22-49 2Z";
+const P={b:new Path2D(BODY),c:new Path2D(CREASE),h:new Path2D(HALF)};
+const hash=(a,b=0)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const rgb=c=>`rgb(${c.map(Math.round)})`;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const smooth=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+/* what heat does to a bean, in order */
+const ROAST=[[0,'#8ea277'],[.2,'#a2ab6c'],[.36,'#c9a748'],[.5,'#bd7a33'],[.64,'#924c22'],[.8,'#5b2b16'],[1,'#26120a']].map(([t,h])=>[t,hex(h)]);
+const roast=t=>{t=clamp(t);for(let i=1;i<ROAST.length;i++)if(t<=ROAST[i][0]){const a=ROAST[i-1],b=ROAST[i];return mix(a[1],b[1],(t-a[0])/(b[0]-a[0]))}return ROAST.at(-1)[1]};
+const DARK=hex('#1e0f08'),CHAFF=hex('#d9b27c');
+/* pale beans have a dark crease, dark beans keep pale chaff in theirs */
+const creaseOf=c=>{const l=(c[0]*.3+c[1]*.59+c[2]*.11)/255;return l>.33?mix(c,DARK,.62):mix(c,CHAFF,.5)};
+function bean(x,c,front){x.fillStyle=rgb(c);x.fill(P.b);if(front){x.fillStyle=rgb(mix(c,DARK,.2));x.fill(P.h);x.fillStyle=rgb(creaseOf(c));x.fill(P.c)}}
+const svgBean=(c,extra='')=>`<g ${extra}><path d="${BODY}" fill="${rgb(c)}"/><path d="${HALF}" fill="${rgb(mix(c,DARK,.2))}"/><path d="${CREASE}" fill="${rgb(creaseOf(c))}"/></g>`;
+
+/* I. the curve */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=document.getElementById('curve'),cx=cv.getContext('2d'),hero=cv.parentElement;
+const STEPS=44;let W,H,dpr,lanes=[],sprites=[],SP,flow=40,ptr={x:-999,y:-999,k:0,on:0};
+const STOPS=[.632,.738,.838];
+function build(){
+  lanes=[];W=hero.clientWidth;H=hero.clientHeight;if(!W||!H)return;dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=W*dpr;cv.height=H*dpr;
+  const small=W<=900,X=W/1440,Y=H/900;
+  const seg=small?(x=>x)([
+    [[66,-90],[62,60],[58,170],[62,292]].map(([a,b])=>[a*W/390,b*H/844]),
+    [[62,292],[68,386],[124,414],[164,356]].map(([a,b])=>[a*W/390,b*H/844]),
+    [[164,356],[208,292],[270,240],[470,206]].map(([a,b])=>[a*W/390,b*H/844])
+  ]):[
+    [[186,-110],[188,150],[164,380],[182,560]],
+    [[182,560],[200,784],[356,860],[440,640]],
+    [[440,640],[536,366],[640,264],[1560,244]]
+  ].map(s=>s.map(([a,b])=>[a*X,b*Y]));
+  const u=small?1:clamp(Math.min(X,Y*1.1),.62,1.3);
+  const g=small?clamp(Math.min(W/390,H/700),1,1.5):1,L0=small?9.5*g:11.5*u,L1=small?14.5*g:17*u,N=small?11:15;
+  const pts=[];
+  seg.forEach((s,k)=>{for(let i=k?1:0;i<=260;i++){const t=i/260,m=1-t,a=m*m*m,b=3*m*m*t,c=3*m*t*t,d=t*t*t,q=j=>a*s[0][j]+b*s[1][j]+c*s[2][j]+d*s[3][j];pts.push({x:q(0),y:q(1)})}});
+  let len=0;pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy);p.tx=dx/l;p.ty=dy/l;if(i)len+=Math.hypot(p.x-a.x,p.y-a.y);p.s=len});
+  pts.forEach(p=>{p.p=p.s/len;
+    /* first crack: the bean swells and the field loosens */
+    p.L=L0+(L1-L0)*(smooth(.2,.62,p.p)*.72+smooth(.6,.68,p.p)*.28);
+    p.loose=1+.05*smooth(.6,.68,p.p)});
+  lanes=[];
+  for(let j=0;j<N;j++){
+    const o=j-(N-1)/2;let U=0,px,py;
+    const q=pts.map((p,i)=>{const w=o*p.L*.84*p.loose,x=p.x-p.ty*w,y=p.y+p.tx*w;if(i)U+=Math.hypot(x-px,y-py)/(p.L*1.1*p.loose);px=x;py=y;return{x,y,U,a:Math.atan2(p.ty,p.tx),L:p.L,p:p.p,nx:-p.ty,ny:p.tx}});
+    lanes.push({q,U,edge:Math.abs(o)/((N-1)/2)});
+  }
+  /* one inked bean per roast step and per pose */
+  SP=Math.ceil(L1*1.12*dpr*1.5);sprites=[];
+  for(let i=0;i<=STEPS;i++)for(let v=0;v<4;v++){const c=document.createElement('canvas');c.width=c.height=SP;const x=c.getContext('2d');x.translate(SP/2,SP/2);const k=SP/112;x.scale(k,k*[1,.92,.8,.96][v]);if(v==2)x.scale(1,-1);bean(x,roast(i/STEPS),v<3);sprites.push(c)}
+  /* labels stand on the curve's upper edge */
+  document.querySelectorAll('.stop').forEach(el=>{const t=(small?[.65,.765,.868]:STOPS)[el.dataset.at],q=lanes[0].q.find(z=>z.p>=t),h=small?[60,46,54][el.dataset.at]:36+64*Math.max(0,Math.sin(-q.a)-.12);el.style.left=q.x+'px';el.style.top=q.y-h-q.L*1.05+'px';el.style.height=h+'px'});
+}
+const heat=p=>smooth(.2,1.02,p)*.93+.07*p;
+function draw(){
+  cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);
+  lanes.forEach((ln,j)=>{
+    const f=flow+hash(j,99)*7,fl=Math.floor(f),fr=f-fl,q=ln.q;let n=0;
+    for(let k=0;k+fr<ln.U;k++){
+      const u=k+fr,id=k-fl;while(n<q.length-2&&q[n+1].U<u)n++;
+      const a=q[n],b=q[n+1],t=(u-a.U)/((b.U-a.U)||1),h1=hash(id,j*7+1),h2=hash(id,j*7+2),h3=hash(id,j*7+3);
+      if(ln.edge>.99&&h1<.42||ln.edge>.8&&ln.edge<.99&&h1<.1)continue;
+      const L=a.L,off=(h2-.5)*L*(ln.edge>.99?.55:.16);
+      let x=a.x+(b.x-a.x)*t+a.nx*off,y=a.y+(b.y-a.y)*t+a.ny*off;
+      let r=a.a+(h3-.5)*1.25+Math.sin(f*.22+h1*6.28)*.16;
+      if(ptr.k>.01){const dx=x-ptr.x,dy=y-ptr.y,d=Math.hypot(dx,dy);if(d<120){const g=(1-d/120)**2*ptr.k;x+=dx/(d||1)*g*26;y+=dy/(d||1)*g*26;r+=g*1.4}}
+      if(x<-30||y<-30||x>W+30||y>H+30)continue;
+      const s=Math.round(clamp(heat(a.p)+(h2-.5)*.09)*STEPS),v=h1<.45?0:h1<.65?1:h1<.8?2:3,k2=L*(.95+h3*.1)*1.12/SP*dpr,co=Math.cos(r)*k2,si=Math.sin(r)*k2;
+      cx.setTransform(co,si,-si,co,x*dpr,y*dpr);cx.drawImage(sprites[s*4+v],-SP/2,-SP/2);
+    }
+  });
+}
+build();draw();
+let seen=true,last=0;
+if(!still){
+  new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(hero);
+  hero.addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const r=cv.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.on=1});
+  hero.addEventListener('pointerleave',()=>ptr.on=0);
+  const tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;if(seen){flow+=dt*.42;ptr.k+=(ptr.on-ptr.k)*Math.min(1,dt*7);draw()}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}
+
+/* II. each coffee: three notes, one spiral */
+const COF={
+  huila:{n:['#c12a20','#b8651a','#4b2213'],order:[2,1,0],turn:i=>1.05},
+  guji:{n:['#37437f','#fbf5df','#f2b705'],order:[0,1,2],turn:i=>hash(i,5)*6.28},
+  kettle:{n:['#a8652c','#5a2c18','#d08a1c'],order:[1,0,2],turn:i=>i%2?.2:1.77}
+};
+function discs(){
+  document.querySelectorAll('[data-disc]').forEach(c=>{
+    const o=COF[c.dataset.disc],S=c.clientWidth,d=Math.min(2,devicePixelRatio||1),x=c.getContext('2d'),N=640,R=S/2*.965;
+    c.width=c.height=S*d;
+    for(let i=0;i<N;i++){
+      const f=Math.sqrt((i+.5)/N),a=i*2.399963,r=f*R,z=clamp((i/N)*3+(hash(i,11)-.5)*.95,0,2.999)|0;
+      const L=R*.0735,base=hex(o.n[o.order[z]]),col=mix(base,hash(i,3)<.5?DARK:[255,240,215],hash(i,4)*.09);
+      x.setTransform(d,0,0,d,S/2*d,S/2*d);x.translate(Math.cos(a)*r,Math.sin(a)*r);x.rotate(a+o.turn(i));x.scale(L/100,L/100);bean(x,col,hash(i,8)<.8);
+    }
+  });
+}
+discs();
+document.querySelectorAll('[data-notes]').forEach(u=>[...u.children].forEach((li,i)=>li.insertAdjacentHTML('afterbegin',`<svg viewBox="-50 -36 100 72" aria-hidden="true">${svgBean(hex(COF[u.dataset.notes].n[i]))}</svg>`)));
+
+/* III. twenty-two days, from the roast to the end of three weeks */
+{
+  const n=22,r=.862,g=hex('#bf7238'),tot=1360,w0=tot*(1-r)/(1-r**n),asp=100/72;
+  const col=i=>mix(hex('#24110a'),mix(g,DARK,.22),(i/(n-1))**.75);
+  const wide=document.querySelector('.days.wide'),tall=document.querySelector('.days.tall');
+  const Hh=w0*asp*.955;let x=0,s='',xs=[];
+  for(let i=0;i<n;i++){const w=w0*r**i,k=w*.955/72;xs.push([x,w]);s+=svgBean(col(i),`transform="translate(${x+w/2} ${Hh-k*50}) rotate(-90) scale(${k})"`);x+=w}
+  const lab=(i,t,end)=>`<text x="${end?tot:xs[i][0]+xs[i][1]/2}" y="${Hh+36}" text-anchor="${end?'end':'middle'}">${t}</text>`;
+  wide.setAttribute('viewBox',`0 0 ${tot} ${Hh+44}`);
+  wide.innerHTML=s+lab(0,'Tuesday, roasted')+lab(1,'Wednesday, shipped')+lab(3,'Friday, in your cup')+lab(7,'1 week')+lab(14,'2 weeks')+lab(21,'3 weeks',1);
+  const T=640,h0=T*(1-.875)/(1-.875**n);let y=0;s='';
+  for(let i=0;i<n;i++){const h=h0*.875**i,k=h*.94/72;s+=svgBean(col(i),`transform="translate(${k*50} ${y+h/2}) scale(${k})"`);y+=h}
+  tall.setAttribute('viewBox',`0 0 118 ${T}`);tall.setAttribute('preserveAspectRatio','xMinYMin meet');tall.innerHTML=s;
+}
+
+/* IV. eight weeks of deliveries */
+document.querySelectorAll('.plan .n svg').forEach(s=>s.innerHTML=`<path d="${BODY}"/><path class="c" d="${CREASE}" fill="none"/>`);
+document.querySelectorAll('.wk').forEach(s=>{
+  const b=+s.dataset.bags;s.setAttribute('viewBox','0 0 592 106');let h='';
+  for(let i=0;i<8;i++){const x=37+i*74;h+=`<circle cx="${x}" cy="36" r="3.5"/><g class="bag" data-w="${i}">`+
+    (b==1?svgBean(hex('#e2c974'),`transform="translate(${x} 36) rotate(-62) scale(.66)"`):[-19,19].map(o=>svgBean(hex('#e2c974'),`transform="translate(${x+o} 36) rotate(-78) scale(.6 .5)"`)).join(''))+
+    `</g><text x="${x}" y="98">${i?i+1:'Week 1'}</text>`}
+  s.innerHTML=h});
+const order=document.getElementById('order'),sum=document.getElementById('sum'),said=document.getElementById('said');
+const line=()=>{const e=order.every.value,b=order.bags.value;return`${b==1?'One bag':'Two bags'} every ${e} weeks, $${b==1?19:36} per delivery.`};
+function plan(){const e=+order.every.value;document.querySelectorAll('.bag').forEach(g=>g.classList.toggle('off',g.dataset.w%e!=0));sum.textContent=line();said.textContent=''}
+order.addEventListener('change',plan);plan();
+order.addEventListener('submit',e=>{e.preventDefault();said.textContent='This is a demo page, so nothing was ordered.'});
+document.getElementById('news').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nout').textContent='This is a demo page, so nothing was sent.'});
+
+/* V. the cup, and the rings that leave it */
+{
+  let s='',r=356,g=5;while(r<1280){s+=`<circle r="${r.toFixed(1)}" fill="none" stroke="#1e0f08" stroke-width="${Math.max(.5,2.4-(r-356)/330).toFixed(2)}"/>`;r+=g;g*=1.062}
+  document.getElementById('rings').innerHTML=s+'<circle r="340" fill="#1e0f08"/>';
+}
+
+let rt,lw=innerWidth,lh=innerHeight;
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=innerWidth!=lw;if(!w&&Math.abs(innerHeight-lh)<90)return;lw=innerWidth;lh=innerHeight;build();draw();if(w)discs()},80)});
+})();
+</script>
+</body>
+</html>
