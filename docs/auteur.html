@@ -730,8 +730,8 @@ if (FILM && matchMedia('(hover: hover) and (pointer: fine)').matches) $('.hero')
 vis.hero = scrollY < innerHeight;
 if (!SOFT) layout();
 document.fonts.load('600 40px Besley').then(() => document.fonts.load("600 40px 'Libre Franklin'")).then(() => document.fonts.ready).catch(() => {}).then(() => { textures(); layout(); });
-(window.requestIdleCallback || (f => setTimeout(f, 700)))(() => { if (!FILM) return; lazy('macro', () => beanMesh(190, 300)); lazy('bag', bagMesh); }); // cut the sets before they are on stage
-let rz = 0, seen = ''; const ro = new ResizeObserver(() => { const b = $('.hero').getBoundingClientRect(), c = $('.shelf').getBoundingClientRect(), k = [b.width, b.height, c.width, c.height].map(Math.round).join(); if (k === seen) return; const first = !seen; seen = k; if (first || !HS) return; clearTimeout(rz); rz = setTimeout(layout, 60); }); ro.observe($('.hero')); ro.observe($('.shelf'));
+(window.requestIdleCallback || (f => setTimeout(f, 700)))(() => { if (FILM) lazy('macro', () => beanMesh(190, 300)); document.fonts.ready.then(() => setTimeout(() => { if (!vis.plans) shelfDraw(); }, 250)); }); // cut the sets before they are on stage
+let rz = 0, seen = ''; const ro = new ResizeObserver(() => { const b = $('.hero').getBoundingClientRect(), c = $('.shelf').getBoundingClientRect(), k = [b.width, b.height, c.width, c.height].map(Math.round).join(); if (k === seen) return; const first = !seen; seen = k; if (first || !HS) return; clearTimeout(rz); if (vis.hero) { heroScene(); heroDraw(lx, ly); } rz = setTimeout(layout, 60); /* the hero redraws before this frame paints, so it never shows stretched */ }); ro.observe($('.hero')); ro.observe($('.shelf'));
 })();
 </script>
 </body>
