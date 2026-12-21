@@ -307,7 +307,7 @@ Bug reports, skill suggestions, and better routing ideas are welcome. See [CONTR
 
 The design skills belong to their authors, and the table above links to every one. Thank you to Anthropic, Paul Bakaus, Leonxlnx, Nutlope, heydamir, VoltAgent, Emil Kowalski, and everyone else who publishes their taste for agents to use. Brief classification uses [Jev](https://openrouter.ai/typesafe/jev-1.13) on OpenRouter.
 
-Made by [Dylan Tarre](https://www.dylantarre.com). MIT licensed.
+Made by [Dylan Tarre](https://www.dylantarre.com). Taste Test is MIT licensed. The design skills that `fetch.py` downloads are not part of it: each one stays under its own authors' license, which `compare.py show <slug>` prints.
 
 <div align="center">
 
