@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- A Codex plugin manifest (`.codex-plugin/plugin.json`) and icons, so Codex plugin directories can list Taste Test.
+- GitHub Actions are pinned to commit SHAs.
+
 ## 1.0.0 (2026-12-21)
 
 First public release.

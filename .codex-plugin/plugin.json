@@ -1,0 +1,46 @@
+{
+  "name": "taste-test",
+  "version": "1.0.0",
+  "description": "One design brief, a dozen AI design skills, side by side. Routes a brief to about 12 of 90 reviewed design skills (frontend-design, Impeccable, Taste Skill, Hallmark, and more), runs each in its own subagent, and shows the results in a gallery with a blind mode.",
+  "author": {
+    "name": "Dylan Tarre",
+    "url": "https://github.com/dylantarre"
+  },
+  "homepage": "https://dylantarre.github.io/taste-test/",
+  "repository": "https://github.com/dylantarre/taste-test",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "ui-design",
+    "frontend-design",
+    "design-skills",
+    "landing-page",
+    "agent-skills",
+    "comparison",
+    "blind-test"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Taste Test",
+    "shortDescription": "Compare AI design skills blind",
+    "longDescription": "Taste Test sends one design brief to about 12 of 90 reviewed design skills picked for the job, and runs each one in its own subagent. Your agent also designs one to three pages with no skill as a control. The results land in a gallery with desktop and phone previews, designer notes, and a blind mode that hides every name until you pick. Skills download from pinned upstream commits and are checked against SHA-256 hashes, and nothing downloaded is executed.",
+    "developerName": "Dylan Tarre",
+    "category": "Creativity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://dylantarre.github.io/taste-test/",
+    "supportURL": "https://github.com/dylantarre/taste-test/issues",
+    "defaultPrompt": [
+      "Run a taste test on a landing page for this product",
+      "Compare a dozen design skills on this brief, blind",
+      "Which design skills fit a pitch deck about this?"
+    ],
+    "brandColor": "#B45309",
+    "brandColorDark": "#F5B544",
+    "composerIcon": "./assets/icon-small.svg",
+    "logo": "./assets/icon.svg"
+  }
+}
