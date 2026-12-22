@@ -10,7 +10,6 @@ upstream text. fetch.py later downloads exactly these blobs and checks each one 
 """
 import hashlib
 import json
-import re
 import subprocess
 import sys
 from datetime import date
@@ -19,33 +18,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 LOCK = HERE.parent / "skills/taste-test/skills.lock.json"
 sys.path.insert(0, str(HERE))
-from refresh import git, manifest  # noqa: E402
+from refresh import git, manifest, excerpt, strip_frontmatter  # noqa: E402
 
-STRIP_KEYS = json.loads((HERE / "drops.json").read_text())["strip_frontmatter_keys"]
+RULES = json.loads((HERE / "drops.json").read_text())
+STRIP_KEYS = RULES["strip_frontmatter_keys"]
 NOTE = ("Every file Taste Test installs: upstream repo, pinned commit, path, destination, and SHA-256 of the bytes written. "
-        "strip=true means hook and tool-permission keys were removed from a SKILL.md header. Built by maintain/lock.py; read by fetch.py.")
+        "strip=true means hook and tool-permission keys were removed from a SKILL.md header. An excerpt keeps only reviewed lines of a source with a matching hash. Built by maintain/lock.py; read by fetch.py.")
 
 
 def blob_sha(data):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
-
-
-def strip_frontmatter(text, keys):
-    lines = text.split("\n")
-    if not lines or lines[0].strip() != "---" or "---" not in lines[1:]:
-        return text
-    end = lines.index("---", 1)
-    out, skip = [], False
-    for i, line in enumerate(lines):
-        if 0 < i < end:
-            if re.match(rf"^({'|'.join(map(re.escape, keys))})\s*:", line):
-                skip = True
-                continue
-            if skip and (line.startswith((" ", "\t", "-")) or not line.strip()):
-                continue
-            skip = False
-        out.append(line)
-    return "\n".join(out)
 
 
 def tree(clone):
@@ -101,12 +83,16 @@ def main(scratch, out=LOCK):
                     mode, sha = entries.get(src, (None, None))
                     if not sha or mode == "120000":
                         continue
-                    if sha == blob_sha(data):
+                    spec_excerpt = RULES.get("excerpts", {}).get(f"{slug}/{dest}")
+                    if not spec_excerpt and sha == blob_sha(data):
                         found = {"repo": repo, "path": src, "dest": dest}
-                    elif local.name.startswith("SKILL"):
+                    elif spec_excerpt or local.name.startswith("SKILL"):
                         clone = clones / repo.replace("/", "__")
-                        upstream = subprocess.run(["git", "cat-file", "blob", sha], cwd=clone, capture_output=True).stdout
-                        if strip_frontmatter(upstream.decode("utf-8", "replace"), STRIP_KEYS).encode() == data:
+                        upstream = subprocess.run(["git", "cat-file", "blob", sha], cwd=clone, capture_output=True, check=True).stdout
+                        if spec_excerpt:
+                            if excerpt(upstream, spec_excerpt) == data:
+                                found = {"repo": repo, "path": src, "dest": dest, "excerpt": spec_excerpt}
+                        elif strip_frontmatter(upstream.decode("utf-8", "replace"), STRIP_KEYS).encode() == data:
                             found = {"repo": repo, "path": src, "dest": dest, "strip": True}
                     if found:
                         break

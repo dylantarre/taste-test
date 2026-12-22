@@ -11,6 +11,7 @@ Everything here runs from the repository root with Python 3.9+ and git. None of 
 | `lock.py` | Maps every staged file back to its upstream blob and writes `skills/taste-test/skills.lock.json`. |
 | `readme.py` | Rebuilds the skill tables in README.md from `catalog.json`. |
 | `stars.py` | Refreshes star counts in `catalog.json`; a weekly workflow runs it. |
+| `test_catalog.py` | Offline tests for routing, filters, excerpt verification and permission headers. |
 | `check.py` | CI consistency checks across the catalog, lockfile, manifest, and README. |
 
 ## Refresh the skills
@@ -29,7 +30,9 @@ Then read every changed instruction file and every new or changed script, becaus
 - update its `catalog.json` record: `quality`, `how`, `run_scripts`, `needs`, `jobs`, and `safety`;
 - pin it: `python3 -I maintain/lock.py $S`.
 
-Finish with `python3 -I maintain/readme.py` and `python3 -I maintain/check.py`, and install the result with `python3 -I skills/taste-test/fetch.py --force` to test it.
+For an excerpt, put the full source SHA-256 and the inclusive, 1-based line ranges in `drops.json` under `excerpts`, keyed by `slug/destination`. Review the entire source and its terms before selecting ranges. Staging and fetching verify the full source digest before retaining lines. The lock also pins the final bytes. A changed source requires another review.
+
+Finish with `python3 -I maintain/readme.py`, `python3 -I maintain/test_catalog.py` and `python3 -I maintain/check.py`, and install the result with `python3 -I skills/taste-test/fetch.py --force` to test it.
 
 ## Review scores
 

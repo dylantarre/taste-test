@@ -5,7 +5,6 @@
   python3 -I maintain/readme.py --check   exit 1 if README.md is out of date
 """
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -13,30 +12,35 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "skills/taste-test/catalog.json"
 README = ROOT / "README.md"
 START, END = "<!-- skills:start -->", "<!-- skills:end -->"
+sys.path.insert(0, str(CATALOG.parent))
+from compare import popularity  # noqa: E402
+
 GROUPS = [
-    ("Page and product builders", "Landing pages, websites, app screens, dashboards, and components."),
-    ("Specialists", "Slides, diagrams, logos, icons, posters, and brand systems."),
-    ("Motion and video", "UI animation, product films, and motion graphics."),
-    ("Rules, references, reviews, and fixes", "Checklists and critics that sharpen a design, and references that feed one."),
+    ("Page and product builders", "Landing pages, websites, app screens, dashboards and components."),
+    ("Terminal apps", "Command lines, keyboard controls and layouts on a character grid."),
+    ("Charts, documents and presentations", "Data visualization, diagrams, reports and slide decks."),
+    ("Illustration, 3D and pixel art", "Drawings, scenes, shaders, sprites and tilesets."),
+    ("Graphics and identity", "Posters, social posts, email, logos, icons and brand systems."),
+    ("Motion and video", "UI animation, product films and motion graphics."),
+    ("Rules, references, reviews and fixes", "Checklists, critiques and reference collections."),
 ]
-SPECIAL = {"slides", "diagram", "logo", "icon", "brand", "poster", "graphic"}
 
 
 def group(rec):
-    first = (rec.get("jobs") or [""])[0]
-    if rec.get("kind") == "motion" or first in {"video", "motion"}:
-        return 2
-    if rec.get("kind") == "specialty" or first in SPECIAL:
+    first = rec["jobs"][0]
+    if first == "tui":
         return 1
-    if rec.get("kind") in {"rules", "reference", "reviews", "fixes"}:
+    if first in {"chart", "document", "slides", "diagram"}:
+        return 2
+    if first in {"illustration", "3d", "pixel"}:
         return 3
+    if first in {"logo", "icon", "brand", "poster", "graphic", "social", "email"}:
+        return 4
+    if rec["kind"] == "motion" or first in {"motion", "video"}:
+        return 5
+    if rec["kind"] in {"rules", "reference", "reviews", "fixes"}:
+        return 6
     return 0
-
-
-def popularity(rec):
-    stars, installs = rec.get("stars") or 0, rec.get("installs") or 0
-    effective = max(installs, stars * 0.2) if rec.get("collection") else max(stars, installs * 0.1)
-    return math.log10(max(effective, 10))
 
 
 def short(n):
@@ -67,7 +71,7 @@ def tables(skills):
     for i, (title, blurb) in enumerate(GROUPS):
         rows = sorted((s for s in skills if group(s) == i), key=lambda s: -popularity(s))
         out.append(f"<details{' open' if i == 0 else ''}>")
-        out.append(f"<summary><b>{title}</b> ({len(rows)}): {blurb}</summary>\n")
+        out.append(f"<summary><b>{title}</b> ({len(rows)}) · {blurb}</summary>\n")
         out.append("| | Skill | By | Stars | Score | Made for | Look |")
         out.append("|--:|---|---|--:|:-:|---|---|")
         for n, s in enumerate(rows, 1):
@@ -77,9 +81,9 @@ def tables(skills):
             out.append(f"| {n} | [{cell(s['name'])}]({link(s)}){gem} | {cell(s.get('by', ''))} | {stars} | {s.get('quality', '?')}/5 | "
                        f"{cell(jobs)} | {cell(look(s))} |")
         out.append("\n</details>\n")
-    out.append("💎 gem: under 1,000 stars, rated 4 or 5 out of 5 in review. † stars count the whole repository the skill lives in. "
-               "Score: a review of the skill's own files, from 2 (generic advice) to 5 (specific, distinctive, and well made). "
-               f"Stars refresh weekly; last catalog review {json.loads(CATALOG.read_text()).get('updated')}.")
+    out.append("💎 marks smaller projects selected at review, usually rated 4 or 5 out of 5. "
+               "† marks stars shared by an entire collection. Scores range from 2 (generic advice) to 5 (distinctive, well-executed guidance). "
+               f"Stars refresh weekly. Last catalog review {json.loads(CATALOG.read_text()).get('updated')}.")
     return "\n".join(out)
 
 

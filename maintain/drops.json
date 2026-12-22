@@ -1,14 +1,157 @@
 {
- "note": "Files removed from each skill after the 2026-12-21 review: telemetry, installers, self-updaters, global-config writers, paid-API callers, and maintainer tools. refresh.py re-applies them on every refresh; fetch.py never downloads them.",
+ "note": "Excluded files and permission headers from review. For selected guides keep only the specified inclusive lines after checking the original SHA-256. Review again if the source changes.",
  "strip_frontmatter_keys": [
   "hooks",
   "allowed-tools",
   "allowed_tools"
  ],
  "drops": {
+  "anatomy": [
+   "README.md",
+   "agents",
+   "examples",
+   "kit/audit.mjs",
+   "kit/canvas-painter.mjs",
+   "kit/iso-kit.ts",
+   "kit/pdf-button.mjs",
+   "kit/react",
+   "kit/turn*.mjs",
+   "references/3d.md",
+   "references/print.md",
+   "references/publish.md",
+   "references/react.md",
+   "scripts/fingerprint.mjs",
+   "scripts/print*.mjs",
+   "scripts/publish.mjs",
+   "scripts/session.mjs",
+   "scripts/turn-*.mjs"
+  ],
+  "anidoodle": [
+   "example",
+   "engine/tools",
+   "engine/vendor",
+   "engine/assets",
+   "engine/facts",
+   "engine/reviews",
+   "engine/package.json",
+   "engine/tsconfig.json",
+   "engine/styles.*.json",
+   "engine/SFX_VERSIONING.md",
+   "engine/src/hosts",
+   "engine/src/three-core",
+   "engine/src/fonts.d.ts",
+   "engine/src/canvas-core/character",
+   "engine/src/canvas-core/characters",
+   "engine/src/canvas-core/music",
+   "engine/src/canvas-core/launch*.ts",
+   "engine/src/canvas-core/lesson*.ts",
+   "engine/src/canvas-core/fixture*.ts",
+   "engine/src/canvas-core/mira*.ts",
+   "engine/src/canvas-core/cheetah*.ts",
+   "engine/src/canvas-core/mechanism*.ts",
+   "engine/src/canvas-core/three*.ts",
+   "engine/src/canvas-core/transitions*.ts",
+   "engine/src/canvas-core/narration*.ts",
+   "engine/src/canvas-core/adapt*.ts",
+   "engine/src/canvas-core/callout*.ts",
+   "engine/src/canvas-core/kinetic*.ts",
+   "engine/src/canvas-core/siteHero*.ts",
+   "engine/src/canvas-core/morph*.ts",
+   "engine/src/canvas-core/type*.ts",
+   "engine/src/canvas-core/brick*.ts",
+   "engine/src/canvas-core/brand*.ts",
+   "engine/src/canvas-core/assetKit.ts",
+   "engine/src/canvas-core/bake.ts",
+   "engine/src/canvas-core/bakerSheet.ts",
+   "engine/src/canvas-core/banner.ts",
+   "engine/src/canvas-core/bitRig.ts",
+   "engine/src/canvas-core/camera.ts",
+   "engine/src/canvas-core/cues.ts",
+   "engine/src/canvas-core/drawingMarks.ts",
+   "engine/src/canvas-core/drawingScore.ts",
+   "engine/src/canvas-core/embroideryAlive.ts",
+   "engine/src/canvas-core/endCard.ts",
+   "engine/src/canvas-core/figureSheet.ts",
+   "engine/src/canvas-core/formMascot.ts",
+   "engine/src/canvas-core/fromPhoto.ts",
+   "engine/src/canvas-core/input.ts",
+   "engine/src/canvas-core/koiAlive.ts",
+   "engine/src/canvas-core/koiWorld.ts",
+   "engine/src/canvas-core/lettering.ts",
+   "engine/src/canvas-core/mascotHero.ts",
+   "engine/src/canvas-core/motif.ts",
+   "engine/src/canvas-core/motionKit.ts",
+   "engine/src/canvas-core/people.ts",
+   "engine/src/canvas-core/print.ts",
+   "engine/src/canvas-core/productUI.ts",
+   "engine/src/canvas-core/readable.ts",
+   "engine/src/canvas-core/score.ts",
+   "engine/src/canvas-core/scrollHero.ts",
+   "engine/src/canvas-core/seams.ts",
+   "engine/src/canvas-core/socialCard.ts",
+   "engine/src/canvas-core/styleGallery.ts",
+   "engine/src/canvas-core/styleWall.ts",
+   "engine/src/canvas-core/subtitles.ts",
+   "engine/src/canvas-core/timeRemap.ts",
+   "engine/src/canvas-core/voice.ts",
+   "engine/src/canvas-core/webTour.ts",
+   "engine/src/canvas-core/world.ts",
+   "references/music",
+   "references/motion-deck.json",
+   "references/backends-and-adapters.md",
+   "references/working-method.md",
+   "references/workflows/brand-film.md",
+   "references/workflows/facts.md",
+   "references/workflows/interactive.md",
+   "references/workflows/launch-video.md",
+   "references/workflows/launch-video-kit.md",
+   "references/workflows/long-film.md",
+   "references/workflows/narration.md",
+   "references/workflows/review.md",
+   "references/workflows/three-d.md"
+  ],
+  "animal-island": [
+   "README.md",
+   "references/react-project.md",
+   "references/components",
+   "design-system/demo-site.md"
+  ],
+  "animate": [
+   "intake.md",
+   "new-style.md",
+   "examples",
+   "tools/beats.mjs",
+   "tools/capture.mjs",
+   "tools/compare.mjs",
+   "tools/export.mjs",
+   "tools/framehash.mjs",
+   "tools/gallery.mjs",
+   "tools/gpu.mjs",
+   "tools/measure",
+   "tools/review.mjs",
+   "tools/still.mjs",
+   "tools/storyboard.mjs",
+   "tools/textcheck.mjs",
+   "tools/tile.mjs",
+   "tools/voice.mjs",
+   "tools/voice_words.py"
+  ],
+  "antialgorithm": [
+   ".claude-plugin",
+   "README.md",
+   "scripts/check.py",
+   "scripts/moves.py",
+   "scripts/pyproject.toml"
+  ],
   "archify": [
    "references/pr-review.md",
    "references/update-awareness.md"
+  ],
+  "ascii-video": [
+   "README.md",
+   "references/inputs.md",
+   "references/optimization.md",
+   "references/troubleshooting.md"
   ],
   "auteur": [
    ".claude-plugin/marketplace.json",
@@ -108,8 +251,35 @@
   "baoyu-slides": [
    "references/codex-imagegen.md"
   ],
+  "better-design": [
+   "agents",
+   "scripts/test_*.py",
+   "scripts/check_layout.py",
+   "scripts/validate_design.py",
+   "scripts/bench_metrics.mjs",
+   "scripts/motion_probe.mjs",
+   "assets/layout-dump",
+   "assets/effects/gallery.html",
+   "assets/motion/kit.html",
+   "assets/*.json",
+   "references/evaluations.md",
+   "references/sources.md",
+   "references/validation.md",
+   "references/platform-adapters.md"
+  ],
   "bmad-ux": [
    "bmod.toml"
+  ],
+  "brand-identity": [
+   "agents",
+   "scripts",
+   "templates",
+   "assets/fonts",
+   "assets/i18n",
+   "assets/library",
+   "references/site-preview.md",
+   "references/tokens-export.md",
+   "references/discovery-brief.md"
   ],
   "charles": [
    "charles-create-graphics/kit/fusion/matte.py",
@@ -126,9 +296,34 @@
    "kit/scripts/new-film.mjs",
    "kit/scripts/sfx.mjs"
   ],
+  "cli-design": [
+   "scripts",
+   "references/packages.md",
+   "references/config-env-naming-distribution.md",
+   "references/snippets*.md",
+   "references/code-architecture.md"
+  ],
+  "cli-style": [
+   ".claude-plugin"
+  ],
+  "collateral-design": [
+   "art-direction",
+   "mockup-design",
+   "creative-direction/examples",
+   "creative-direction/references/claude-design.md",
+   "creative-direction/references/design-doc-template.md",
+   "creative-direction/references/mockup-kit.md",
+   "creative-direction/references/presenting-directions.md",
+   "creative-direction/references/type-sources.md",
+   "collateral-design/references/self-serve-kit.md",
+   "collateral-design/references/tooling.md"
+  ],
   "craft": [
    "craft-sync",
    "using-craft"
+  ],
+  "design-diversity": [
+   "references/ppt-*.md"
   ],
   "design-how": [
    "make-logo/scripts/fetch_arena.mjs",
@@ -136,18 +331,89 @@
    "make-motion/template",
    "migrate-design-system/scripts/land.mjs"
   ],
+  "design-md-jp": [
+   "design-md/*/*.html",
+   "README.md"
+  ],
   "design-review-workflow": [
    "design-review-claude-md-snippet.md",
    "design-review-slash-command.md"
+  ],
+  "despined-charts": [
+   "SKILL.md",
+   "scripts"
   ],
   "diagram-design": [
    "scripts/mcp_server.py",
    "scripts/report_issue.py"
   ],
+  "diorama": [
+   "diorama/scripts/look.mjs",
+   "diorama/references/look.md",
+   "diorama/references/react.md",
+   "diorama/agents",
+   "diorama-pixel/scripts/look.mjs",
+   "diorama-pixel/package.json",
+   "diorama-pixel/agents"
+  ],
+  "draw-icons": [
+   "scripts"
+  ],
+  "editorial-infographics": [
+   "references/publishing-gate.md",
+   "references/research.md"
+  ],
+  "epic-infographics": [
+   "scripts",
+   "package.json",
+   "references/design-languages/_template.md"
+  ],
+  "evident-charts": [
+   "agents",
+   "scripts/check_chart.py",
+   "scripts/evident.py",
+   "scripts/side_by_side.py",
+   "assets/themes/evident_plotly.json",
+   "assets/themes/evident_vegalite.json"
+  ],
+  "finesse": [
+   "agents",
+   "examples",
+   "scripts/test-apple-detector.mjs",
+   "references/asset-sourcing.md",
+   "references/init.md",
+   "references/document.md",
+   "references/inspiration-catalog.md",
+   "references/apple-patterns.md"
+  ],
   "genjutsu": [
    "_jutsu/orchestration",
    "_jutsu/room",
    "bunshin"
+  ],
+  "glimmercell": [
+   "SKILL.md",
+   "scripts",
+   "examples",
+   "references/micro-library",
+   "references/micro-reference-library.md",
+   "references/generated-*.md",
+   "references/acceptance-trials.md",
+   "references/brief-design.md",
+   "references/project-format.md",
+   "references/quality-review.md",
+   "references/reference-study.md",
+   "references/skeleton-review.md",
+   "references/scene-assembly.md",
+   "references/original-art.md",
+   "references/lighting.md"
+  ],
+  "gradientdeck": [
+   "references/design-md.md",
+   "references/extend.md"
+  ],
+  "gridlines": [
+   "audit.mjs"
   ],
   "guizang-ppt": [
    "README.md"
@@ -158,11 +424,98 @@
    "scripts/install.mjs",
    "scripts/lint-hook.mjs"
   ],
+  "hire-your-mck": [
+   "examples",
+   "scripts/*.py",
+   "scripts/renderer",
+   "scripts/requirements.txt",
+   "scripts/storyline.schema.json",
+   "references/compile.md",
+   "references/deep-deck.md",
+   "references/spec-guide.md"
+  ],
   "huashu": [
    "scripts/cloud/ai-review-video.py",
    "scripts/cloud/tts-doubao.mjs",
    "scripts/gen_image.py",
    "scripts/learn.py"
+  ],
+  "huashu-art-motion": [
+   "scripts/analyze",
+   "scripts/audio",
+   "scripts/capabilities.py",
+   "scripts/check_release.py",
+   "scripts/clip_lint.py",
+   "scripts/deliver.py",
+   "scripts/film_gate.py",
+   "scripts/font_subset.py",
+   "scripts/images.py",
+   "scripts/key_green.py",
+   "scripts/key_split.py",
+   "scripts/koubo.py",
+   "scripts/qa.py",
+   "scripts/storyboard_lint.py",
+   "scripts/subzone_gate.py",
+   "scripts/voice_review.py",
+   "scripts/engine/audit_clip.py",
+   "scripts/engine/clip.html",
+   "scripts/engine/clip.js",
+   "scripts/engine/clip_schema.json",
+   "scripts/engine/clips",
+   "scripts/engine/compare.py",
+   "scripts/engine/demos",
+   "scripts/engine/engine.js",
+   "scripts/engine/eras.js",
+   "scripts/engine/eras_gallery.js",
+   "scripts/engine/eras_style_studies.js",
+   "scripts/engine/examples",
+   "scripts/engine/index.html",
+   "scripts/engine/reference_films",
+   "scripts/engine/render.py",
+   "scripts/engine/scenes",
+   "scripts/engine/spec_assets.py",
+   "scripts/engine/transitions.js",
+   "scripts/engine/时代作者规范.md",
+   "scripts/engine/lib/THREE_LICENSE.txt",
+   "scripts/engine/lib/camera.js",
+   "scripts/engine/lib/chart.js",
+   "scripts/engine/lib/collage.js",
+   "scripts/engine/lib/diagram.js",
+   "scripts/engine/lib/finish.js",
+   "scripts/engine/lib/fonts",
+   "scripts/engine/lib/fonts.js",
+   "scripts/engine/lib/media.js",
+   "scripts/engine/lib/motion.js",
+   "scripts/engine/lib/palettes.js",
+   "scripts/engine/lib/rig.js",
+   "scripts/engine/lib/rig_huashu.js",
+   "scripts/engine/lib/three.min.js",
+   "scripts/engine/lib/toon.js",
+   "scripts/engine/lib/typo.js",
+   "scripts/engine/lib/ui.js",
+   "schemas",
+   "defaults",
+   "assets",
+   "README.md",
+   "release-manifest.json",
+   "references/about-author.md",
+   "references/capabilities.md",
+   "references/compatibility.md",
+   "references/images.md",
+   "references/voice-model-review.md",
+   "references/口播API.md",
+   "references/13-口播与语音复刻.md",
+   "references/12-口播整片与经验回流.md",
+   "references/06-口播驱动的艺术短片.md",
+   "references/08-风格作者规范.md",
+   "references/01-拆解.md",
+   "references/10-角色.md",
+   "references/11-长卷穿越片.md",
+   "references/09-视频动画语法.md",
+   "references/16-风格演示95分协议.md",
+   "references/动画语法",
+   "references/风格配方/_重做进度.md",
+   "references/风格配方/_音轨_艺术史速通.md"
   ],
   "hue": [
    "docs/2026-04-17-cross-platform-codex.md",
@@ -173,21 +526,75 @@
    "references/skill-lifecycle.md",
    "scripts"
   ],
+  "ibelick-skills": [
+   "ui-skills-root",
+   "session-reels",
+   "find-references",
+   "refine-taste",
+   "filming-software",
+   "component-canvas",
+   "create-canvas",
+   "create-design-md",
+   "extract-taste",
+   "improve-ui/agents"
+  ],
   "icon-design": [
    "scripts/test_icon_tool.py"
+  ],
+  "ig-native-carousel": [
+   "SKILL.md",
+   "scripts",
+   "examples",
+   "fonts",
+   "references/instagram-2026.md",
+   "references/woopsocial.md"
   ],
   "impeccable": [
    "reference/doctor.md",
    "reference/hooks.md"
   ],
+  "ios-design-md": [
+   "design-md/*/*/DESIGN-*.md",
+   "design-md/*/*/README.md",
+   "README.md"
+  ],
   "jakub-skills": [
    "interface-review"
+  ],
+  "kami": [
+   "scripts",
+   "assets/templates/marp",
+   "assets/templates/slides.py",
+   "assets/templates/slides-en.py",
+   "references/production.md",
+   "references/brand-profile.md",
+   "references/brand.example.md",
+   "references/mermaid*",
+   "references/checks_thresholds.json",
+   "references/schemas"
+  ],
+  "krillion-pixel": [
+   "core"
   ],
   "kubai-icons": [
    "styles/line/build.mjs",
    "styles/line/catalog-md.mjs",
    "styles/line/check.mjs",
    "styles/line/passed.mjs"
+  ],
+  "last-mile": [
+   "scripts",
+   "agents",
+   "references/agents.md",
+   "references/launch.md",
+   "references/sources.md",
+   "references/words-video.md",
+   "references/store.md"
+  ],
+  "line-art-animation": [
+   "references/matching.md",
+   "references/video.md",
+   "skills/line-art-animation/agents"
   ],
   "logo-design": [
    "assets/library/classifications.json",
@@ -201,6 +608,17 @@
   ],
   "lottie-motion": [
    "reference/export-and-render.md"
+  ],
+  "mg-styles": [
+   "assets",
+   "demos",
+   "harness",
+   "lib",
+   "site",
+   "index.html",
+   "package.json",
+   "requirements.txt",
+   "README.md"
   ],
   "minimax-frontend": [
    "references/env-setup.md",
@@ -216,6 +634,11 @@
    "scripts/minimax_tts.py",
    "scripts/minimax_video.py"
   ],
+  "minimax-pdf": [
+   "README.md",
+   "SKILL.md",
+   "scripts"
+  ],
   "mondo-poster": [
    "README.md",
    "requirements.txt",
@@ -225,9 +648,53 @@
   "motion-video-kit": [
    "scripts/offline-mix.py"
   ],
+  "motionmaxxing": [
+   "README.md",
+   "docs",
+   "examples",
+   "scripts",
+   "studies",
+   "runtime/hero3d",
+   "runtime/vendor",
+   "runtime/fonts",
+   "runtime/fonts.css",
+   "references/tools.md",
+   "references/sound-sync.md"
+  ],
+  "nerv-ui": [
+   "README.md",
+   "demo.html",
+   "SKILL.md",
+   "nerv-ui.css",
+   "components"
+  ],
+  "og-launch-cards": [
+   "SKILL.md",
+   "README.md",
+   "scripts",
+   "assets"
+  ],
+  "og-social-cards": [
+   "*/SKILL.md",
+   "*/templates",
+   "og-image-generator/references/content-strategy.md",
+   "og-image-generator/references/default-delivery.md",
+   "og-image-generator/references/font-loading.md",
+   "og-image-generator/references/pipeline-guide.md",
+   "og-image-generator/references/satori-constraints.md",
+   "og-image-generator/references/style-prompts.md",
+   "og-image-generator/references/style-system-v3.md"
+  ],
   "oil-ui": [
    "scripts/check_update.py",
    "scripts/oiloil-image.mjs"
+  ],
+  "open-3d": [
+   "threejs-scene/agents",
+   "exploded-view/agents",
+   "render-reel/agents",
+   "render-reel/scripts",
+   "render-reel/references/reading-a-reference.md"
   ],
   "openmotion": [
    "openmotion",
@@ -240,11 +707,86 @@
    "openmotion-production/references/production.md",
    "openmotion-production/references/templates.md"
   ],
+  "papercraft": [
+   "scripts",
+   "assets/gallery",
+   "references/image-gen.md",
+   "references/media-generation.md",
+   "references/engines.md",
+   "references/gallery.md"
+  ],
+  "pdf-design": [
+   "SKILL.md"
+  ],
+  "pixel-scroll-world": [
+   "SKILL.md",
+   "scripts",
+   "assets/starter/scripts",
+   "assets/starter/package.json",
+   "assets/starter/public",
+   "assets/starter/src/main.js",
+   "references/verify-and-ship.md",
+   "references/showreel.md"
+  ],
   "pixel2motion": [
    "README.md",
    "docs/google362cc0ff683da909.html",
    "docs/index.html",
    "scripts/export_claude_videos.mjs"
+  ],
+  "pixelcore": [
+   "scripts/harness.mjs",
+   "scripts/look.mjs",
+   "scripts/node-run.mjs",
+   "scripts/record.mjs",
+   "scripts/refkit.mjs",
+   "scripts/rigid.mjs",
+   "scripts/round.mjs",
+   "scripts/selftest.mjs",
+   "scripts/serve.mjs",
+   "scripts/shot.mjs",
+   "scripts/lib/busy.mjs",
+   "scripts/lib/cam.mjs",
+   "scripts/lib/change.mjs",
+   "scripts/lib/coverage.mjs",
+   "scripts/lib/frame.mjs",
+   "scripts/lib/grid.mjs",
+   "scripts/lib/image.mjs",
+   "scripts/lib/kind.mjs",
+   "scripts/lib/measure.mjs",
+   "scripts/lib/plan.mjs",
+   "scripts/lib/png.mjs",
+   "scripts/lib/px.mjs",
+   "scripts/lib/quant.mjs",
+   "scripts/lib/region.mjs",
+   "references/checks.md",
+   "references/gallery.md",
+   "references/process.md",
+   "references/references.md",
+   "references/sound.md"
+  ],
+  "pixelfx": [
+   "SKILL.md"
+  ],
+  "plain-docs": [
+   "agents",
+   "scripts",
+   "SKILL.md",
+   "references/verification.md",
+   "references/sources.md",
+   "references/fonts.md"
+  ],
+  "plotter": [
+   "scripts/build-standard.py",
+   "scripts/export-svg.py",
+   "assets/examples/registration.mjs",
+   "assets/examples/render-registration.mjs",
+   "assets/fonts",
+   "agents",
+   "README.md",
+   "references/drawings",
+   "references/verification-prompt.md",
+   "references/standards-background.md"
   ],
   "qiaomu-design": [
    "references/evolution-protocol.md",
@@ -261,6 +803,15 @@
    "ship",
    "sketchbook"
   ],
+  "readme-design": [
+   "agents",
+   "scripts",
+   "SKILL.md",
+   "references/showcase-contribution.md",
+   "references/svg-production.md",
+   "references/hybrid-svg-production.md",
+   "references/motion-production.md"
+  ],
   "remotion": [
    "remotion-best-practices/remotion-elements",
    "remotion-best-practices/remotion-license",
@@ -273,8 +824,81 @@
   "scroll-craft": [
    "scripts/kie.mjs"
   ],
+  "scroll-report": [
+   "SKILL.md",
+   "scripts",
+   "assets/charts.py",
+   "assets/example*.html",
+   "references/gotchas.md"
+  ],
+  "scrolltide-shaders": [
+   "SKILL.md",
+   "scripts",
+   "checks.md",
+   "patterns/capture.md"
+  ],
   "senlin-taste": [
    "references/export-formats.md"
+  ],
+  "shader-art": [
+   "agents",
+   "scripts",
+   "viewer",
+   "multipass",
+   "showcases",
+   "references/example-selection.md",
+   "references/research-studies.md"
+  ],
+  "slide-wright": [
+   ".claude-plugin",
+   "scripts",
+   "references/deploy.md",
+   "references/export-pptx.md",
+   "references/export-pdf.md"
+  ],
+  "social-cards": [
+   "AGENT.md",
+   "HANDOFF.md",
+   "PRODUCT.md",
+   "README.md",
+   "agents",
+   "scripts",
+   "validate-social-deck.mjs",
+   "package.json",
+   "references/live-photo-production.md",
+   "references/map-component.md",
+   "references/production-workflow.md"
+  ],
+  "spotkit": [
+   "site",
+   "examples",
+   "build.py",
+   "flatten.py",
+   "icons.py",
+   "AGENTS.md",
+   "README.md",
+   "vercel.json",
+   "references/image-prompt.md"
+  ],
+  "sprite-stacking": [
+   "SKILL.md",
+   "scripts/*.py",
+   "scripts/*.html"
+  ],
+  "stageshow": [
+   "scripts",
+   "playground",
+   "teaching",
+   "assets",
+   "package.json",
+   "README.md",
+   "kit/brands",
+   "examples/brand-marks",
+   "examples/wikipedia",
+   "references/rehearse.md",
+   "references/brands.md",
+   "references/verify.md",
+   "references/teaching.md"
   ],
   "styleseed": [
    "workflows/ss-reference/scripts/measure-reference.mjs",
@@ -297,6 +921,52 @@
   "tastemaker": [
    "scripts/install_cursor.py"
   ],
+  "threejs-aaa": [
+   "threejs-aaa-graphics-builder/agents",
+   "threejs-aaa-vfx-builder/agents"
+  ],
+  "threejs-cinematic": [
+   "references/ai-reference-loop.md",
+   "references/offline-render.md",
+   "references/page-ui-delivery.md",
+   "references/trailer-music-sound.md",
+   "references/testing.md"
+  ],
+  "tufte-data-viz": [
+   "rules/maps.md",
+   "rules/chartjs.md",
+   "rules/echarts.md",
+   "rules/matplotlib.md",
+   "rules/plotly.md",
+   "rules/recharts.md",
+   "rules/typography-and-color.md"
+  ],
+  "tui-craft": [
+   "assets",
+   "scripts",
+   "references/frameworks",
+   "references/prompts",
+   "references/schemas",
+   "references/templates",
+   "references/mockkit*.md",
+   "references/lifecycle.md",
+   "references/tools.md",
+   "references/terminal-*.md",
+   "references/audit-checklist.md",
+   "references/audit-protocol.md",
+   "references/cli-contract.md",
+   "references/glyph-data.md",
+   "references/vocabulary.md"
+  ],
+  "tui-design": [
+   "agents",
+   "references/ecosystem-*.md",
+   "references/terminal-protocols.md",
+   "references/cli-basics.md"
+  ],
+  "tui-looks": [
+   "format-spec.md"
+  ],
   "typeui-looks": [
    "index.json"
   ],
@@ -307,8 +977,25 @@
    "ui-craft/references/spec.md",
    "ui-craft/references/stack.md"
   ],
+  "ui-taste": [
+   "library",
+   "scripts"
+  ],
   "unslop-anything": [
    "scripts/hook.js"
+  ],
+  "victor-design": [
+   "scripts",
+   "agents",
+   "README.md",
+   "assets/figma-plugins",
+   "assets/project-system",
+   "references/migration-ledger.md",
+   "references/operations/figma-fidelity.md",
+   "references/operations/delivery-implementations.md",
+   "references/workflow/evidence-ledger.md",
+   "references/workflow/project-governance.md",
+   "references/optional/project-memory.md"
   ],
   "video-shotcraft": [
    "references/jianying-export.md",
@@ -349,6 +1036,17 @@
    "video/media.mjs",
    "video/render.mjs"
   ],
+  "world-taste": [
+   "scripts",
+   "assets/gallery",
+   "templates/valley/package.json",
+   "templates/valley/vite.config.js",
+   "templates/valley/refs-plan.json",
+   "templates/valley/README.md",
+   "references/gallery.md",
+   "references/check.md",
+   "references/ship.md"
+  ],
   "xias": [
    "critique",
    "gate",
@@ -357,5 +1055,50 @@
    "scaffold-project",
    "ship"
   ]
+ },
+ "excerpts": {
+  "email-design/design.md": {
+   "source_sha256": "2725d15dd6fe135b8ddeada890a31f107ead93d99d9b0349ecd86a51ba42d083",
+   "lines": [
+    [
+     99,
+     165
+    ]
+   ]
+  },
+  "chart-animation/bar-chart-race.md": {
+   "source_sha256": "e04d4f682f7c9a31f2b19c370a52aeaffce7083f47ad8d7f73a2adb060cc96a6",
+   "lines": [
+    [
+     1,
+     26
+    ],
+    [
+     145,
+     177
+    ],
+    [
+     179,
+     189
+    ]
+   ]
+  },
+  "chart-animation/sequenced-infographic.md": {
+   "source_sha256": "557818b9cdc54ded36a0d29a5c9befda2dd834728526a453010675e87533e7b1",
+   "lines": [
+    [
+     5,
+     13
+    ],
+    [
+     188,
+     203
+    ],
+    [
+     228,
+     281
+    ]
+   ]
+  }
  }
 }

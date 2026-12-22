@@ -1,7 +1,7 @@
 {
   "name": "taste-test",
   "version": "1.0.0",
-  "description": "One design brief, a dozen AI design skills, side by side. Routes a brief to about 12 of 90 reviewed design skills (frontend-design, Impeccable, Taste Skill, Hallmark, and more), runs each in its own subagent, and shows the results in a gallery with a blind mode.",
+  "description": "One design brief, a dozen AI design skills, side by side. Routes a brief to about 12 of 165 curated design skills (frontend-design, Impeccable, Taste Skill, Hallmark, and more), runs each in its own subagent, and shows the results in a gallery with a blind mode.",
   "author": {
     "name": "Dylan Tarre",
     "url": "https://github.com/dylantarre"
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Taste Test",
     "shortDescription": "Compare AI design skills blind",
-    "longDescription": "Taste Test sends one design brief to about 12 of 90 reviewed design skills picked for the job, and runs each one in its own subagent. Your agent also designs one to three pages with no skill as a control. The results land in a gallery with desktop and phone previews, designer notes, and a blind mode that hides every name until you pick. Skills download from pinned upstream commits and are checked against SHA-256 hashes, and nothing downloaded is executed.",
+    "longDescription": "Taste Test sends one design brief to about 12 of 165 curated design skills picked for the job, and runs each one in its own subagent. Your agent also designs one to three pages with no skill as a control. The results land in a gallery with desktop and phone previews, designer notes, and a blind mode that hides every name until you pick. Skills download from pinned upstream commits and are checked against SHA-256 hashes, and nothing downloaded is executed.",
     "developerName": "Dylan Tarre",
     "category": "Creativity",
     "capabilities": [

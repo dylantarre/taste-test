@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download the design skills Taste Test routes between: pinned, verified, and never executed.
 
-  python3 -I fetch.py                  install or update every skill (about 85 MB, 5,700 files)
+  python3 -I fetch.py                  install or update every skill (about 124 MB, 8,300 files)
   python3 -I fetch.py impeccable hue   only these skills
   python3 -I fetch.py --check          verify what is installed; download nothing
 
@@ -24,6 +24,9 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))  # python -I excludes the script directory
+from reviewed_text import excerpt, strip_frontmatter  # noqa: E402
+
 LOCK = HERE / "skills.lock.json"
 STRIP_KEYS = ["hooks", "allowed-tools", "allowed_tools"]
 GIT = ["git", "-c", "core.symlinks=false", "-c", "core.autocrlf=false", "-c", "core.hooksPath=/dev/null",
@@ -34,25 +37,6 @@ ENV = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_LFS_SKIP_SMUDGE="1", GIT_CON
 
 def home():
     return Path(os.environ.get("TASTE_TEST_HOME") or Path.home() / ".taste-test").expanduser()
-
-
-def strip_frontmatter(text, keys):
-    """Remove hook and tool-permission keys from a SKILL.md header, the only change made to upstream files."""
-    lines = text.split("\n")
-    if not lines or lines[0].strip() != "---" or "---" not in lines[1:]:
-        return text
-    end = lines.index("---", 1)
-    out, skip = [], False
-    for i, line in enumerate(lines):
-        if 0 < i < end:
-            if re.match(rf"^({'|'.join(map(re.escape, keys))})\s*:", line):
-                skip = True
-                continue
-            if skip and (line.startswith((" ", "\t", "-")) or not line.strip()):
-                continue
-            skip = False
-        out.append(line)
-    return "\n".join(out)
 
 
 def safe_dest(dest):
@@ -178,6 +162,12 @@ def main():
                 if data is None:
                     problems.append(f"{f['path']} not downloaded")
                     continue
+                if "excerpt" in f:
+                    try:
+                        data = excerpt(data, f["excerpt"])
+                    except ValueError as err:
+                        problems.append(f"{f['dest']}: {err}")
+                        continue
                 if f.get("strip"):
                     data = strip_frontmatter(data.decode("utf-8", "replace"), STRIP_KEYS).encode()
                 if hashlib.sha256(data).hexdigest() != f["sha256"]:

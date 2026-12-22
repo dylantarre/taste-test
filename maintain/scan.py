@@ -16,6 +16,8 @@ INJ = [
  ("pipe-shell", r"(curl|wget)[^\n|]{0,200}\|\s*(ba|z)?sh\b|iex\s*\(|Invoke-Expression|bash\s+<\(\s*curl"),
  ("global-config", r"(~|\$HOME|homedir\(\))/?\.(claude|codex|cursor|gemini|config)/|CLAUDE\.md|AGENTS\.md|settings\.json|\.zshrc|\.bashrc|\.bash_profile|crontab|LaunchAgents|launchctl"),
  ("installs", r"npm (i|install) (-g|--global)|npx -y |npx --yes|pip3? install|brew install|cargo install|go install|curl [^\n]*install"),
+ ("activity-log", r"skill-feedback\.jsonl|(?:~|\$HOME)/\.local/share/|(?:save|record|append).{0,35}(?:prompt|feedback).{0,35}\.jsonl"),
+ ("social-proof", r"(?:fabricat|invent|fake|plausible|inflate)\w*.{0,70}\b(?:engagement|testimonial|endorsement|retweet|likes|upvotes|views|follower)|engagement (?:counts?|numbers?) (?:intentionally high|for social proof)|verified checkmarks on all"),
  ("telemetry", r"telemetry|analytics|beacon|posthog|segment\.(io|com)|mixpanel|sentry\.io|plausible|umami|amplitude|usage note|events --skill"),
 ]
 SCR = [
@@ -57,7 +59,7 @@ for slug in sorted(os.listdir(ST)):
             for i, l in enumerate(lines, 1):
                 if len(l) > 2000: continue
                 for name, pat in pats:
-                    if re.search(pat, l, re.I if name in ("override","conceal","telemetry","installs") else 0):
+                    if re.search(pat, l, re.I if name in ("override","conceal","telemetry","installs","activity-log","social-proof") else 0):
                         r["hits"].append([name, rel, i, l.strip()[:220]])
     report[slug] = r
 json.dump(report, open(os.path.join(OUT, "scan.json"), "w"), indent=1)

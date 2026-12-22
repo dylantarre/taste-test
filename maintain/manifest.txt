@@ -93,3 +93,80 @@ kubai-icons|job|kubai087/kubai-icons|SKILL.md PROMPT.md styles LICENSE LICENSING
 pixel2motion|job|nolangz/pixel2motion|.|
 mondo-poster|job|joeseesun/qiaomu-mondo-poster-design|.|
 gsap|job|greensock/gsap-skills|skills/ LICENSE|
+# Added in the second sweep, 2026-12-21.
+tactile-design|gem|kosta4a/tactile-design|skills/tactile-design/ LICENSE|
+stageshow|popular|benjitaylor/skills|stageshow/|
+diorama|gem|educlopez/diorama|skills/diorama skills/diorama-pixel LICENSE|
+papercraft|popular|xikhar/papercraft|skills/papercraft/ LICENSE|
+pixelcore|popular|xikhar/pixelcore|skills/pixelcore/ LICENSE|
+world-taste|gem|StarKnightt/world-taste|skills/world-taste/ LICENSE|
+anatomy|popular|wheresryan22/anatomy|.|
+plotter|gem|pasqualevitiello/plotter|skills/plotter/ LICENSE|
+motionmaxxing|popular|Tejashmakwana/motionmaxxing|.|
+anidoodle|popular|alexgreensh/anidoodle|skills/anidoodle/ LICENSE NOTICE|
+epic-infographics|gem|OrRon/EpicInfographics|skills/epic-infographics/ LICENSE|
+brand-identity|gem|fatihaydost/brand-identity-skill|skills/brand-identity/ LICENSE|
+social-cards|popular|op7418/guizang-social-card-skill|.|
+evident-charts|gem|rhiever/evident-charts|skills/evident-charts/ LICENSE|
+immersive-section|gem|DanteboIz420/immersive-section-skill|skills/immersive-section/ LICENSE|
+open-3d|gem|Moh4696/open-3d-skills|skills/threejs-scene skills/exploded-view skills/render-reel LICENSE|
+gradientdeck|gem|VenoM9078/gradientdeck-skill|skills/gradientdeck/ LICENSE|
+antialgorithm|popular|mankidev/antialgorithm|.|
+ui-taste|gem|rob1-alt/ui-taste|skills/ui-taste/ LICENSE|
+victor-design|gem|victorzhang016-code/victor-design|.|
+ios-design-md|gem|Meliwat/awesome-ios-design-md|README.md design-md LICENSE|
+nerv-ui|gem|TheGreatGildo/nerv-ui|.|
+design-diversity|gem|epoko77-ai/design-diversity|skills/design-pick/ LICENSE|
+tui-design|gem|gfargo/tui-design-skill|plugins/tui-design/skills/tui-design/ LICENSE|
+animal-island|popular|guokaigdg/animal-island-ui|skills/animal-island-ui-style/ docs/design-system LICENSE|
+design-md-jp|popular|kzhrknt/awesome-design-md-jp|README.md design-md LICENSE|
+better-design|gem|moddingflow/better-design|skills/better-design/ LICENSE|
+finesse|popular|mouse-lin/finesse-skill|skills/finesse-ui/ LICENSE|
+ibelick-skills|popular|ibelick/skills|skills/ LICENSE|
+last-mile|gem|AnimaEcho/last-mile|skills/last-mile/ LICENSE|
+gridlines|gem|pritamux/gridlines|skills/gridlines/ LICENSE|
+collateral-design|gem|zstvns/design-skills|skills/collateral-design skills/art-direction skills/creative-direction skills/mockup-design LICENSE|
+line-art-animation|popular|JDhruv14/line-art-animation|skills lib references LICENSE|
+mg-styles|popular|Vincentwei1021/mg-styles-15|.|
+huashu-art-motion|popular|alchaincyf/huashu-art-motion|.|
+animate|popular|cth9191/animate|plugins/animate/skills/animate/ LICENSE|
+slide-wright|gem|arifszn/slide-wright|slide-wright/ LICENSE|
+hire-your-mck|popular|brianlee0113/hire-your-mck|plugin/skills/hire-your-mck/ LICENSE|
+kami|popular|tw93/Kami|skills/kami/ LICENSE|
+spotkit|gem|Devesh-Shirsath/spotkit|.|
+draw-icons|gem|ronykax/skills|skills/draw-icons/ LICENSE|
+tui-craft|gem|diegomarino/tui-design|skills/tui-design/ LICENSE|
+tui-looks|gem|cola-runner/awesome-tui-design|README.md designs docs/format-spec.md LICENSE|
+mono-tui|gem|coreyt/monospace-design-tui|monospace-tui-design-standard.md monospace-tui-rendering-reference.md monospace-tui-pattern-library.md LICENSE|
+cli-design|gem|tleguede-works/cli-design|skills/cli-design/ LICENSE|
+cli-style|gem|spf13/cli-style|cli-style/ LICENSE|
+ascii-video|popular|NousResearch/hermes-agent|skills/creative/ascii-video/ LICENSE|
+scrolltide-shaders|gem|scrolltide/shaders-skill|skills/scrolltide-shaders/ LICENSE|
+pixel3d|gem|fanhhh1103/pixel3d-skill|skills/pixel3d/ LICENSE|
+threejs-cinematic|gem|michaelheina/threejs-cinematic-skill-for-agents|skills/threejs-cinematic-scenes/ LICENSE|
+threejs-aaa|popular|majidmanzarpour/threejs-game-skills|skills/threejs-aaa-graphics-builder skills/threejs-aaa-vfx-builder LICENSE|
+shader-art|popular|gokayfem/shader-skills|skills/shader-art-coding/ LICENSE|
+karthik-dataviz|gem|skthewimp/karthik-data-visualization-skill|karthik-data-visualization/claude/SKILL.md=>SKILL.md dataviz-selector/claude/SKILL.md=>dataviz-selector.md chart-annotations/claude/SKILL.md=>chart-annotations.md dataviz-color/claude/SKILL.md=>dataviz-color.md LICENSE|
+tufte-data-viz|gem|caylent/tufte-data-viz|SKILL.md rules LICENSE|
+despined-charts|gem|tvhahn/matplotlib-skill|skills/matplotlib/ LICENSE|
+plain-docs|gem|0x6Ason/plain-docs|skills/plain-docs/ LICENSE|
+pdf-design|gem|janus-tiu/pdf-design-skills|SKILL.md references assets LICENSE|
+scroll-report|gem|GregoryKogan/pdf-report-skill|skills/pdf-report/ LICENSE|
+minimax-pdf|popular|MiniMax-AI/skills|skills/minimax-pdf/ LICENSE|
+dimensional-drawing|popular|enesozturk/dimensional-drawing|skills/dimensional-drawing/ LICENSE|
+readme-design|popular|oil-oil/beautify-github-readme|skills/beautify-github-readme/ LICENSE|
+pixel-scroll-world|gem|Shrinidhi-KJ/pixel-scroll-world|skills/pixel-scroll-world/ LICENSE|
+sprite-stacking|popular|danielwh2/ply2d|skills/sprite-stacking/ LICENSE|
+pixelfx|popular|patch-gg/pixelfx|skills/pixelfx/ docs/AUTHORING.md LICENSE NOTICE.md|
+glimmercell|gem|hlemrawash27-gif/Glimmercell|skills/glimmercell-pixel-art/ LICENSE|
+claude-pxl|gem|crsolver/claude-pxl|SKILL.md lighting.md reference.md LICENSE|
+krillion-pixel|gem|aryaveerj-debug/krillion-pixel-art-skill|skills/krillion-pixel/ LICENSE|
+editorial-infographics|gem|aosoficial/agent-infographic-skill|SKILL.md references templates LICENSE|
+og-launch-cards|gem|abdiraimov-otabek/claude-code-og-image-skill|skills/og-images/|
+og-social-cards|gem|kostja94/social-cards-skills|og-image-generator twitter-card-image-generator LICENSE|
+ig-native-carousel|gem|social-media-skills/instagram-carousel-skill|skills/instagram-carousel-skill/ LICENSE|
+# Additional terminal, chart, mobile and email design references.
+terminal-layout|gem|tachyon-beep/skillpacks|plugins/lyra-tui-designer/skills/using-tui-designer/layout-and-responsive-composition.md plugins/lyra-tui-designer/skills/using-tui-designer/information-density-and-progressive-disclosure.md plugins/lyra-tui-designer/skills/using-tui-designer/color-theming-and-monospace-canvas.md LICENSE LICENSE_ADDENDUM.md|
+chart-animation|gem|iart-ai/data-animation-skills|skills/chart-animation/references/bar-chart-race.md skills/animated-infographic/references/sequenced-infographic.md LICENSE|
+email-design|gem|CosmoBlk/email-design|SKILL.md=>design.md LICENSE|
+mobile-taste|gem|draftbit/mobile-taste-skill|skills/_shared/references/navigation.md skills/_shared/references/tells.md skills/_shared/blocks LICENSE|

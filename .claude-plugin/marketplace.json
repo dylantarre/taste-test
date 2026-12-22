@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "taste-test",
-      "description": "Routes a design brief to about 12 of 90 reviewed design skills, runs each in its own subagent on the newest Claude, GPT, or Gemini model, and builds a gallery with a blind mode for picking a direction.",
+      "description": "Routes a design brief to about 12 of 165 curated design skills, runs each in its own subagent on the newest Claude, GPT, or Gemini model, and builds a gallery with a blind mode for picking a direction.",
       "version": "1.0.0",
       "author": {
         "name": "Dylan Tarre",

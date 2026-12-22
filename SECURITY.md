@@ -5,8 +5,9 @@ Taste Test downloads third-party design skills and hands their instructions to A
 ## What protects you
 
 - `fetch.py` installs only files listed in `skills/taste-test/skills.lock.json`, from the pinned upstream commit, and checks each one against its SHA-256. A mismatch installs nothing for that skill.
-- Nothing downloaded is executed. Git runs with hooks, symlinks, LFS filters, and local-file transport disabled.
-- Reviewed risky files (telemetry, installers, self-updaters, global-config writers, paid-API callers) are never downloaded, and `hooks:` and `allowed-tools:` keys are stripped from SKILL.md headers.
+- The installer never executes downloaded code. Git runs with hooks, symlinks, LFS filters, and local-file transport disabled.
+- Reviewed risky files (telemetry, installers, self-updaters, global-config writers, paid-API callers) are excluded from the install, and `hooks:` and `allowed-tools:` keys are stripped from SKILL.md headers.
+- Reviewed excerpts require both the full upstream source and the selected lines to match their pinned digests.
 - Skills are installed to `~/.taste-test`, outside agent skill folders, so none of them registers as a skill or hook on its own.
 - Subagents run each skill under fixed rules: no installs, telemetry, sign-ins, paid APIs, credential reads, global config edits, or writes outside the run folder.
 

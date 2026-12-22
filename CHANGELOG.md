@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 165 curated design skills across 160 repositories, up from 90. The 75 additions include seven terminal specialists and the first email specialist.
+- Seven new job tags cover terminal apps, social posts, illustrations, 3D scenes, charts, documents and pixel art. Terminal briefs stay with terminal specialists.
+- Plain lists respect the selected job and sort order. Small comparisons respect the requested size.
+- Selected text excerpts verify both the full source and the installed bytes.
+
 - A Codex plugin manifest (`.codex-plugin/plugin.json`) and icons, so Codex plugin directories can list Taste Test.
 - GitHub Actions are pinned to commit SHAs.
 

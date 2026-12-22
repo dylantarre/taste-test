@@ -1,6 +1,6 @@
 ---
 name: taste-test
-description: Compare design directions side by side before building one. Routes a design brief to about 12 of 90 reviewed design skills (Anthropic's frontend-design, Impeccable, Taste Skill, Hallmark, unslop, and more, plus wildcards), runs one design per skill in parallel subagents on the newest Claude, GPT, or Gemini model, adds independent designs, and builds a gallery with a blind mode for picking a winner. Use for new UI, landing pages, websites, dashboards, app screens, components, slides, diagrams, logos, icons, posters, and motion or video concepts when no design system governs the work, when the user asks for design options or an exploration, or when they name a design skill to try.
+description: Compare design directions side by side before building one. Routes a design brief to about 12 of 165 curated design skills (Anthropic's frontend-design, Impeccable, Taste Skill, Hallmark, unslop, and more, plus wildcards), runs one design per skill in parallel subagents on the newest Claude, GPT, or Gemini model, adds independent designs, and builds a gallery with a blind mode for picking a winner. Use for new UI, landing pages, websites, dashboards, app screens, components, slides, diagrams, logos, icons, posters, terminal apps, email, charts, documents, social posts, illustrations, pixel art, 3D scenes and motion or video concepts when no design system governs the work, when the user asks for design options or an exploration, or when they name a design skill to try.
 ---
 
 # Taste Test
@@ -9,17 +9,17 @@ For new work without a design system, route the brief to a set of design skills,
 
 ## The collection
 
-`catalog.json` describes 90 third-party design skills: popular ones (1,000+ GitHub stars), gems (under 1,000 stars that review rated 4 or 5 out of 5), and job specialists for slides, diagrams, logos, icons, posters, motion, and video. Each record has stars, installs, jobs, a review score out of 5, entry files, run instructions (`how`), the scripts it may run, the model family it was written for, and a safety note from reading its files.
+`catalog.json` describes 165 curated third-party design skills: popular ones (1,000+ GitHub stars), gems (smaller projects generally rated 4 or 5 out of 5), and job specialists for slides, diagrams, logos, icons, posters, motion, and video. Each record has stars, installs, jobs, a review score out of 5, entry files, run instructions (`how`), the scripts it may run, the model family it was written for, and a safety note from reading its files.
 
 The skills' files are not in this repository. `fetch.py` downloads them from each upstream repository at a pinned commit and checks every file against the SHA-256 in `skills.lock.json`, so the user gets exactly the reviewed files. It never runs anything it downloads.
 
 From this skill's directory:
 
-- `python3 -I fetch.py` installs all 90 skills into `~/.taste-test/skills` (about 85 MB, under a minute; set `TASTE_TEST_HOME` to move it). Name slugs to fetch only some: `python3 -I fetch.py impeccable hallmark`. `--check` re-verifies what is installed. It needs `git` and Python 3.9 or newer.
+- `python3 -I fetch.py` installs all 165 skills into `~/.taste-test/skills` (about 124 MB; set `TASTE_TEST_HOME` to move it). Name slugs to fetch only some: `python3 -I fetch.py impeccable hallmark`. `--check` re-verifies what is installed. It needs `git` and Python 3.9 or newer.
 - `python3 compare.py list` ranks the collection, most popular first (`--job slides`, `--sort quality|new|stars|installs`, `--installed`, `--plain`).
 - `python3 compare.py show <slug> [<slug>...]` prints a skill's folder, entry files, run instructions, allowed scripts, license, and safety note. Use it in every subagent prompt.
 
-If no skills are installed, run `fetch.py` first; it is the only setup step.
+Run `fetch.py` on first use and after a catalog update to install any missing or changed skills. Respect an intentionally limited installation.
 
 ## Workflow
 
@@ -42,6 +42,8 @@ With `OPENROUTER_API_KEY` set, the `--ask` sentence goes to Jev (`typesafe/jev-1
 The router picks about 12 skills: about half best fits by job match, review score, and popularity, then skills created in the last 120 days, gems, and one to three wildcards from a neighbouring job (a film skill on a landing page), more when the brief is bold. It never picks two skills that overlap (same author or derived work). Niche jobs such as logos get fewer picks, because fewer skills fit. Each pick gets a model family: the one the skill was written for, else the agent's own, plus one swap to another family for a different result.
 
 Options: `--size N`, `--wild N`, `--swaps N`, `--job <job>` (repeatable; skips classification), `--add <slug>`, `--exclude <slug>`, `--home claude|gpt|gemini` (the family running the comparison; use `gpt` in Codex), `--models single` (only the home family), `--seed N` (repeat a routing), `--no-jev`. Show the user the picks, the token estimate the router prints, and how many independent designs you will add, then continue without waiting.
+
+Direct job filters include `tui` (terminal apps), `illustration`, `3d`, `social`, `chart`, `document`, `pixel` and `email`. For a terminal brief, route only the installed terminal specialists. Omit unrelated wildcards even when that means fewer picks. Agree on terminal dimensions in the shared brief, for example 80×24 and 120×40 cells. Render a monospace character grid in the standalone HTML page. Show keyboard controls, focus, resizing and the narrowest state. Use real text and fallbacks for color and glyphs.
 
 ### 3. Produce the designs
 
@@ -66,7 +68,7 @@ When the pages are ready, from this skill's directory:
 python3 compare.py build "<RUN_DIR>/out" --selection "<RUN_DIR>/selection.json" --title "<target>" --states "<shared states>" --originals <count>
 ```
 
-Add `--baseline` for an existing target. For a named run pass `--only <slug>` per skill instead of `--selection`, with zero originals unless asked. `--all` compares every installed skill (about 90 designs; only on request). `--blind` opens the gallery in blind mode, which hides which skill made each design until the user picks one; any gallery toggles it with the B key. The builder checks every expected page, reads each page's NOTE, and writes `out/index.html`. Optional screenshots at `out/thumbs/<slug>-desktop.png` and `<slug>-phone.png` replace the live previews in the grid.
+Add `--baseline` for an existing target. For a named run pass `--only <slug>` per skill instead of `--selection`, with zero originals unless asked. `--all` compares every installed skill (about 165 designs; only on request). `--blind` opens the gallery in blind mode, which hides which skill made each design until the user picks one; any gallery toggles it with the B key. The builder checks every expected page, reads each page's NOTE, and writes `out/index.html`. Optional screenshots at `out/thumbs/<slug>-desktop.png` and `<slug>-phone.png` replace the live previews in the grid.
 
 Serve the folder over local HTTP (`python3 -m http.server <port> --bind 127.0.0.1 --directory <RUN_DIR>/out`) and open it in the available browser or preview. Check that every frame loads and look at several designs at the brief's sizes. Present them together, grouping similar decisions and naming real differences, then let the user choose before implementing.
 

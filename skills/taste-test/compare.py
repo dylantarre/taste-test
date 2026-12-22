@@ -14,7 +14,8 @@ from datetime import date
 from pathlib import Path
 
 JOBS = ["landing", "website", "product", "dashboard", "mobile", "component", "slides", "diagram", "logo",
-        "icon", "brand", "video", "motion", "poster", "graphic", "email", "review", "fix"]
+        "icon", "brand", "video", "motion", "poster", "graphic", "email", "review", "fix",
+        "illustration", "3d", "social", "chart", "document", "pixel", "tui"]
 QUALITY_WEIGHT = {5: 1.0, 4: 0.85, 3: 0.6, 2: 0.3, 1: 0.1}
 MODEL_LABEL = {"claude": "Claude", "gpt": "GPT", "gemini": "Gemini"}
 SLOT_LABEL = {"fit": "Best fit", "modern": "Modern", "gem": "Gem", "wild": "Wildcard", "added": "Requested"}
@@ -38,9 +39,16 @@ ADJACENT = {
     "motion": {"video", "landing", "component", "poster"},
     "poster": {"logo", "brand", "graphic", "slides", "landing", "video"},
     "graphic": {"logo", "brand", "poster", "slides", "landing"},
-    "email": {"landing", "poster", "brand"},
+    "email": {"landing", "poster", "brand", "document"},
+    "illustration": {"graphic", "poster", "pixel", "3d", "icon"},
+    "3d": {"illustration", "motion", "pixel", "video"},
+    "social": {"poster", "graphic", "brand", "illustration"},
+    "chart": {"diagram", "dashboard", "document"},
+    "document": {"slides", "chart", "diagram", "graphic"},
+    "pixel": {"illustration", "3d", "icon", "motion"},
+    "tui": set(),  # A terminal design must work on a character grid, including wildcard picks.
 }
-# Jobs with no dedicated skills borrow the closest jobs' skills at a lower weight.
+# Supplement jobs with few specialists at a lower weight.
 STANDIN = {"email": {"landing": 0.7, "component": 0.6}}
 
 # Jev answers each question with a probability (noul) or a score: the index of the matching criterion, 0-4.
@@ -58,14 +66,21 @@ JEV_JOBS = {
     "brand": "a brand identity system (palette, type, voice, brand guidelines)",
     "video": "a video, animated explainer, product film, or motion-graphics piece",
     "motion": "UI animation, transitions, or micro-interactions as the main subject",
-    "poster": "a poster, flyer, social graphic, cover, thumbnail, or print piece",
+    "poster": "a poster, flyer, album cover, or printed graphic",
+    "illustration": "a drawing, illustration, editorial vignette, line art, or spot illustration",
+    "3d": "a 3D scene, WebGL render, spatial diorama, or shader artwork",
+    "social": "a social media post, carousel, Open Graph link preview, or platform thumbnail",
+    "chart": "a data visualization, chart, graph, plot, or series of quantitative figures",
+    "document": "a typeset document, PDF, report, white paper, README, or print layout",
+    "pixel": "pixel art, a game sprite, tileset, or pixel scene",
+    "tui": "a terminal user interface, command-line tool, or interactive text-mode app",
     "email": "an email or newsletter",
 }
 KEYWORDS = {
     "landing": r"landing|launch page|marketing page|home ?page|hero|waitlist|pricing page|sign-?up page",
     "website": r"website|\bsite\b|portfolio|\bblog\b|docs site|multi-page",
     "product": r"\bapp\b|saas|settings|editor|onboarding|\bforms?\b|checkout|\bflow\b|screen|\btool\b|workspace|inbox",
-    "dashboard": r"dashboard|admin|analytics|metrics|\bkpis?\b|report|\bcharts?\b|\btables?\b|monitor",
+    "dashboard": r"dashboard|admin|analytics|metrics|\bkpis?\b|\btables?\b|monitor",
     "mobile": r"mobile|\bios\b|android|iphone|phone app|watch ?os",
     "component": r"component|button|\bcard\b|modal|dropdown|nav ?bar|widget|toast|picker|tooltip",
     "slides": r"slides?|\bdeck\b|presentation|keynote|\bppt\b",
@@ -75,7 +90,18 @@ KEYWORDS = {
     "brand": r"\bbrand|identity|style ?guide|brand ?kit",
     "video": r"video|\bfilm\b|trailer|promo|\breel\b|motion graphics|animated explainer",
     "motion": r"animat|transition|micro-?interaction|\bmotion\b|hover effect|scroll effect",
-    "poster": r"poster|flyer|social (post|graphic)|instagram|\bcover\b|album art|thumbnail|\bprint\b|banner",
+    "poster": r"poster|flyer|\bcover\b|album art|\bprint\b|banner",
+    "illustration": r"\billustrat(?:e|ed|ion|ions|ive)\b|\bdrawings?\b|line[ -]?art|papercraft|\bsketch(?:es)?\b|\bdoodle",
+    "3d": r"\b3[ -]?d\b|three[ .-]?js|webgl|\bglsl\b|\bshaders?\b|\bdioramas?\b|three[- ]dimensional",
+    "social": (r"\bsocial[ -](?:media|post|graphic|card|preview|image|sharing)|\b(?:instagram|tiktok|xiaohongshu|linkedin|twitter)\b|"
+               r"\b(?:x|ig|facebook|bluesky)[ -](?:post|thread|carousel|card|banner|cover)|\b(?:og|open[ -]?graph)[ -]?(?:image|card|preview|cover)|"
+               r"\blink preview|\bthumbnails?\b|\bcarousel post"),
+    "chart": (r"\bcharts?\b|(?<!open )(?<!open-)\bgraphs?\b|\bplots?\b|\bscatter[ -]?plots?\b|data[ -]?vi[sz]|\bheat[ -]?maps?\b|"
+              r"\bhistograms?\b|\bsparklines?\b|\bslopegraphs?\b"),
+    "document": (r"\bpdfs?\b|\bdocuments?\b|\breports?\b|\bwhite[ -]?papers?\b|\breadme\b|"
+                 r"\btypeset|\bone[ -]?pager\b|\bprint[ -]layout|\bbooklet"),
+    "pixel": r"pixel[ -]?(?:art|ated|scene|artist|game|sprite)|\bsprites?\b|\btile[ -]?sets?\b|\b(?:8|16)[ -]?bit\b",
+    "tui": r"\b(?:tuis?|clis?|terminals?|ncurses|ratatui|bubbletea|command[ -]?line|text[ -]?mode|shell prompt|repl|lazygit|btop|htop|fzf)\b",
     "email": r"e-?mail|newsletter",
 }
 EXISTING = r"redesign|polish|\bfix\b|improve|refresh|clean ?up|audit|existing|current|deslop|unslop"
@@ -108,7 +134,7 @@ def load(catalog_path, root, installed_only=True):
     entries = {slug: rec for slug, rec in records.items() if rec["installed"]}
     if not entries:
         raise ValueError(f"No skills installed in {root}.\n"
-                         f"Run: python3 -I {Path(__file__).resolve().parent / 'fetch.py'}   (about 85 MB, pinned and verified)")
+                         f"Run: python3 -I {Path(__file__).resolve().parent / 'fetch.py'}   (about 124 MB, pinned and verified)")
     return entries
 
 
@@ -148,6 +174,29 @@ def classify_jev(ask, key, timeout=8):
 def classify_keywords(ask):
     text = ask.lower()
     weights = {job: (0.9 if re.search(pattern, text) else 0.0) for job, pattern in KEYWORDS.items()}
+    # "Terminal" is also a place or a payment device. "Bubble tea" on its own is a drink.
+    if re.search(r"\b(?:airport|payment|card|bus|ferry|train|rail|pos|point.of.sale) terminals?\b", text):
+        weights["tui"] = 0.9 if re.search(KEYWORDS["tui"], re.sub(r"\bterminals?\b", "", text)) else 0.0
+    if re.search(r"\b(?:flow|org|organization|organisational|organizational)[ -]?charts?\b", text):
+        weights["diagram"], weights["chart"], weights["product"] = 0.9, 0.0, 0.0
+    # The surface wins over words that describe its content ("CLI dashboard", "social card").
+    surface = re.search(r"\b(landing page|website|home ?page|logo|poster|pitch deck|blog post) (?:for|about|showcasing)\b", text)
+    if surface:
+        # Only use the deliverable before "for": a poster for an animation is still a poster.
+        text = text[:surface.end(1)]
+        weights = {job: (0.9 if re.search(pattern, text) else 0.0) for job, pattern in KEYWORDS.items()}
+    if weights["tui"]:
+        weights = {job: w if job == "tui" else 0.0 for job, w in weights.items()}
+    elif weights["social"]:
+        weights["component"] = weights["poster"] = weights["product"] = 0.0
+    elif weights["email"] and not (weights["landing"] or weights["website"]):
+        weights["product"] = weights["component"] = 0.0
+    elif weights["document"]:
+        weights["dashboard"] = weights["poster"] = 0.0
+    elif weights["pixel"] or weights["3d"]:
+        weights["product"] = 0.0
+    if weights["chart"] and not re.search(r"dashboard|admin", text):
+        weights["dashboard"] = 0.0
     weights["graphic"] = weights["poster"]
     if not any(weights.values()):
         weights.update(landing=0.5, product=0.5)
@@ -198,13 +247,15 @@ def route(entries, cls, size=12, wild=None, seed=None, models="mixed", swaps=Non
         base.update(landing=0.5, product=0.5)
     elif peak < 0.3:  # an unsure classifier keeps its ranking but still reaches the fit floor
         base = {job: w * 0.6 / peak for job, w in base.items()}
-    weights = dict(base)
-    if cls["existing"] >= 0.5:
+    # Strong terminal requests must stay in a character grid, even for an audit.
+    terminal = base.get("tui", 0) >= max(0.5, max(base.values()) * 0.85)
+    weights = {"tui": base["tui"]} if terminal else dict(base)
+    if cls["existing"] >= 0.5 and not terminal:
         weights["fix"] = max(weights.get("fix", 0), cls["existing"] * 0.9)
         weights["review"] = max(weights.get("review", 0), cls["existing"] * 0.8)
     peak, borrowed = max(base.values()), {}
     for job, lend in STANDIN.items():
-        if base.get(job, 0) >= 0.5 * peak:
+        if not terminal and base.get(job, 0) >= 0.5 * peak:
             for other, share in lend.items():
                 if weights.get(other, 0) < base[job] * share:
                     weights[other], borrowed[other] = base[job] * share, job
@@ -225,7 +276,9 @@ def route(entries, cls, size=12, wild=None, seed=None, models="mixed", swaps=Non
         eligible = [s for s in eligible if entries[s].get("quality", 3) >= 3]
     expressive = round(min(max(cls["expressive"], 1), 5))
     wild_n = wild if wild is not None else {1: 1, 2: 1, 3: 2, 4: 2, 5: 3}[expressive]
-    wild_n = min(wild_n, max(size // 3, 1))
+    if size < 1 or wild_n < 0 or len(set(add)) > size:
+        raise ValueError("Use a positive size, enough slots for --add, and a nonnegative wildcard count.")
+    wild_n = 0 if terminal else min(wild_n, size // 3)
     gem_n = modern_n = max(1, round(size / 6))
     picks, groups = [], set()
 
@@ -242,26 +295,35 @@ def route(entries, cls, size=12, wild=None, seed=None, models="mixed", swaps=Non
         hits = [j for j in entries[slug].get("jobs", []) if weights.get(j, 0) >= 0.5 * top]
         return ", ".join(f"{j} (for {borrowed[j]})" if j in borrowed else j for j in hits[:3]) or "general"
 
+    if terminal and not eligible and not add:
+        raise ValueError("No terminal specialists available. Install a skill tagged tui, such as tui-design.")
     for slug in add:
         if slug not in entries:
             raise ValueError(f"Unknown or uninstalled skill: {slug}")
         take(slug, "added", "requested")
-    core = sorted(eligible, key=lambda s: -(scored[s]["fit"] * scored[s]["q"] * (0.5 + 0.5 * scored[s]["pop"])))
+
+    def rank(s):
+        # Direct matches outrank borrowed options, even in niche categories.
+        direct = any(base.get(job, 0) >= peak * 0.5 for job in entries[s].get("jobs", []))
+        return (not direct, -scored[s]["fit"] * scored[s]["q"] * (0.5 + 0.5 * scored[s]["pop"]))
+
+    core = sorted(eligible, key=rank)
     modern = sorted((s for s in eligible if (entries[s].get("created") or "") and
                      (today - date.fromisoformat(entries[s]["created"])).days <= MODERN_DAYS),
                     key=lambda s: -(scored[s]["fit"] * scored[s]["q"]))
     gems = sorted((s for s in eligible if entries[s].get("tier") == "gem"), key=lambda s: -(scored[s]["fit"] * scored[s]["q"]))
-    core_n = max(size - wild_n - gem_n - modern_n - len(picks), 0)
+    # Keep a best-fit slot in small comparisons and never exceed --size.
+    core_n = min(max(1, size - wild_n - gem_n - modern_n - len(picks)), size - len(picks))
     for slug in core:
         if sum(p["slot"] == "fit" for p in picks) >= core_n:
             break
         take(slug, "fit", f"fits {jobs_hit(slug)}; scored {entries[slug].get('quality')}/5")
     for slug in modern:
-        if sum(p["slot"] == "modern" for p in picks) >= modern_n:
+        if len(picks) >= size - wild_n or sum(p["slot"] == "modern" for p in picks) >= modern_n:
             break
         take(slug, "modern", f"new since {entries[slug]['created']}; fits {jobs_hit(slug)}")
     for slug in gems:
-        if sum(p["slot"] == "gem" for p in picks) >= gem_n:
+        if len(picks) >= size - wild_n or sum(p["slot"] == "gem" for p in picks) >= gem_n:
             break
         take(slug, "gem", f"{entries[slug].get('stars', 0):,} stars, scored {entries[slug].get('quality')}/5; fits {jobs_hit(slug)}")
     for slug in core:  # backfill empty modern or gem slots with the next best fits
@@ -384,12 +446,16 @@ def show(rec, root):
     return "\n".join(lines)
 
 
-def table(entries, job=None, sort="popular"):
+def ranked(entries, job=None, sort="popular"):
     rows = [r for r in entries.values() if not job or job in (r.get("jobs") or [])]
     key = {"popular": lambda r: -popularity(r), "stars": lambda r: -(r.get("stars") or 0), "installs": lambda r: -(r.get("installs") or 0),
            "quality": lambda r: (-(r.get("quality") or 0), -(r.get("stars") or 0)),
            "new": lambda r: r.get("created") or ""}[sort]
-    rows.sort(key=key, reverse=(sort == "new"))
+    return sorted(rows, key=key, reverse=(sort == "new"))
+
+
+def table(entries, job=None, sort="popular"):
+    rows = ranked(entries, job, sort)
     if not rows:
         return f"No skill is tagged for {job}. `route --job {job}` borrows skills from the nearest jobs."
     out = [f"{'#':>3}    {'slug':22} {'stars':>8} {'installs':>9}  tier     q  kind        jobs"]
@@ -398,7 +464,7 @@ def table(entries, job=None, sort="popular"):
         here = "✓" if r.get("installed") else " "
         inst = f"{r['installs']:,}" if r.get("installs") else "—"
         out.append(f"{i:>3} {here}  {r['slug']:22} {r.get('stars') or 0:>7,}{mark} {inst:>9}  {r.get('tier', ''):7}  {r.get('quality', '?')}  "
-                   f"{r.get('kind', ''):10}  {', '.join((r.get('jobs') or [])[:5])}")
+                   f"{r.get('kind', ''):10}  {', '.join(r.get('jobs') or [])}")
     out.append("✓ installed · † stars count a whole collection, not only this skill · q = review score out of 5")
     return "\n".join(out)
 
@@ -448,8 +514,8 @@ def main():
         if args.command == "list":
             entries = load(catalog, root, installed_only=args.installed)
             if args.plain:
-                for slug, rec in entries.items():
-                    print(f"{slug}\t{rec['name']}")
+                for rec in ranked(entries, args.job, args.sort):
+                    print(f"{rec['slug']}\t{rec['name']}")
             else:
                 print(table(entries, args.job, args.sort))
                 have = sum(r["installed"] for r in entries.values())
@@ -469,8 +535,8 @@ def main():
             cls = classify(args.ask or "", args.job, not args.no_jev)
             seed = args.seed if args.seed is not None else random.randrange(1, 10**6)
             picks = route(entries, cls, args.size, args.wild, seed, models, args.swaps, args.add, args.exclude, home=home)
-            ranked = sorted(((j, w) for j, w in cls["weights"].items() if w >= 0.3), key=lambda x: -x[1])
-            print(f"Job: {', '.join(f'{j} {w:.2f}' for j, w in ranked[:4]) or 'unclear'} · existing {cls['existing']:.2f} · "
+            job_scores = sorted(((j, w) for j, w in cls["weights"].items() if w >= 0.3), key=lambda x: -x[1])
+            print(f"Job: {', '.join(f'{j} {w:.2f}' for j, w in job_scores[:4]) or 'unclear'} · existing {cls['existing']:.2f} · "
                   f"boldness {cls['expressive']:.1f}/5 · {cls['classifier']}{' (' + cls['note'] + ')' if cls['note'] else ''} · seed {seed}")
             for i, p in enumerate(picks, 1):
                 rec = entries[p["slug"]]

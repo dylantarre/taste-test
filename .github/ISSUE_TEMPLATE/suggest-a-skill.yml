@@ -16,7 +16,7 @@ body:
     attributes:
       label: What does it design best?
       multiple: true
-      options: [Landing pages, Websites, App screens, Dashboards, Mobile, Components, Slides, Diagrams, Logos, Icons, Brand systems, Posters and graphics, Motion, Video, Reviews and fixes]
+      options: [Landing pages, Websites, App screens, Dashboards, Mobile, Components, Slides, Diagrams, Logos, Icons, Brand systems, Posters and graphics, Motion, Video, Email, Illustration, 3D scenes, Social posts, Charts, Documents, Pixel art, Terminal apps, Reviews and fixes]
     validations:
       required: true
   - type: textarea
