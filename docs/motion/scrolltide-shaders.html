@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<!-- NOTE: A group of otters floating together is called a raft. A parcel drifts down a green river and, as it passes
+over them, the letters surface behind it one by one like curious otters. The O comes up last and catches the parcel in its
+counter, the raft pulls tight (the double t is one pair holding paws, joined at the crossbar), and that is the logo: O + parcel.
+At 4.5 s they dive, the O takes its delivery down, and the next parcel is already coming round the bend.
+Harness rules that drove it (Scrolltide Shaders): "a picture, not an effect" (any frame should hold as a photograph); five
+palette stops blended in linear light with one accent hue (amber); looping integer-hashed noise whose axes repeat on the
+lattice, everything a function of loop progress, no crossfade at the seam; soft grain, vignette and a one-step dither;
+raw WebGL2, no dependency; pixel ratio cap; paused when hidden or off screen; one still frame under reduced motion;
+context-loss rebuild; the tagline is HTML on top of the shader.
+Bent on purpose: loop is 5 s, not 8-12 (brief wins); the wordmark is inside the shader because the letters are objects in
+the water that must refract, breach and shed ripples. The page carries the same words as an accessible label.
+Skipped: React wrapper, scripted checks, installs, library lookups, sales links, video export. -->
+<html lang="en"><head><meta charset="utf-8"><title>Otterpost</title>
+<meta name="viewport" content="width=device-width">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#04191a}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#04191a}
+canvas{position:absolute;inset:0;width:1280px;height:720px;display:block}
+#line{position:absolute;margin:0;left:0;top:0;white-space:nowrap;color:#fbf1da;font:900 46px/1 "Hoefler Text",Georgia,serif;letter-spacing:.012em;opacity:0}
+#line span{display:inline-block;white-space:pre}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px 16px;opacity:.75}
+#ui[hidden]{display:none}
+#ui button{width:32px;height:32px;border:0;border-radius:16px;background:#fbf1da;color:#04191a;font:14px/32px Arial;padding:0;cursor:pointer}
+#ui button:focus-visible,#ui input:focus-visible{outline:2px solid #ffae2b;outline-offset:3px}
+#ui input{flex:1;accent-color:#ffae2b}
+</style></head><body>
+<div id="stage" role="img" aria-label="Otterpost. Parcels by river."><canvas id="c"></canvas><p id="line" aria-hidden="true"></p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wet" x="-10%" y="-60%" width="120%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="4" result="n"/><feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur id="blur" stdDeviation="0"/></filter></svg>
+<div id="ui" hidden><button id="pp" aria-label="Pause">❚❚</button><input id="sc" type="range" min="0" max="5" step="0.001" value="0" aria-label="Time"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),W=1280,H=720,DUR=5,TAU=Math.PI*2;
+const CLEAN=new URLSearchParams(location.search).has('clean'),RM=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k;
+const ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*x*(x*(x*6-15)+10)};
+const spring=(u,w,z)=>{if(u<=0)return 0;const d=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*u)*(Math.cos(d*u)+z*w/d*Math.sin(d*u))};
+
+/* ---------- lettering ---------- */
+const FS=232,FONT=`italic 900 ${FS}px "Hoefler Text","Baskerville",Georgia,serif`,BASE=424;
+const CW=330,CH=330,SS=2,N=8;               // one cell per swimmer: O, tt, e, r, p, o, s, t
+const CY=356;                                // vertical centre of every cell in the finished logo
+const G=[];                                  // {s,x}: glyph string and final centre x
+const O={rx:109,ry:99,ix:61,iy:73,sk:.2};    // drawn by hand: round enough inside to hold a parcel
+function layout(){
+  const m=document.createElement('canvas').getContext('2d');m.font=FONT;
+  const w=s=>m.measureText(s).width,rest='tterpost',tr=-1;
+  let k=0;for(const s of ['tt','e','r','p','o','s','t']){const x0=w(rest.slice(0,k))+k*tr,ww=w(s);G.push({s,x0,w:ww});k+=s.length}
+  G.slice(3).forEach(g=>g.x0+=4);G.slice(4).forEach((g,i)=>g.x0-=3*(i+1));                      // air between the r's ear and the p
+  const total=w(rest)+8*tr-5,oW=2*O.rx,gap=8,L=(W-(oW+gap+total))/2-2;
+  G.forEach(g=>{g.x=L+oW+gap+g.x0+g.w/2});
+  G.unshift({s:'O',x:L+O.rx,w:oW});
+}
+function drawGlyph(c,g){                      // origin = cell centre
+  c.fillStyle='#000';
+  if(g.s==='O'){
+    c.save();c.transform(1,0,-O.sk,1,0,0);c.beginPath();
+    c.ellipse(0,-5,O.rx,O.ry,0,0,TAU);c.ellipse(0,-5,O.ix,O.iy,0,0,TAU,true);c.fill();c.restore();return;
+  }
+  c.font=FONT;c.textBaseline='alphabetic';
+  c.fillText(g.s,-g.w/2,BASE-CY);
+  if(g.s==='tt'&&g.bar)c.fillRect(g.bar[0],g.bar[1],g.bar[2],g.bar[3]);
+}
+function edt1(f,o,st,n,v,z,b){let k=0;v[0]=0;z[0]=-1e20;z[1]=1e20;for(let q=0;q<n;q++)b[q]=f[o+q*st];
+  for(let q=1;q<n;q++){let s;do{const r=v[k];s=(b[q]-b[r]+q*q-r*r)/(q-r)/2}while(s<=z[k]&&--k>-1);k++;v[k]=q;z[k]=s;z[k+1]=1e20}
+  k=0;for(let q=0;q<n;q++){while(z[k+1]<q)k++;const r=v[k];f[o+q*st]=b[r]+(q-r)*(q-r)}}
+function edt(a,w,h){const n=Math.max(w,h),v=new Uint16Array(n),z=new Float64Array(n+1),b=new Float64Array(n);
+  for(let x=0;x<w;x++)edt1(a,x,w,h,v,z,b);for(let y=0;y<h;y++)edt1(a,y*w,1,w,v,z,b)}
+function sdfs(){
+  const w=CW*SS,h=CH*SS,out=new Float32Array(w*h*N),cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const c=cv.getContext('2d',{willReadFrequently:true});
+  G.forEach((g,i)=>{
+    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.setTransform(SS,0,0,SS,w/2,h/2);drawGlyph(c,g);
+    const d=c.getImageData(0,0,w,h).data,a=new Float64Array(w*h),b=new Float64Array(w*h);
+    for(let k=0;k<w*h;k++){const q=d[k*4+3]/255;if(q===0){a[k]=1e20}else if(q===1){b[k]=1e20}else{const e=.5-q;a[k]=e>0?e*e:0;b[k]=e<0?e*e:0}}
+    edt(a,w,h);edt(b,w,h);
+    for(let k=0;k<w*h;k++)out[i*w*h+k]=(Math.sqrt(a[k])-Math.sqrt(b[k]))/SS-1.1; // -1.1: water-worn corners
+  });
+  return out;
+}
+
+/* ---------- choreography: every value is a pure function of t ---------- */
+// index:        O     tt    e     r     p     o     s     t
+const RISE=   [1.60, 1.24, 1.06, .90,  .74,  .56,  .39,  .24];
+const DIVE=   [4.50, 4.51,4.525,4.54,4.555,4.57,4.585, 4.60];
+const OFF=    [[-34,96,-.5],[-30,-104,.42],[34,92,-.6],[-12,-88,.55],[34,86,-.42],[-26,-98,.5],[22,94,-.55],[30,-84,.5]];
+const DEEP=-.92,REST=.36,CATCH=1.80;
+const breach=RISE.map(r=>r+.17),duck=DIVE.map(d=>d+.17);
+function letter(i,t){
+  const g=G[i],u=t-RISE[i],v=t-DIVE[i];
+  // swim: from a loose shoal to under its own spot; the dive kicks it back out to the shoal
+  const away=1-ss(0,RISE[i]+.24,t)+ss(DIVE[i]+.04,5,t);
+  // the raft drifts loose until the O has its parcel, then pulls together, near end first
+  const pull=spring(t-(CATCH+.12+i*.035),10.5,.5),loose=(1-pull)*(1-ss(DIVE[i],DIVE[i]+.2,t));
+  let z=DEEP-.1*Math.exp(-Math.pow((u+.06)/.1,2))+(REST-DEEP)*spring(u,8.6,i?.42:.40);
+  if(!i){const k=t-CATCH;if(k>0)z-=.40*Math.exp(-4.2*k)*Math.sin(11*k)}        // the parcel's weight
+  else{const k=t-(CATCH+.10+i*.05);if(k>0)z+=.13*Math.exp(-4.6*k)*Math.sin(12*k)} // passed down the raft
+  const hop=.13*Math.sin(Math.PI*clamp(v/.13))*(v>0),dv=ss(.07,.36,v);
+  z=mix(z+hop,DEEP,dv);
+  const live=ss(2.2,3,t)*(1-ss(4.4,4.55,t));
+  z+=live*.02*Math.sin(TAU*(t*.8-i*.13));
+  const roll=u>0?Math.exp(-3.6*u)*Math.cos(9*u):1,dir=i%2?1:-1;
+  const ty=(.5*roll*(u>-.3?ss(-.3,0,u):0))*(1-dv)+.75*Math.sin(Math.PI*clamp((v-.05)/.36));
+  const tx=.42*dir*roll*ss(-.3,0,u)*(1-dv)+live*.018*Math.sin(TAU*(t*.6-i*.17));
+  const rot=OFF[i][2]*away+.05*dir*(u>0?Math.exp(-3.2*u)*Math.sin(8*u):0)*(1-dv);
+  const sp=(i-3.5)*13*loose;
+  return [g.x+OFF[i][0]*away+sp,CY+OFF[i][1]*away+(i?dir*7*loose:0),rot,z,tx,ty];
+}
+const P0={x:1172,y:268};
+function parcels(t,o){
+  // A: drifting, then riding in the O. B: the next one, arriving as the raft dives.
+  const ox=G[0].x-13*3.5+O.sk*5,oy=CY-5,k=clamp(t/CATCH),e=k<.8?k*1.09:mix(k*1.09,1,ss(.8,1,k));
+  const x=mix(P0.x,ox,Math.min(e,1)),y=mix(P0.y,oy,ss(0,1,k))-34*Math.sin(Math.PI*k)*Math.sin(TAU*k*.75+.5);
+  const on=ss(CATCH-.12,CATCH+.05,t),r=.52*Math.cos(k*4.2)*(1-ss(.72,1.06,k))+.13*ss(.7,1,k);
+  const kk=t-CATCH,z=mix(.24+.07*Math.sin(TAU*t*1.3),o[3]+.16+(kk>0?.16*Math.exp(-5*kk)*Math.sin(13*kk+.6):0),on);
+  const A=[mix(x,o[0]+O.sk*5,on),mix(y,o[1]-5,on),r+o[2]*on,z,1-ss(4.74,4.9,t),t<CATCH?1-ss(CATCH-.35,CATCH,t):0];
+  const q=clamp((t-4.42)/.58),v=(P0.x-ox)*1.09/CATCH;     // arrives at drifting speed so the seam has no hitch
+  const B=[P0.x+v*(5-t),P0.y-10*(5-t)*1.0,.52+.35*(5-t),.24+.07*Math.sin(TAU*(t-5)*1.3),q>0?1:0,1];
+  return [A,B];
+}
+
+/* ---------- shaders ---------- */
+const HEAD=`#version 300 es
+precision highp float;precision highp int;precision highp sampler2DArray;
+#define TAU 6.28318530718
+#define N 8
+uniform float u_t,u_px;uniform vec4 u_a[N];uniform vec4 u_b[N];uniform vec4 u_p[2];uniform vec4 u_q[2];
+uniform sampler2DArray u_sdf;uniform sampler2D u_h;out vec4 o;
+const vec2 CELL=vec2(${CW}.,${CH}.);
+uint mx(uint x){x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;x^=x>>16;return x;}
+uint hs(ivec3 c){uvec3 u=uvec3(c);return mx(u.x*0x8da6b343u^mx(u.y*0xd8163841u^mx(u.z*0xcb1ab31fu^7u)));}
+float rnd(ivec3 c){return float(hs(c)>>8)*(1./16777216.);}
+vec3 gr(ivec3 c){uint h=hs(c);return vec3(float(h&1023u),float((h>>10)&1023u),float((h>>20)&1023u))/511.5-1.;}
+int wr(int a,int n){a=a%n;return a<0?a+n:a;}
+// gradient noise that repeats in x (so it can flow a whole period per loop) and in z (so it can boil)
+float ns(vec3 p,int nx,int nz){ivec3 i=ivec3(floor(p));vec3 f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);
+ int x0=wr(i.x,nx),x1=wr(i.x+1,nx),z0=wr(i.z,nz),z1=wr(i.z+1,nz),y=i.y;
+ float a=dot(gr(ivec3(x0,y,z0)),f),b=dot(gr(ivec3(x1,y,z0)),f-vec3(1,0,0)),c=dot(gr(ivec3(x0,y+1,z0)),f-vec3(0,1,0)),d=dot(gr(ivec3(x1,y+1,z0)),f-vec3(1,1,0));
+ float e=dot(gr(ivec3(x0,y,z1)),f-vec3(0,0,1)),g=dot(gr(ivec3(x1,y,z1)),f-vec3(1,0,1)),h=dot(gr(ivec3(x0,y+1,z1)),f-vec3(0,1,1)),k=dot(gr(ivec3(x1,y+1,z1)),f-vec3(1,1,1));
+ return 1.6*mix(mix(mix(a,b,u.x),mix(c,d,u.x),u.y),mix(mix(e,g,u.x),mix(h,k,u.x),u.y),u.z);}
+vec2 rot(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(c*p.x+s*p.y,-s*p.x+c*p.y);}
+float sd(int i,vec2 q){vec2 l=CELL*.5-1.5,c=clamp(q,-l,l);return texture(u_sdf,vec3(c/CELL+.5,float(i))).r+length(q-c);}
+float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+#define PH vec2(39.,38.)
+float bank(vec2 p){float w=26.*sin(p.x*.0061+.6)+13.*sin(p.x*.0137+2.);
+ float a=p.y-(74.+w-p.x*.075),b=(690.+w*.8-(p.x-640.)*.09)-p.y;return min(a,b);}  // px from the shallows, + = channel
+`;
+const F1=HEAD+`
+uniform float u_br[N];uniform float u_du[N];
+float ring(float d,float age,float amp){float r=age*250.,x=d-r;return amp*exp(-age*2.3)*exp(-x*x/(900.+r*9.))*cos(x*.19)*smoothstep(-6.,4.,d)*smoothstep(0.,.05,age);}
+void main(){vec2 p=vec2(gl_FragCoord.x,gl_FragCoord.y)*u_px;p.y=720.-p.y;float g=u_t/5.;
+ vec2 f=p/vec2(250.,92.);float fl=g*4.;                      // the current runs right to left
+ float w=ns(vec3(f.x*.5+g*2.,f.y*.6+3.,g*2.),2*4,2);
+ float h=.20*ns(vec3(f.x+fl+.5*w,f.y+.9*w,g*3.),8,3)+.085*ns(vec3(f.x*2.+fl*2.+w,f.y*2.1+w+7.,g*5.),16,5)+.026*ns(vec3(f.x*5.+fl*4.,f.y*4.6+w*2.,g*8.),32,8);
+ float near=1e3;
+ for(int i=0;i<N;i++){vec2 q=rot(p-u_a[i].xy,u_a[i].z);float d=sd(i,q),z=u_a[i].w;near=min(near,d+max(-z,0.)*400.);
+  float A=i==0?.30:.22;
+  h+=ring(d,mod(u_t-u_br[i],5.),A)+ring(d,mod(u_t-u_du[i],5.),A*.8);
+  h+=.20*exp(-pow(max(d,0.)/26.,2.))*exp(-pow((z+.16)/.17,2.));            // the water domes before a head breaks it
+  h+=.022*sin(d*.30-TAU*g*6.)*exp(-max(d,0.)/20.)*smoothstep(.0,.3,z)*smoothstep(-1.,3.,d);}
+ h+=ring(length(p-u_a[0].xy)-60.,mod(u_t-${CATCH.toFixed(2)},5.),.34);     // the catch
+ for(int i=0;i<2;i++){vec2 r=p-u_p[i].xy;float v=u_q[i].y*u_q[i].x;if(v<.001)continue;
+  float d=box(rot(r,u_p[i].z),PH,5.),tau=max(r.x,0.)/560.,arm=abs(r.y+r.x*.06)-(18.+tau*150.);
+  h+=v*(.17*exp(-tau*2.6)*exp(-arm*arm/(160.+tau*1500.))*cos(arm*.2)*smoothstep(-10.,40.,r.x)
+    +.05*exp(-tau*4.)*sin(r.x*.17)*exp(-pow(r.y/(16.+tau*70.),2.))*smoothstep(10.,50.,r.x)
+    +.10*exp(-pow(max(d,0.)/15.,2.))*smoothstep(20.,-50.,r.x));near=min(near,d);}
+ o=vec4(h,near,0,1);}`;
+const F2=HEAD+`
+vec3 L(vec3 c){return pow(c,vec3(2.2));}
+#define P0 L(vec3(.012,.082,.090))
+#define P1 L(vec3(.020,.215,.215))
+#define P2 L(vec3(.040,.440,.390))
+#define P3 L(vec3(1.,.640,.120))
+#define P4 L(vec3(.985,.945,.840))
+#define SHAL L(vec3(.36,.70,.56))
+vec3 stones(vec2 p,float px){                                                // rounded cells: a stony bed
+ ivec2 ip=ivec2(floor(p));vec2 fp=fract(p);float d1=9.,d2=9.,tn=0.;vec2 to=vec2(0);
+ for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){ivec2 c=ip+ivec2(i,j);vec2 jt=vec2(rnd(ivec3(c,1)),rnd(ivec3(c,2)))-.5;
+  vec2 q=vec2(float(i),float(j))+.5+.72*jt-fp;float d=length(q)*(.86+.28*rnd(ivec3(c,3)));if(d<d1){d2=d1;d1=d;tn=rnd(ivec3(c,4));to=q;}else if(d<d2)d2=d;}
+ float gp=smoothstep(.0,.34,min((d2-d1)*.9,.66-d1));return vec3(gp,tn,dot(to,vec2(.5,.8)));}
+vec3 body(float x){x=clamp(x,0.,1.)*2.;return mix(mix(P0,P1,smoothstep(0.,1.,x)),P2,smoothstep(1.,2.,x));}
+void over(inout vec3 c,vec3 k,float a){c=mix(c,k,clamp(a,0.,1.));}
+void parcel(inout vec3 c,vec2 p,vec2 n,float wh,vec4 P,float vis){
+ if(vis<.002||abs(p.x-P.x)>120.||abs(p.y-P.y)>120.)return;
+ float s=max(wh-P.w,0.),b=.7+s*20.;vec2 r=p-P.xy+n*min(s,1.)*34.;
+ float sh=box(rot(p-P.xy-vec2(9.,15.),P.z),PH,6.);c*=1.-.42*vis*smoothstep(9.,-8.,sh)*smoothstep(-.05,.2,P.w)*(1.-.75*smoothstep(.40,.5,P.w));
+ vec2 q=rot(r,P.z);float d=box(q,PH,5.);if(d>b)return;
+ vec3 k=L(vec3(.965,.870,.700));
+ vec2 li=rot(vec2(-.6,-.8),P.z);
+ k*=.93+.10*dot(q/PH,li);                                                  // one soft light across the lid
+ k*=1.-.24*smoothstep(-6.,-1.,d)*step(0.,-dot(q/PH,li));                   // turned edge away from the light
+ k*=1.-.13*(1.-smoothstep(.5,1.6,abs(abs(q.y)-15.)))*step(9.,abs(q.x));    // folded paper
+ vec3 str=L(vec3(.03,.27,.255));
+ float sx=abs(q.x+3.),sy=abs(q.y+2.),e=.7;
+ k*=1.-.25*(1.-smoothstep(2.,6.,min(abs(q.x+1.),abs(q.y-1.))));
+ float cord=min(sx,sy)-2.2;
+ vec2 m=q+vec2(3.,2.);
+ float ends=min(box(rot(m-vec2(8.,9.),-.75),vec2(1.9,8.),1.9),box(rot(m-vec2(-3.,11.),.32),vec2(1.9,8.),1.9)); // knot and two loose ends
+ float ink=min(min(cord,ends),length(m)-5.6);
+ vec2 st=q-vec2(20.,-20.);float sb=box(st,vec2(10.5,11.5),1.);                                               // the stamp, perforated
+ vec2 pf=abs(mod(st+vec2(2.1),4.2)-2.1);float bite=min(length(vec2(pf.x,abs(st.y)-11.5)),length(vec2(abs(st.x)-10.5,pf.y)))-1.1;
+ k=mix(k,L(vec3(.995,.965,.88)),(1.-smoothstep(-e,e,max(sb,-bite))));
+ k=mix(k,P3,1.-smoothstep(-e,e,sb+3.));
+ k=mix(str,k,smoothstep(-e,e,ink));
+ k=mix(body(.35),k,exp(-s*2.4));
+ over(c,k,vis*smoothstep(b,-b,d)*exp(-s*1.1));}
+void main(){vec2 p=gl_FragCoord.xy*u_px;p.y=720.-p.y;ivec2 I=ivec2(gl_FragCoord.xy),S=textureSize(u_h,0)-1;float g=u_t/5.;
+ #define HH(a,b) texelFetch(u_h,clamp(I+ivec2(a,b),ivec2(0),S),0).r
+ float wh=HH(0,0);vec2 gd=vec2(HH(1,0)-HH(-1,0),-(HH(0,1)-HH(0,-1)))/(2.*u_px);
+ vec3 nn=normalize(vec3(-gd*17.,1.));vec2 n=nn.xy;
+ // --- river: deep channel, pale shallows, light combed by the current
+ float lit=dot(n,vec2(-.55,-.83));
+ float bk=bank(p+n*26.),sh=1.-smoothstep(-60.,70.,bk);
+ float x=.34+.15*(1.-smoothstep(0.,330.,bk))+.42*lit+.5*wh;
+ vec3 c=body(x);
+ vec2 bp=(p+n*30.)/46.;vec2 bw=bp+.55*vec2(ns(vec3(bp*.7,g*4.),4096,4),ns(vec3(bp*.7+31.,g*4.),4096,4));
+ float ca=ns(vec3(bw,g*5.),4096,5),cb=ns(vec3(bw*1.31+9.,g*5.+2.5),4096,5);
+ float caus=pow(1.-min(abs(ca),1.),7.)*.6+pow(1.-min(abs(cb),1.),7.)*.6;caus*=caus;
+ vec3 s1=stones((p+n*34.)/vec2(47.,35.),1.),s2=stones((p+n*34.)/vec2(21.,16.)+17.,1.);
+ vec3 stn=mix(s2,s1,step(.42,s1.y));float cover=s1.y>.42?s1.x:1.;
+ vec3 sand=mix(L(vec3(.10,.36,.33)),SHAL,.10+.66*stn.y*stn.y)*(.50+.50*stn.x)*(1.-.75*stn.z)*(.70+.30*cover);
+ sand=sand*(.80+.9*caus)*(1.+.8*lit);
+ c=mix(c,sand,sh*.80);c+=P2*caus*.05*(1.-smoothstep(0.,250.,bk));
+ vec2 fw=p+n*60.;float bend=ns(vec3(fw.x/320.+g*4.,fw.y/170.,g*2.),4,2);                 // sky combed into long streaks by the current
+ float stk=ns(vec3(fw.x/360.+g*4.+.3*bend,fw.y/30.+1.3*bend,g*3.),4,3)+.5*ns(vec3(fw.x/180.+g*8.,fw.y/13.+2.6*bend+5.,g*4.),8,4);
+ c+=P2*(.42*smoothstep(.05,.95,stk)-.10*smoothstep(.05,.9,-stk))*smoothstep(-40.,120.,bk);
+ float sp=pow(max(dot(nn,normalize(vec3(-.30,-.46,1.))),0.),90.);
+ c+=P4*sp*.40;c+=P4*smoothstep(.45,.9,lit)*.10;
+ // --- the raft
+ for(int i=0;i<N;i++){vec4 A=u_a[i],B=u_b[i];if(abs(p.x-A.x)>200.||abs(p.y-A.y)>200.)continue;
+  float s0=wh-A.w;float up=smoothstep(-.05,.3,A.w);
+  if(up>0.){float d=sd(i,rot(p-A.xy-vec2(8.,15.)*(.4+A.w*1.5),A.z));c*=1.-.55*up*smoothstep(15.,-9.,d);}}
+ for(int i=0;i<N;i++){vec4 A=u_a[i],B=u_b[i];if(abs(p.x-A.x)>200.||abs(p.y-A.y)>200.)continue;
+  vec2 q=rot(p-A.xy,A.z);float hl=A.w+B.x*q.x/100.+B.y*q.y/100.,s=wh-hl;
+  float under=smoothstep(-.012,.012,s),sm=max(s,0.);
+  if(under>0.){float b=1.+sm*24.;float d=sd(i,rot(p+n*min(sm,1.2)*46.-A.xy,A.z));
+   float al=smoothstep(b,-b,d)*exp(-sm*.62);
+   vec3 k=P3*(.95+.9*lit)*exp(-sm*vec3(1.05,.50,.2))+body(.7)*.55*(1.-exp(-sm*1.2));over(c,k,al*under);}
+  float d=sd(i,q);
+  if(under<1.&&d<3.){float a=smoothstep(.75*u_px,-.75*u_px,d)*(1.-under);
+   vec2 gg=vec2(sd(i,q+vec2(1.2,0))-sd(i,q-vec2(1.2,0)),sd(i,q+vec2(0,1.2))-sd(i,q-vec2(0,1.2)))/2.4;gg=rot(gg,-A.z);
+   float in_=-d,bev=(1.-smoothstep(0.,7.,in_))*(.35+.65*B.z),wet=B.z;
+   float l=dot(gg,vec2(-.55,-.83))*bev;
+   vec3 k=mix(P3,L(vec3(1.,.735,.27)),.5-.5*clamp(q.y/70.,-1.,1.));
+   k*=1.+.16*l;k+=P4*pow(max(l,0.),3.)*.16;
+   float film=ns(vec3(q.x/13.+float(i)*7.,q.y/30.-g*14.,g*10.),4096,10);                  // water still running off the coat
+   k*=1.-.22*wet;k+=P4*wet*.55*smoothstep(.28,.5,film+.55*l)*smoothstep(1.,6.,in_);
+   k+=P4*.7*exp(-pow(s/.035,2.))*B.w;                                      // bright waterline as it breaks
+   over(c,k,a);}
+  c+=P2*.18*exp(-pow((d-3.5)/2.,2.))*smoothstep(.05,.3,A.w)*smoothstep(.1,.9,sin(p.x*.05+p.y*.04-TAU*g*4.));}
+ for(int i=0;i<2;i++)parcel(c,p,n,wh,u_p[i],u_q[i].x);
+ // --- finish: vignette, looping grain, one-step dither
+ float e=1.-smoothstep(.35,1.25,length((p/vec2(1280.,720.)-.5)*vec2(1.78,1.))*1.1);c*=mix(.68,1.,e);
+ int fr=int(floor(u_t*24.+.001));ivec3 ce=ivec3(I,fr);
+ vec3 r=pow(max(c,0.),vec3(1./2.2));r+=(rnd(ce)-.5)*.032;r+=(rnd(ce+ivec3(0,0,7919))+rnd(ce+ivec3(0,0,104729))-1.)/255.;
+ o=vec4(clamp(r,0.,1.),1.);}`;
+const VS=`#version 300 es
+void main(){vec2 p=vec2(float((gl_VertexID&1)<<2),float((gl_VertexID&2)<<1))-1.;gl_Position=vec4(p,0.,1.);}`;
+
+/* ---------- runtime ---------- */
+const cv=$('c');let gl=null,A=null,B=null,fbo,hTex,sdfData,now=0,playing=false,last=0,raf=0;
+function prog(fs){const p=gl.createProgram();for(const [ty,src] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s)}
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  const m={};return{p,u:n=>n in m?m[n]:(m[n]=gl.getUniformLocation(p,n))}}
+function initGL(){
+  gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:true});
+  if(!gl||!gl.getExtension('EXT_color_buffer_float')){gl=null;return}
+  A=prog(F1);B=prog(F2);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D_ARRAY,t);
+  gl.texImage3D(gl.TEXTURE_2D_ARRAY,0,gl.R16F,CW*SS,CH*SS,N,0,gl.RED,gl.FLOAT,sdfData);
+  for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D_ARRAY,k,v);
+  hTex=gl.createTexture();fbo=gl.createFramebuffer();sizeGL(true);
+}
+function sizeGL(force){if(!gl)return;const w=Math.round(W*dpr),h=Math.round(H*dpr);if(!force&&cv.width===w)return;cv.width=w;cv.height=h;
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,hTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,w,h,0,gl.RGBA,gl.FLOAT,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,hTex,0)}
+let dpr=1;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('stage').style.transform=`translate(${(innerWidth-W*s)/2}px,${(innerHeight-H*s)/2}px) scale(${s})`;
+  dpr=clamp((devicePixelRatio||1)*s,1,2);sizeGL();if(ok)draw(now)}
+let ok=false;
+const LINE={x:0,y:0};
+function tagline(t){
+  const el=$('line'),a=ss(2.28,2.86,t),b=ss(4.5,4.72,t),k=a*(1-b);
+  el.style.opacity=(ss(0,.8,k)).toFixed(4);
+  const under=1-k;$('disp').setAttribute('scale',(under*40).toFixed(2));$('blur').setAttribute('stdDeviation',(under*5).toFixed(2));
+  el.style.filter=under>.001?'url(#wet)':'none';
+  el.style.transform=`translate(${LINE.x}px,${(LINE.y+under*20).toFixed(2)}px)`;
+}
+function draw(t){
+  t=((t%DUR)+DUR)%DUR;tagline(t);if(!gl||gl.isContextLost()){if(!gl)flat();return}
+  const a=[],b=[],L=[];for(let i=0;i<N;i++){const l=letter(i,t);L.push(l);a.push(l[0],l[1],l[2],l[3]);
+    const s=t-breach[i],wet=s>-.2?Math.exp(-Math.max(s,0)*1.9)*(1-ss(2.2,3.1,t)):1;
+    b.push(l[4],l[5],Math.max(wet,ss(DIVE[i]+.1,DIVE[i]+.3,t)),t<3||t>4.5?1:0)}
+  const P=parcels(t,L[0]),p=[],q=[];P.forEach(v=>{p.push(v[0],v[1],v[2],v[3]);q.push(v[4],v[5],0,0)});
+  gl.viewport(0,0,cv.width,cv.height);
+  for(const [S,f] of [[A,fbo],[B,null]]){gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.useProgram(S.p);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,f?null:hTex);
+    gl.uniform1i(S.u('u_sdf'),0);gl.uniform1i(S.u('u_h'),1);gl.uniform1f(S.u('u_t'),t);gl.uniform1f(S.u('u_px'),W/cv.width);
+    gl.uniform4fv(S.u('u_a'),a);gl.uniform4fv(S.u('u_b'),b);gl.uniform4fv(S.u('u_p'),p);gl.uniform4fv(S.u('u_q'),q);
+    gl.uniform1fv(S.u('u_br'),breach);gl.uniform1fv(S.u('u_du'),duck);gl.drawArrays(gl.TRIANGLES,0,3)}
+}
+function flat(){ // no WebGL2: the finished logo, still
+  cv.width=W*2;cv.height=H*2;const c=cv.getContext('2d');if(!c)return;c.scale(2,2);c.fillStyle='#063232';c.fillRect(0,0,W,H);
+  const t=document.createElement('canvas');t.width=W*2;t.height=H*2;const d=t.getContext('2d');
+  G.forEach(g=>{d.setTransform(2,0,0,2,g.x*2,CY*2);drawGlyph(d,g)});d.setTransform(1,0,0,1,0,0);d.globalCompositeOperation='source-in';d.fillStyle='#ffae2b';d.fillRect(0,0,W*2,H*2);
+  c.drawImage(t,0,0,W,H);c.fillStyle='#f6e4c0';c.fillRect(G[0].x-38,CY-43,78,76);c.fillStyle='#084541';c.fillRect(G[0].x-6,CY-43,5,76);c.fillRect(G[0].x-38,CY-10,78,5);tagline(4)}
+function tick(n){raf=0;if(!playing)return;now=(now+Math.min(.1,(n-last)/1000))%DUR;last=n;draw(now);$('sc').value=now;raf=requestAnimationFrame(tick)}
+function play(v){playing=v;$('pp').textContent=v?'❚❚':'►';$('pp').setAttribute('aria-label',v?'Pause':'Play');cancelAnimationFrame(raf);if(v&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick)}}
+window.seek=t=>{if(playing)play(false);now=RM.matches?3.9:t;draw(now);if(gl)gl.finish()};
+window.ready=(async()=>{
+  try{await document.fonts.load(FONT,'Otterpost')}catch(e){}
+  layout();
+  const tt=G[1];tt.bar=[-20,-32.7,44,14];
+  $('line').textContent='Parcels by river.';LINE.x=G[7].x+G[7].w/2-$('line').offsetWidth-3;LINE.y=481;
+  sdfData=sdfs();initGL();ok=true;fit();
+  addEventListener('resize',fit);
+  cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{initGL();draw(now)});
+  if(CLEAN||RM.matches){now=RM.matches?3.9:0;draw(now);return}
+  $('ui').hidden=false;$('pp').onclick=()=>play(!playing);$('sc').oninput=e=>{play(false);now=+e.target.value;draw(now)};
+  addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)play(!playing)}});
+  addEventListener('keyup',e=>{if(e.code==='Space')e.preventDefault()});
+  document.addEventListener('visibilitychange',()=>{if(playing)play(true)});
+  RM.addEventListener('change',()=>{if(RM.matches){play(false);now=3.9;draw(now)}});
+  play(true);
+})();
+</script></body></html>

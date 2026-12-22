@@ -31,7 +31,7 @@ There are hundreds of design skills for coding agents now. Each one has a strong
 
 ## See it
 
-Every example is one brief, designed 12 ways. Click a grid to see it full size.
+Every example is one brief, designed 12 ways. Click a grid to see it full size or try it live.
 
 ### A website
 
@@ -45,7 +45,9 @@ A landing page for a fictional two-person coffee roastery.
 
 A five-second logo reveal for a fictional company that delivers parcels by river. All 12 ran on Claude and are drawn in code. [Read the brief](examples/otterpost/BRIEF.md).
 
-<a href="assets/example-motion.webp"><img src="assets/example-motion.webp" alt="Twelve looping logo animations for Otterpost, from a pixel otter curling into the letter O to a river that spells the name from above, each labeled with the skill that designed it" width="100%"></a>
+<a href="https://dylantarre.github.io/taste-test/motion/"><img src="assets/example-motion.webp" alt="Twelve looping logo animations for Otterpost, from a pixel otter curling into the letter O to a river that spells the name from above, each labeled with the skill that designed it" width="100%"></a>
+
+**[Take this one as a blind test](https://dylantarre.github.io/taste-test/motion/)**: pick a favorite, then see which skill made it.
 
 ### A dashboard
 

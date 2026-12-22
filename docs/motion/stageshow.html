@@ -1,0 +1,206 @@
+<!doctype html>
+<!-- NOTE:
+IDEA  A live parcel-tracking map. The blue dot you are following is an otter on its back with your parcel on its belly.
+      A cursor clicks zoom-out twice, and the river it has been swimming turns out to be the name: islands are the
+      counters, bridges are the crossbars, the last t runs into the harbour (the symbol).
+HARNESS (stageshow) RULES THAT DROVE IT
+      "Every motion has a cause": the reveal is a click on minus, the reset is a click on the map, never a rewind.
+      "Data never rewinds in view": the next loop is a new otter surfacing upstream while the old one is off camera.
+      "Real words only on what the story is about": the interface is all quiet bars; the only words are the logo.
+      "The camera needs a reason", "the cursor stays where the press happened", "one gutter", "things leave whole",
+      travel curve cubic-bezier(.45,0,.1,1), staggered exits, press feedback before the result.
+SKIPPED  React kit, npm, filming scripts, --gate, REHEARSAL.md, reviewer agent, phone-width variant (brief is 1280x720).
+      The harness's 10 to 16 s loop and 2 s cursor pacing are compressed: the brief sets 5 s.
+All artwork and the wordmark are drawn here by hand; the line is set in the macOS rounded system face. -->
+<html lang="en"><head><meta charset="utf-8"><title>Otterpost</title>
+<style>
+html,body{margin:0;height:100%;background:#d6ecc0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+canvas{display:block;width:1280px;height:720px}
+#ctl{position:absolute;left:24px;right:24px;bottom:14px;height:36px;display:flex;gap:12px;align-items:center;opacity:.0;transition:opacity .2s}
+#stage:hover #ctl,#ctl:focus-within,#ctl.on{opacity:1}
+#ctl button{width:36px;height:36px;border:0;border-radius:18px;background:#0d2a78;color:#fff;display:grid;place-items:center;cursor:pointer}
+#ctl input{flex:1;accent-color:#0d2a78}
+.clean #ctl{display:none}
+</style></head><body>
+<div id="stage"><canvas id="c" role="img" aria-label="Otterpost. Parcels by river."></canvas>
+<div id="ctl"><button aria-label="Play or pause"><svg width="14" height="14" viewBox="0 0 14 14" fill="#fff"><path/></svg></button><input type="range" min="0" max="5" step="0.001" value="0" aria-label="Time"></div></div>
+<script>
+const W=1280,H=720,DUR=5,cv=document.getElementById('c'),g=cv.getContext('2d'),stage=document.getElementById('stage');
+const clean=new URLSearchParams(location.search).has('clean'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR=clean?Math.max(1,devicePixelRatio):Math.max(2,devicePixelRatio);cv.width=W*DPR;cv.height=H*DPR;
+const C={land:'#d6ecc0',park:'#b4dc95',park2:'#93c973',road:'#f6fbee',block:'#c5dfac',river:'#1747d6',river2:'#2a60ee',river3:'#4a80fb',ink:'#0d2a78',bridge:'#ff5b35',bridgeD:'#d63d1b',white:'#fff',
+ fur:'#7a4a2b',furD:'#573018',belly:'#e9c9a0',box:'#ffb938',boxD:'#e2921a'};
+/* ---------- math ---------- */
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,pr=(t,a,b)=>cl((t-a)/(b-a));
+const bez=(x1,y1,x2,y2)=>x=>{if(x<=0)return 0;if(x>=1)return 1;let a=0,b=1,u=x;for(let i=0;i<30;i++){u=(a+b)/2;const v=3*u*(1-u)*(1-u)*x1+3*u*u*(1-u)*x2+u*u*u;v<x?a=u:b=u}return 3*u*(1-u)*(1-u)*y1+3*u*u*(1-u)*y2+u*u*u};
+const travel=bez(.45,0,.1,1),arrive=bez(.25,.8,.25,1),leave=bez(.5,-.25,.8,.4),soft=x=>x*x*(3-2*x);
+const spring=(x,z=.42,w=11)=>x<=0?0:1-Math.exp(-z*w*x)*(Math.cos(w*Math.sqrt(1-z*z)*x)+z/Math.sqrt(1-z*z)*Math.sin(w*Math.sqrt(1-z*z)*x));
+let seed=77;const rnd=()=>{seed=seed+0x6D2B79F5|0;let v=Math.imul(seed^seed>>>15,1|seed);v=v+Math.imul(v^v>>>7,61|v)^v;return((v^v>>>14)>>>0)/4294967296};
+const hash=n=>{const v=Math.sin(n*127.1+3.7)*43758.5453;return v-Math.floor(v)};
+/* ---------- the wordmark, in letter units, baseline y=0 ---------- */
+const SW=48,ell=(cx,cy,rx,ry)=>{const k=.56;return`M${cx},${cy-ry}C${cx-rx*k},${cy-ry} ${cx-rx},${cy-ry*k} ${cx-rx},${cy}S${cx-rx*k},${cy+ry} ${cx},${cy+ry}S${cx+rx},${cy+ry*k} ${cx+rx},${cy}S${cx+rx*k},${cy-ry} ${cx},${cy-ry}Z`};
+const POND={x:1668,y:-66,r:90};
+const LET=[
+ ell(80,-85,80,85),'M150,-126C170,-108 206,-108 236,-134',
+ 'M238,-286L238,-55C238,-18 258,0 290,0C330,0 356,-35 356,-95','M356,-286L356,-55C356,-18 374,0 402,0C440,0 436,-60 482,-72C534,-84 590,-92 590,-124C590,-152 562,-170 526,-170C478,-170 446,-132 446,-85C446,-32 480,0 530,0C592,0 640,-50 672,-150',
+ 'M672,-170L672,0M672,-85C672,-140 705,-170 742,-170C776,-170 772,-136 806,-136C826,-136 840,-146 850,-160',
+ 'M850,-170L850,122',ell(930,-85,80,85),'M1002,-122C1025,-106 1062,-106 1086,-122',ell(1160,-85,80,85),'M1232,-122C1256,-106 1280,-108 1298,-116',
+ 'M1352,-170C1322,-170 1302,-155 1302,-130C1302,-106 1322,-97 1354,-89C1388,-81 1408,-70 1408,-44C1408,-16 1384,0 1348,0C1322,0 1304,-8 1292,-22',
+ 'M1352,-170C1400,-170 1400,-132 1440,-132C1465,-132 1482,-144 1492,-162',
+ 'M1494,-286L1494,-55C1494,-18 1514,0 1546,0C1580,0 1615,-20 1640,-50'].join('');
+const LETP=new Path2D(LET);
+const BR=[[184,410,-194],[1412,1572,-194]]; // crossbars = bridges
+const SWIM='M52,-7C62,-2 72,0 80,0C130,0 160,-36 160,-85C160,-112 176,-114 196,-114C226,-114 238,-100 238,-70L238,-55C238,-18 258,0 290,0C322,0 336,-36 352,-36C366,-36 372,0 402,0C440,0 436,-60 482,-72C534,-84 590,-92 590,-124C590,-152 562,-170 526,-170C478,-170 446,-132 446,-85C446,-32 480,0 530,0C592,0 630,-40 662,-110C680,-150 710,-170 742,-170C776,-170 772,-136 806,-136C846,-136 860,-170 930,-170C968,-170 995,-112 1044,-112C1092,-112 1114,-170 1160,-170C1208,-170 1232,-112 1270,-112C1304,-112 1312,-170 1352,-170C1400,-170 1400,-132 1440,-132C1475,-132 1494,-120 1494,-80L1494,-55C1494,-18 1514,0 1546,0C1600,0 1630,-30 1668,-62';
+/* sample the swim path, then smooth it so the otter never pivots on a corner */
+const ns='http://www.w3.org/2000/svg',mk=d=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',d);return p};
+const sp=mk(SWIM),LEN=sp.getTotalLength(),N=Math.ceil(LEN/3),raw=[...Array(N+1)].map((_,i)=>{const p=sp.getPointAtLength(i/N*LEN);return[p.x,p.y]});
+const PTS=raw.map((_,i)=>{const r=Math.min(7,i,N-i);let x=0,y=0;for(let j=-r;j<=r;j++){x+=raw[i+j][0];y+=raw[i+j][1]}return[x/(2*r+1),y/(2*r+1)]});
+const at=s=>{const f=cl(s/LEN)*N,i=Math.min(N-1,f|0),k=f-i;return[mix(PTS[i][0],PTS[i+1][0],k),mix(PTS[i][1],PTS[i+1][1],k)]};
+const dir=(s,h=16)=>{const a=at(s-h),b=at(s+h);return Math.atan2(b[1]-a[1],b[0]-a[0])};
+/* ---------- the map around it ---------- */
+const lp=mk(LET),LL=lp.getTotalLength(),wet=[];for(let s=0;s<LL;s+=14){const p=lp.getPointAtLength(s);wet.push([p.x,p.y])}for(let a=0;a<6.3;a+=.3)wet.push([POND.x+80*Math.cos(a),POND.y+80*Math.sin(a)]);
+const dry=(x,y)=>{let m=1e9;for(const w of wet){const d=(w[0]-x)**2+(w[1]-y)**2;if(d<m)m=d}return Math.sqrt(m)};
+const roads=new Path2D(),lanes=new Path2D(),blocks=new Path2D(),trees=[],A=-.2,ca=Math.cos(A),sa=Math.sin(A),rot=(u,v)=>[828+u*ca-v*sa,-60+u*sa+v*ca];
+for(let i=-13;i<=13;i++){let a=rot(i*104,-900),b=rot(i*104,900);(i%3?lanes:roads).moveTo(...a);(i%3?lanes:roads).lineTo(...b)}
+for(let i=-10;i<=10;i++){let a=rot(-1300,i*76),b=rot(1300,i*76);(i%4?lanes:roads).moveTo(...a);(i%4?lanes:roads).lineTo(...b)}
+for(let i=-13;i<13;i++)for(let j=-10;j<10;j++)for(let k=0;k<3;k++){const w=20+rnd()*7,h=22+rnd()*26,u=i*104+13+k*28,v=j*76+12+(rnd()<.5?0:52-h),p=rot(u+w/2,v+h/2);if(rnd()<.85&&dry(...p)>66){const q=[[0,0],[w,0],[w,h],[0,h]].map(o=>rot(u+o[0],v+o[1]));blocks.moveTo(...q[0]);q.slice(1).forEach(o=>blocks.lineTo(...o));blocks.closePath()}}
+for(let i=0,n=0;i<9000&&n<300;i++){const x=-140+rnd()*1960,y=-400+rnd()*620,r=4.5+rnd()*5,d=dry(x,y);if(d>31+r&&d<54&&trees.every(o=>Math.hypot(o[0]-x,o[1]-y)>o[2]+r-1)&&!BR.some(b=>x>b[0]-90&&x<b[1]+90&&Math.abs(y-b[2])<30)){trees.push([x,y,r]);n++}}
+const appr=new Path2D('M196,-194C150,-198 150,-240 96,-262S-60,-262 -300,-330M404,-194C440,-198 440,-220 500,-240S700,-250 1000,-420M1564,-194C1610,-198 1620,-240 1700,-260S1860,-270 2160,-340');
+/* ---------- timing ---------- */
+const Z0=4.1,Z1=.65,ZM=1.95,C1=[867,-62],P=[34,-66],C0=[0,1].map(i=>P[i]+(C1[i]-P[i])*Z1/Z0);
+const CL1=.78,CL2=1.42,DROP=2.5,CLK=4.5; // presses and the docking
+const KS=[[0,0],[.14,-5],[.3,6],[.9,LEN*.07],[1.42,LEN*.225],[1.95,LEN*.62],[2.3,LEN*.915],[DROP+.12,LEN]];
+const swim=t=>{ // monotone cubic through the keys: one continuous swim, slow - fast - glide
+ if(t<=0)return 0;if(t>=DROP+.12)return LEN;let i=0;while(KS[i+1][0]<t)i++;
+ const d=j=>(KS[j+1][1]-KS[j][1])/(KS[j+1][0]-KS[j][0]),m=j=>{if(j==0)return 0;if(j==KS.length-1)return 90;const a=d(j-1),b=d(j);return a*b<=0?0:2*a*b/(a+b)};
+ const h=KS[i+1][0]-KS[i][0],u=(t-KS[i][0])/h,u2=u*u,u3=u2*u;
+ return(2*u3-3*u2+1)*KS[i][1]+(u3-2*u2+u)*h*m(i)+(-2*u3+3*u2)*KS[i+1][1]+(u3-u2)*h*m(i+1)};
+const smoothPos=t=>{let x=0,y=0,w=0;for(let j=-8;j<=8;j++){const p=at(swim(t+j*.045)),k=1-Math.abs(j)/9;x+=p[0]*k;y+=p[1]*k;w+=k}return[x/w,y/w]},F0=smoothPos(0);
+function camera(t){
+ if(t>=CLK){const k=travel(pr(t,CLK+.02,4.99)),z=Z1*Math.pow(Z0/Z1,k);return{z,x:P[0]+(C1[0]-P[0])*Z1/z,y:P[1]+(C1[1]-P[1])*Z1/z,k:1-k}}
+ const a=travel(pr(t,CL1+.03,CL1+.68)),b=pr(t,CL2+.03,CL2+1.05),e=travel(b)+.028*Math.sin(Math.PI*pr(b,.42,1))*(1-pr(b,.42,1))*1.5;
+ const z=Math.exp(mix(mix(Math.log(Z0),Math.log(ZM),a),Math.log(Z1),e)),f=smoothPos(t),w=soft(pr(t,CL2-.05,CL2+.8)),q=1-soft(pr(t,.2,1.3)),
+ x=f[0]+(C0[0]-F0[0])*q,y=f[1]+(C0[1]-F0[1])*q;
+ return{z,x:mix(x,C1[0],w),y:mix(y,C1[1],w),k:cl(e)}}
+const press=(t,c)=>t<c-.09||t>c+.2?0:t<c?soft((t-c+.09)/.09):1-soft((t-c)/.2);
+/* ---------- drawing ---------- */
+const rr=(x,y,w,h,r,f)=>{g.beginPath();g.roundRect(x,y,w,h,r);if(f){g.fillStyle=f;g.fill()}};
+const blob=(x,y,rx,ry,f,a=0)=>{g.beginPath();g.ellipse(x,y,rx,ry,a,0,7);g.fillStyle=f;g.fill()};
+const line=(pts,w,c)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.lineWidth=w;g.strokeStyle=c;g.stroke()};
+function parcel(x,y,s,a=0){g.save();g.translate(x,y);g.rotate(a);rr(-s,-s*.86,s*2,s*1.72,s*.22,C.box);rr(-s*.24,-s*.86,s*.48,s*1.72,0,C.bridge);g.restore()}
+/* otter on its back seen from above, head toward -y. sway bends the tail, hug squeezes the parcel */
+function otter(x,y,ang,m,sway,curl,kick,sub=0){
+ g.save();g.translate(x,y);g.rotate(ang);g.scale(m,m);g.lineCap='round';g.lineJoin='round';
+ g.save();g.globalAlpha*=.28;blob(2,5,29,47,'#061a5e');g.restore();
+ // tail: a tapered spine
+ const L=[],R=[];let px=0,py=30,a=Math.PI/2;for(let i=0;i<=14;i++){const k=i/14,w=mix(11,2.4,k*k*.6+k*.4);L.push([px-Math.sin(a)*-w,py-Math.cos(a)*w]);R.unshift([px+Math.sin(a)*-w,py+Math.cos(a)*w]);a+=(sway*(1-k*.3)+curl)*.075;px+=Math.cos(a)*3.9;py+=Math.sin(a)*3.9}
+ g.beginPath();[...L,...R].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=C.furD;g.fill();g.lineWidth=3;g.strokeStyle=C.furD;g.stroke();
+ // hind feet, webbed
+ for(const s of[-1,1]){g.save();g.translate(s*15,31);g.rotate(s*(-.45+kick*.35*s));blob(0,9,7,12,C.furD);g.restore()}
+ // body
+ g.beginPath();g.moveTo(0,-34);g.bezierCurveTo(20,-34,25,-8,25,8);g.bezierCurveTo(25,30,14,42,0,42);g.bezierCurveTo(-14,42,-25,30,-25,8);g.bezierCurveTo(-25,-8,-20,-34,0,-34);g.fillStyle=C.fur;g.fill();
+ blob(0,8,16.5,27,C.belly);
+ // head
+ for(const s of[-1,1]){blob(s*17,-46,5.4,5.4,C.furD);blob(s*16.4,-45.4,2.6,2.6,C.belly)}
+ blob(0,-42,20,18,C.fur);blob(0,-37.5,14.5,11,C.belly);
+ blob(-9.5,-45,2.5,2.9,'#23130a');blob(9.5,-45,2.5,2.9,'#23130a');
+ g.beginPath();g.moveTo(-5,-43);g.quadraticCurveTo(0,-46,5,-43);g.quadraticCurveTo(3,-37.5,0,-37.5);g.quadraticCurveTo(-3,-37.5,-5,-43);g.fillStyle='#23130a';g.fill();
+ g.beginPath();g.moveTo(-5,-34);g.quadraticCurveTo(-2,-31,0,-35);g.quadraticCurveTo(2,-31,5,-34);g.lineWidth=1.7;g.strokeStyle='#23130a';g.stroke();
+ // parcel and the arms round it
+ parcel(0,3,17,.05*sway);
+ for(const s of[-1,1]){g.beginPath();g.moveTo(s*21,-14);g.quadraticCurveTo(s*27,0,s*13,4+kick*s);g.lineWidth=9.5;g.strokeStyle=C.furD;g.stroke()}
+ g.restore()}
+const ring=(x,y,r,a,w)=>{if(a<=0)return;g.beginPath();g.arc(x,y,r,0,7);g.lineWidth=w;g.strokeStyle=`rgba(255,255,255,${a})`;g.stroke()};
+function wake(t,z){
+ const s=swim(t),v=(swim(t+.02)-swim(t-.02))/.04;const len=cl(v*.17,0,300);if(len<8||t>3.2)return;
+ g.lineCap='butt';for(const sd of[-1,1])for(let i=0;i<22;i++){const k0=i/22,k1=(i+1)/22,q=k=>{const u=s-9-k*len;if(u<0)return null;const p=at(u),a=dir(u),o=sd*Math.min(17,4+k*len*.2);return[p[0]-Math.sin(a)*o,p[1]+Math.cos(a)*o]},a=q(k0),b=q(k1);if(a&&b)line([a,b],mix(5,1.2,k0),`rgba(255,255,255,${.75*(1-k0)**1.3})`)}g.lineCap='round'}
+function bridge(b,t,near,i){
+ const [x0,x1,y]=b,cx=(x0+x1)/2;let hop=0;for(const c of(i?[HIT[2]]:[HIT[0],HIT[1]])){const d=t-c;if(d>-.03&&d<.7)hop+=Math.exp(-6*Math.max(0,d))*Math.sin(cl((d+.03)/.09)*Math.PI/2)*Math.cos(Math.max(0,d-.06)*17)}
+ g.save();g.translate(cx,y-hop*9);g.scale(1+hop*.03,1+hop*.1);const w=x1-x0;
+ g.save();g.globalAlpha=.32;rr(-w/2+3,-15+7+hop*8,w-6,33,16,'#06205f');g.restore();
+ rr(-w/2,-17,w,34,17,C.bridge);
+ if(near>.02){g.globalAlpha=near;for(let x=-w/2+20;x<w/2-12;x+=11)line([[x,-13],[x,13]],1,C.bridgeD);line([[-w/2+14,-13],[w/2-14,-13]],2.2,'#ffd2c4');line([[-w/2+14,13],[w/2-14,13]],2.2,'#ffd2c4')}
+ g.restore()}
+/* when does the otter pass each stem's bridge? nearest approach, found once */
+const HIT=[[238,-120],[356,-60],[1494,-130]].map(q=>{let b=0,m=1e9;for(let t=0;t<2.6;t+=.005){const p=at(swim(t)),d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<m){m=d;b=t}}return b});
+function chrome(t){
+ // leaves on the second press, comes home with the closing zoom; each piece on its own beat
+ const off=d=>t<CLK?leave(pr(t,CL2+.08+d,CL2+.5+d)):1-arrive(pr(t,CLK+.1+d*.6,4.97));
+ const card=(x,y,w,h,r)=>{g.save();g.shadowColor='rgba(16,50,40,.20)';g.shadowBlur=30*DPR;g.shadowOffsetY=10*DPR;rr(x,y,w,h,r,'#fff');g.restore()};
+ const o1=off(0),o2=off(.05),o3=off(.1);
+ if(o3<1){g.save();g.translate(0,-130*o3);card(32,32,372,60,30);g.lineCap='round';g.beginPath();g.arc(64,60,8.5,0,7);g.lineWidth=3.6;g.strokeStyle=C.ink;g.stroke();line([[70.5,66.5],[76,72]],3.6,C.ink);rr(94,56,150,12,6,'#cfdac9');
+  g.restore();
+  g.save();g.translate(0,-130*o2);card(1188,32,60,60,30);g.beginPath();g.arc(1218,62,24,0,7);g.fillStyle='#ffd9cc';g.fill();g.save();g.clip();blob(1218,57,9,9.5,C.bridge);blob(1218,86,18,17,C.bridge);g.restore();g.restore()}
+ if(o1<1){g.save();g.translate(140*o1,0);const x=1184,y=316,w=64,h=132;card(x,y,w,h,20);
+  const p1=press(t,CL1)+press(t,CL2);if(p1>0){g.globalAlpha=p1;rr(x+6,y+h/2+5,w-12,h/2-11,14,'#dbe6ff');g.globalAlpha=1}
+  line([[x+16,y+h/2],[x+w-16,y+h/2]],2,'#e4ebdf');g.lineCap='round';const cx=x+w/2,k=1-.12*p1;line([[cx-10,y+34],[cx+10,y+34]],4.4,C.ink);line([[cx,y+24],[cx,y+44]],4.4,C.ink);line([[cx-10*k,y+98],[cx+10*k,y+98]],4.4,C.ink);g.restore()}
+ if(o2<1){g.save();g.translate(0,210*o2);const x=808,y=556,w=440,h=132;card(x,y,w,h,26);
+  rr(x+20,y+20,92,92,18,'#e3f1d3');parcel(x+66,y+66,27,-.12);
+  rr(x+134,y+30,168,14,7,C.ink);rr(x+134,y+56,104,11,5.5,'#cfdac9');
+  const f=t<CLK?swim(t)/LEN:0,tx=x+138,tw=w-166,ty=y+98;g.lineCap='round';line([[tx,ty],[tx+tw,ty]],8,'#dfe8d8');line([[tx,ty],[tx+.5+tw*(.06+.94*cl(f*1.0)),ty]],8,C.river);
+  const hx=tx+tw*(.06+.94*cl(f));blob(hx,ty,10,10,'#fff');g.lineWidth=5;g.strokeStyle=C.river;g.beginPath();g.arc(hx,ty,9,0,7);g.stroke();
+  rr(x+w-76,y+28,48,18,9,'#ffd9cc');g.restore()}}
+const PS=[W/2+(P[0]-C1[0])*Z1,H/2+(P[1]-C1[1])*Z1],MIN=[1226,424];
+function cursor(t){
+ let x,y;
+ if(t<CL2+.16){const k=travel(pr(t,.08,CL1-.1));x=mix(PS[0],MIN[0],k);y=mix(PS[1],MIN[1],k)-Math.sin(Math.PI*k)*46}
+ else if(t<3){const k=leave(pr(t,CL2+.16,CL2+.62));x=MIN[0]+k*130;y=MIN[1]+k*70}
+ else{const k=travel(pr(t,4.16,CLK-.05));x=mix(-60,PS[0],k);y=mix(520,PS[1],k)+Math.sin(Math.PI*k)*20}
+ const p=press(t,CL1)+press(t,CL2)+press(t,CLK);
+ const d=t-CLK;if(d>0&&d<.42){const k=arrive(d/.42);g.beginPath();g.arc(PS[0],PS[1],8+52*k,0,7);g.lineWidth=5*(1-k)+1;g.strokeStyle=`rgba(13,42,120,${.7*(1-k)})`;g.stroke()}
+ g.save();g.translate(x,y);g.scale(1.75*(1-.14*p),1.75*(1-.14*p));g.beginPath();g.moveTo(0,0);g.lineTo(0,20.5);g.lineTo(4.7,16.2);g.lineTo(7.9,23.6);g.lineTo(11.6,22);g.lineTo(8.5,14.8);g.lineTo(14.8,14.4);g.closePath();
+ g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=7*DPR;g.shadowOffsetY=3*DPR;g.lineJoin='round';g.lineWidth=3.4;g.strokeStyle='#fff';g.stroke();g.restore();g.fillStyle='#101418';g.fill();g.restore()}
+const FONT='600 50px ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif';
+function tagline(t,cam){
+ const words=['Parcels','by','river.'],out=t>=CLK?1-pr(t,CLK+.02,CLK+.16):1;if(t<2||out<=0)return;
+ g.font=FONT;g.textBaseline='alphabetic';g.fillStyle=C.ink;const sp=13,sc=cam.z/Z1,x0=W/2+(-20-cam.x)*cam.z,y0=H/2+(150-cam.y)*cam.z;let x=0;
+ g.save();g.globalAlpha=out;g.translate(x0,y0);g.scale(sc,sc);
+ words.forEach((w,i)=>{const a=t-(2.44+i*.08),k=a<=0?0:spring(a,.62,13),wd=g.measureText(w).width;if(a>0){g.save();g.beginPath();g.rect(x-4,-52,wd+10,70);g.clip();g.fillText(w,x,64*(1-k));g.restore()}x+=wd+sp});g.restore()}
+function seek(t){
+ t=((t%DUR)+DUR)%DUR;const cam=camera(t),z=cam.z,near=soft(cl(Math.log(z/.95)/Math.log(3))),mid=soft(cl(Math.log(z/Z1)/Math.log(3)));
+ g.setTransform(DPR,0,0,DPR,0,0);g.globalAlpha=1;g.fillStyle=C.land;g.fillRect(0,0,W,H);
+ g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-cam.x,-cam.y);g.lineCap='round';g.lineJoin='round';
+ // streets
+ g.globalAlpha=mix(.0,1,mid);g.fillStyle=C.block;g.fill(blocks);
+ g.globalAlpha=mix(.34,1,mid);g.strokeStyle=C.road;g.lineWidth=5;g.stroke(lanes);g.lineWidth=11;g.stroke(roads);
+ g.globalAlpha=1;
+ // riverside park
+ g.strokeStyle=C.park;g.fillStyle=C.park;g.lineWidth=SW+mix(44,62,mid);g.stroke(LETP);
+ const gr=t<CLK?mix(0,1,spring(t-DROP+.16,.4,12)):1,pond=mix(SW/2,POND.r,gr);
+ g.beginPath();g.arc(POND.x,POND.y,pond+mix(22,31,mid),0,7);g.fill();
+ g.globalAlpha=mid;g.strokeStyle=C.road;g.lineWidth=15;g.stroke(appr);g.globalAlpha=1;
+ if(near>.01){g.globalAlpha=near;for(const q of trees){blob(q[0]+1.4,q[1]+2,q[2],q[2],'#7db45e')}for(const q of trees){blob(q[0],q[1],q[2],q[2],C.park2);blob(q[0]-q[2]*.25,q[1]-q[2]*.3,q[2]*.5,q[2]*.5,'#a9d98a')}g.globalAlpha=1}
+ // water
+ if(near>.01){g.globalAlpha=near;g.strokeStyle='#eef7d9';g.lineWidth=SW+7;g.stroke(LETP);g.globalAlpha=1}
+ g.strokeStyle=C.river;g.lineWidth=SW;g.stroke(LETP);g.beginPath();g.arc(POND.x,POND.y,pond,0,7);g.fillStyle=C.river;g.fill();
+ g.globalAlpha=near;g.strokeStyle=C.river2;g.lineWidth=SW*.62;g.stroke(LETP);g.globalAlpha=1;
+ // current: short glints drifting downstream, a whole number of laps per loop
+ for(let i=0;i<46;i++){const u=((i/46+t/DUR*(2/46)*(1+(i%2)))%1),s=u*(LEN-60),a=Math.min(1,u*14,(1-u)*14),o=(hash(i)-.5)*22*near,l=9+hash(i+50)*15;if(t<2.7&&t>.1&&Math.abs(s-swim(t))<40)continue;const q=[];for(let k=0;k<=5;k++){const p=at(s+k/5*l),d=dir(s+k/5*l);q.push([p[0]-Math.sin(d)*o,p[1]+Math.cos(d)*o])}line(q,2.6,`rgba(140,180,255,${a*mix(0,.75,near)*(i%2&&near<.5?mix(0,1,near*2):1)})`)}
+ // harbour water
+ const pd=t-DROP;if(t<CLK+.3){for(let i=0;i<3;i++){const d=(pd-i*.13)/.9;if(d>0&&d<1)ring(POND.x,POND.y,mix(20,POND.r-6,arrive(d)),.75*(1-d),mix(9,2,d))}
+  if(pd>.7){const fade=soft(pr(pd,.7,1.1)),ph=t/2.5%1;ring(POND.x,POND.y,POND.r*.9*(.72+.26*ph),.4*fade*Math.sin(Math.PI*ph),3)}}
+ // splash droplets thrown as he docks
+ if(pd>-.06&&pd<.62)for(let i=0;i<11;i++){const a=-2.9+i/10*3.0+hash(i)*.3,k=(pd+.06)/(.42+hash(i+9)*.24);if(k<1){const r=POND.r*.7+(44+hash(i+3)*60)*arrive(k),yy=-(hash(i+5)*50+30)*Math.sin(Math.PI*k)*.6;blob(POND.x+Math.cos(a)*r,POND.y+Math.sin(a)*r+yy,8*(1-k)+1.5,8*(1-k)+1.5,i%3?C.river:C.river3)}}
+ wake(t,z);
+ // the courier. Like any map marker he keeps his size on screen while the map scales beneath him
+ const s=swim(t),bob=Math.sin(t/DUR*2*Math.PI*4),ms=mix(.93,1.62,mid);
+ if(t<CLK+.35){const p=at(s),v=cl((swim(t+.03)-swim(t-.03))/.06/1500),dock=spring(t-DROP+.1,.45,8.5);
+  let a=dir(Math.min(s,LEN-24),18)+Math.PI/2;const end=.2;let da=((end-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;a+=da*dock;const cx=mix(p[0],POND.x-4,cl(dock)),cy=mix(p[1],POND.y-3,cl(dock));
+  const st=1-.16*Math.sin(Math.PI*pr(t,.04,.3));
+  if(t<.8||pd>.3)ring(cx,cy,(44+6*bob)*1/z*ms*.9,t<.8?.35*(1-pr(t,.1,.7)):0,2.5/z);
+  g.save();g.translate(cx,cy);g.scale(1,1);otter(0,0,a+(t<DROP?.05*Math.sin(t*14)*soft(pr(t,.1,.4)):.05*bob*dock),ms/z*(pd>0?1:st),Math.sin(t*(t<DROP?15:0)+0)*mix(1,.3,v)*(1-cl(dock))*pr(t,.05,.35)+(bob*.35)*(t<.35||t>DROP?1-(t<.35?pr(t,.05,.35):0):0),1.95*cl(dock),t<DROP?Math.sin(t*26)*pr(t,.1,.35)*(1-cl(dock)):0);g.restore()}
+ // the next parcel: another otter surfaces upstream
+ if(t>=CLK){const p=at(0),d=t-CLK-.12,k=d<=0?0:spring(d*1.9,.6,11)*1;if(d>0){ring(p[0],p[1],mix(6,30,arrive(cl(d/.36))),.8*(1-cl(d/.36)),2);ring(p[0],p[1],(44+6*bob)/z*ms*.9,.35*pr(d,.2,.36),2.5/z);const kk=mix(k,1,pr(t,4.9,5));otter(p[0],p[1],dir(0,18)+Math.PI/2,ms/z*kk,bob*.35,0,0)}}
+ BR.forEach((b,i)=>bridge(b,t,near,i));
+ g.restore();
+ tagline(t,cam);chrome(t);cursor(t)}
+window.seek=seek;
+/* ---------- player ---------- */
+const fit=()=>{const k=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`scale(${k}) translate(-50%,-50%)`};addEventListener('resize',fit);fit();
+window.ready=(async()=>{try{await document.fonts.load(FONT)}catch(e){}seek(calm?3.8:0)})();
+if(clean||calm)document.documentElement.classList.add('clean');
+if(!clean&&!calm){let on=true,t=0,last=0;const b=document.querySelector('button'),r=document.querySelector('input'),ic=b.querySelector('path'),set=v=>{on=v;ic.setAttribute('d',v?'M2 1h4v12H2zM8 1h4v12H8z':'M3 1l10 6-10 6z');document.getElementById('ctl').classList.toggle('on',!v)};set(true);
+ b.onclick=()=>set(!on);r.oninput=()=>{set(false);t=+r.value;seek(t)};addEventListener('keydown',e=>{if(e.code=='Space'){e.preventDefault();set(!on)}});
+ const loop=n=>{const d=Math.min(.1,(n-(last||n))/1000);last=n;if(on){t=(t+d)%DUR;seek(t);r.value=t}requestAnimationFrame(loop)};window.ready.then(()=>requestAnimationFrame(loop))}
+</script></body></html>

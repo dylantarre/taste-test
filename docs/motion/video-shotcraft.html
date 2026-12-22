@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!-- NOTE: Otters hold paws while they sleep so the river can't separate them. The double t in Otterpost is two of
+those otters, seen from above. One drifts past, they catch paws (the shared crossbar), and the word piles up against
+them like timber on the current. The last t floats in late, hugging the parcel that is its crossbar.
+
+Harness rules that drove it (video-shotcraft):
+ - Q5 / R3: one hero with a full arc before anything else happens, held close and allowed to breathe.
+ - ui-to-brand-morph: the thing you were watching turns out to be the logo (cause, not a cut). No letters fade or type on.
+ - R2: a group arrives on a physical metaphor (log jam), each gap shorter than the last, nothing at constant speed.
+ - R4 / Q3: no whole-frame shake. Impacts move only the letters, passed along the word from neighbour to neighbour.
+ - logo-shrink-wordmark-lockup: camera pulls back about 2.5x with a small brake overshoot, and the lockup then holds.
+ - R1: name and line rest for a full 1.5 s. Principle 2: every color and the small line come from the same drawn alphabet.
+Runners-up: line-carry-transition (river line becomes parcel string), riso-misregistration-hit.
+Skipped: Remotion, page captures, audio and SFX, stills CLI, reviewer agent, workbench, publishing and showcase steps.
+All lettering is drawn here; no font is used. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otterpost</title>
+<style>
+html,body{margin:0;height:100%;background:#7cc9bd;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:1280px;height:720px;display:block}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px 16px;opacity:.0;transition:opacity .2s}
+body:hover #ui,#ui:focus-within{opacity:1}
+#ui button{width:36px;height:36px;border:0;border-radius:50%;background:#2c150e;color:#fbead0;cursor:pointer;padding:0;display:grid;place-items:center}
+#ui input{flex:1;accent-color:#2c150e;height:20px}
+#ui :focus-visible{outline:3px solid #fbead0;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="stage" role="img" aria-label="Otterpost. Parcels by river."><canvas id="w"></canvas><canvas id="c"></canvas></div>
+<div id="ui"><button id="pp" aria-label="Pause"></button><input id="sc" type="range" min="0" max="5" step="0.001" value="0" aria-label="Scrub"></div>
+<script>
+'use strict';
+/* ---------- time table (s) ----------
+ 0.00-0.85  two otters, a gap between paws. B drifts in, both stretch.
+ 0.85       CATCH. B's momentum swings the pair; it rings down over ~0.6
+ 0.95-2.10  camera lifts; o from the left, then e r p o s jam in, gaps closing
+ 2.10-2.42  a beat of open water, then the third otter coasts in with the parcel
+ 2.42       THUD. Runs back along the word. The pair look up.
+ 2.10-2.85  the line drifts in and stacks against the p
+ 3.00-4.50  hold: breathing, ripples, eyes close again
+ 4.50-5.00  paws slip, camera sinks back to the opening frame */
+const TC=.85, TH=2.42, DUR=5, TAU=Math.PI*2;
+const INK='#2c150e', INK2='#5b3020', CREAM='#fbe6c8', RED='#d8361c', RED2='#ae2613';
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x, mix=(a,b,k)=>a+(b-a)*k;
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, ss=x=>x*x*(3-2*x);
+const osc=(k,amp,w,d)=>k<=0?0:amp*Math.exp(-d*k)*Math.sin(w*k);
+const cyc=(t,n,ph=0)=>Math.sin(TAU*(t*n/DUR)+ph);
+
+/* ---------- lettering: skeletons with a width at every point ---------- */
+function sample(P,n=14){const o=[],g=i=>P[clamp(i,0,P.length-1)];
+  for(let i=0;i<P.length-1;i++){const a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);
+    for(let j=0;j<n;j++){const u=j/n,u2=u*u,u3=u2*u;
+      o.push([0,1,2].map(q=>.5*(2*b[q]+(c[q]-a[q])*u+(2*a[q]-5*b[q]+4*c[q]-d[q])*u2+(3*b[q]-a[q]-3*c[q]+d[q])*u3)));}}
+  o.push(P[P.length-1].slice());return o}
+function brush(P,n){const s=sample(P,n),L=[],R=[],p=new Path2D();
+  for(let i=0;i<s.length;i++){const a=s[Math.max(0,i-1)],b=s[Math.min(s.length-1,i+1)];
+    const dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy)||1,h=s[i][2]/2;
+    L.push([s[i][0]-dy/m*h,s[i][1]+dx/m*h]);R.push([s[i][0]+dy/m*h,s[i][1]-dx/m*h]);}
+  const A=Math.atan2(L[0][1]-s[0][1],L[0][0]-s[0][0]),e=s.length-1,B=Math.atan2(R[e][1]-s[e][1],R[e][0]-s[e][0]);
+  p.moveTo(...R[0]);for(const q of R)p.lineTo(...q);
+  p.arc(s[e][0],s[e][1],Math.abs(s[e][2]/2),B,B+Math.PI);
+  for(const q of L.reverse())p.lineTo(...q);
+  p.arc(s[0][0],s[0][1],Math.abs(s[0][2]/2),A,A+Math.PI);p.closePath();return p}
+function ring(cx,cy,a,b,ia,ib,tilt=-.26){const p=new Path2D();p.ellipse(cx,cy,a,b,0,0,TAU);p.closePath();
+  const q=new Path2D();q.ellipse(cx,cy,ia,ib,tilt,0,TAU);p.addPath(q);p.eo=true;return p}
+const G={
+ o:{w:216,p:[ring(108,-101,108,107,39,63)]},
+ e:{w:208,p:[brush([[44,-86,30],[104,-93,30],[170,-104,34]]),
+     brush([[173,-108,46],[158,-154,50],[108,-178,54],[54,-154,66],[35,-100,70],[52,-44,66],[104,-24,56],[156,-36,42],[190,-66,26]])]},
+ r:{w:158,p:[brush([[36,-172,68],[35,-100,68],[35,-34,70]]),brush([[44,-92,26],[60,-138,40],[92,-170,56],[129,-170,68]])]},
+ p:{w:222,p:[brush([[35,-172,68],[35,-40,68],[35,100,66]]),ring(116,-101,106,107,38,63)]},
+ s:{w:174,p:[brush([[144,-152,38],[118,-174,46],[78,-180,52],[42,-158,60],[46,-122,66],[88,-102,68],[130,-78,66],[132,-42,60],[94,-24,54],[50,-26,48],[20,-52,34]])]},
+};
+/* small line: same hand, lighter brush */
+const W=43,g={
+ P:{w:178,p:[brush([[24,-262,W],[24,-130,W],[24,-22,W]]),brush([[24,-262,W-4],[92,-263,W-4],[146,-236,W+2],[150,-176,W+4],[104,-136,W-2],[28,-132,W-6]])]},
+ a:{w:186,p:[ring(90,-100,90,102,45,64,-.12),brush([[164,-180,W],[164,-100,W],[166,-22,W]])]},
+ r:{w:118,p:[brush([[22,-180,W],[22,-100,W],[22,-22,W]]),brush([[26,-104,22],[44,-154,32],[74,-180,38],[98,-178,W]])]},
+ c:{w:158,p:[brush([[142,-150,36],[94,-181,W-4],[40,-154,W+2],[22,-100,W+4],[42,-44,W+2],[94,-20,W-3],[144,-50,30]])]},
+ e:{w:174,p:[brush([[28,-90,26],[90,-94,26],[150,-102,28]]),brush([[151,-106,34],[138,-156,38],[90,-181,W-4],[40,-154,W+2],[22,-100,W+4],[40,-44,W+2],[90,-20,W-3],[136,-32,34],[160,-58,24]])]},
+ l:{w:46,p:[brush([[22,-268,W],[22,-140,W],[22,-22,W]])]},
+ s:{w:142,p:[brush([[122,-156,30],[72,-183,W-6],[26,-156,W],[42,-116,W+2],[92,-92,W+3],[122,-54,W],[84,-19,W-4],[42,-22,W-7],[16,-46,28]])]},
+ b:{w:184,p:[brush([[22,-268,W],[22,-140,W],[22,-22,W]]),ring(94,-100,90,102,45,64,-.12)]},
+ y:{w:172,p:[brush([[22,-180,W],[50,-104,W],[86,-30,W-6]]),brush([[150,-180,W-2],[112,-76,W-2],[74,20,W-3],[44,58,W-5],[8,62,30]])]},
+ i:{w:46,p:[brush([[22,-180,W],[22,-100,W],[22,-22,W]]),brush([[22,-252,50],[22.5,-252,50]])]},
+ v:{w:172,p:[brush([[22,-180,W],[52,-96,W],[86,-28,W-2]]),brush([[150,-180,W-3],[118,-96,W-3],[86,-28,W-2]])]},
+ '.':{w:52,p:[brush([[26,-24,50],[26.5,-24,50]])]}, ' ':{w:62,p:[]}};
+/* layout, word units. baseline y = 0 */
+const X={};{let x=0;X.o1=x;x+=216+92;X.A=x;x+=166;X.B=x;X.e=x+110;x=X.e+208+16;X.r=x;x+=164+13;X.p=x;x+=222+13;X.o2=x;x+=216+13;X.s=x;x+=166+96;X.T=x;x+=92;X.end=x}
+const S=1112/X.end, BASE=418, LEFT=(1280-1112)/2;           // logo-scale px per unit
+const LINE='Parcels by river.';
+const SP=[];let LS;{let x=0;const kern={'P':-6,'y':-4,'v':-8,'r':-4};for(const ch of LINE){SP.push(x);x+=g[ch].w+(ch==' '?0:25)+(kern[ch]||0)}
+  const x0=X.p+68+30, W0=X.end-x0-8; LS=W0/(x-25); for(let i=0;i<SP.length;i++)SP[i]=x0+SP[i]*LS}
+const LB=122;                                               // line baseline, word units
+const jam=[['o1','o',1.14,-1,60,-.5],['e','e',1.26,1,-46,.55],['r','r',1.45,1,60,-.6],['p','p',1.62,1,-40,.42],['o2','o',1.76,1,56,-.7],['s','s',1.88,1,-52,.6]];
+
+/* ---------- choreography: every pose is a function of t ---------- */
+// coast in: fast far away, slowed by water, meets its place with speed left over, then rings down
+function coast(t,T,v,a,w=10,d=5.5){const s=T-t;return s>0?v*s+a*s*s:-osc(-s,v/w,w,d)}
+function shove(t,x){ // impacts travel through neighbours
+  let o=0;for(const[id,,T,dir]of jam){const dist=Math.abs(x-X[id]);if(dir>0&&x<X[id])o-=osc(t-T-dist/6500,7*Math.exp(-dist/420),13,7)}
+  if(x<X.T)o-=osc(t-TH-(X.T-x)/5200,17*Math.exp(-(X.T-x)/1100),12,5.5);
+  return o}
+const back=t=>io(seg(t,4.5,5));
+function otters(t){
+  const k=back(t), u=clamp(t/TC), q=u*u*(1.6-.6*u);
+  const gap=1-q, v=1.4/TC;                         // q'(1)=1.4
+  const ring1=(w,d)=>-osc(t-TC,v/w,w,d);
+  const m=t<TC?gap:ring1(9,4.2)*(1-k)+k;            // 1 = drifting apart, 0 = home
+  const mr=t<TC?gap:ring1(7.5,3.4)*(1-k)+k;
+  const hold=1-Math.max(gap*(t<TC),k);
+  const A={x:X.A-52*m+shove(t,X.A),y:16*m+cyc(t,2,.4)*2.2,r:-.27*mr+cyc(t,1,1)*.012,tail:cyc(t,3,0)*(.5+.5*Math.abs(clamp(m,-1,1)))};
+  const B={x:X.B+112*m+shove(t,X.B),y:-30*m+cyc(t,2,2.2)*2.2,r:.36*mr+cyc(t,1,3)*.012,tail:cyc(t,3,2)*(.5+.5*Math.abs(clamp(m,-1,1)))};
+  const C=[(A.x+B.x)/2,-176+(A.y+B.y)/2];
+  const reach=t<TC?ss(seg(t,.3,TC)):1-ss(seg(t,4.5,4.72));
+  const pa=[A.x+92+cyc(t,2)*3,-176+A.y-4+cyc(t,3,1)*4], pb=[B.x-88,-176+B.y+10+cyc(t,3,2.6)*4];
+  A.paw=[mix(pa[0],C[0],reach),mix(pa[1],C[1],reach)];B.paw=[mix(pb[0],C[0],reach),mix(pb[1],C[1],reach)];
+  // third otter
+  const s=coast(t,TH,560,420,16,6), leave=k*k*1100;
+  const TT={x:X.T+s+leave,y:(t<TH?-90*Math.sin(clamp((TH-t)*2.2,0,2.6)):osc(t-TH,6,8,3.5))+cyc(t,2,4)*2.2+leave*.1,r:(t<TH?1.15*(TH-t)*(1+.5*(TH-t)):-osc(t-TH,.13,8,3.6))+cyc(t,1,5)*.012+k*.5,tail:cyc(t,3,4)};
+  const wake=seg(t,TH+.05,TH+.17)*(1-seg(t,3.75,3.9)), dip=x=>1-Math.max(0,1-Math.abs(t-x)/.09);
+  A.eye=wake*dip(3.1);B.eye=Math.max(1-seg(t,TC+.12,TC+.26),wake*dip(3.18),seg(t,4.55,4.7));TT.eye=0;
+  A.look=wake;B.look=t<TC+.3||t>4.5?-1:wake;TT.look=0;
+  return{A,B,TT,C,touch:t>=TC-.02&&t<4.56}}
+function letters(t){const k=back(t);return jam.map(([id,ch,T,dir,dy,rot],i)=>{
+  const x=X[id],s=T-t,far=k*k*(700+i*40);
+  return{ch,x:x+dir*coast(t,T,430,330,18,7.5)+dir*far+shove(t,x),
+    y:(s>0?dy*Math.sin(clamp(s*2.4,0,2.8)):-osc(-s,dy*.13,9,4))+cyc(t,2,i*1.7)*2+far*.12*(i%2?1:-1),
+    r:(s>0?rot*s*(1+.4*s):-osc(-s,rot*.11,9,4.2))+cyc(t,1,i*2.1)*.009+k*k*rot*.6}})}
+function small(t){const k=back(t);let n=0;return[...LINE].map((ch,i)=>{
+  const T=2.2+.75*(1-Math.pow(1-i/16,1.35)),s=T-t;
+  const far=k*k*(600+i*14);
+  return{ch,x:SP[i]+coast(t,T,300,900,14,9)+far,y:LB+(s>0?30*Math.sin(s*7)*clamp(s*3):-osc(-s,3.2,14,8))+cyc(t,2,i*.55)*1.1+far*.35,r:s>0?.5*Math.sin(s*6)*clamp(s*3):-osc(-s,.06,14,8)}})}
+function camera(t){const k=back(t);
+  const z1=2.5, p=io(seg(t,.9,2.02)), brake=t>1.8?Math.sin(Math.PI*seg(t,1.8,2.45))*.018*(1-k):0;
+  let q=p*(1-k); const lz=Math.exp(mix(Math.log(z1),0,q))*(1-brake)*(1+.02*Math.sin(Math.PI*seg(t,0,.95)));
+  const mx=LEFT+(X.A+X.B)/2*S+10,my=BASE-146*S;    // centre between the pair
+  const f=clamp((1/lz-1/z1)/(1-1/z1),0,1.1);       // keep the pull-back anchored in one straight move
+  return{z:lz,x:mix(mx,640,f),y:mix(my,360,f)}}
+
+/* ---------- drawing ---------- */
+const stage=document.getElementById('stage'),cv=document.getElementById('c'),wc=document.getElementById('w');
+const DPR=Math.min(2,Math.max(1,window.devicePixelRatio||1));
+cv.width=wc.width=1280*DPR;cv.height=wc.height=720*DPR;
+const cx=cv.getContext('2d');
+const MW=320,MH=180,mc=document.createElement('canvas');mc.width=MW;mc.height=MH;const mx=mc.getContext('2d',{willReadFrequently:true});
+const world=(c,cam,k)=>{c.setTransform(k*cam.z*S,0,0,k*cam.z*S,k*(640+(LEFT-cam.x)*cam.z),k*(360+(BASE-cam.y)*cam.z))};
+const fill=(c,p)=>c.fill(p,p.eo?'evenodd':'nonzero');
+function glyph(c,G,o,sc,cx0,cy0){c.save();c.translate(o.x+cx0*sc,o.y+cy0*sc);c.rotate(o.r);c.scale(sc,sc);c.translate(-cx0,-cy0);c.strokeStyle=c.fillStyle;c.lineWidth=2.4;c.lineJoin='round';for(const p of G.p){fill(c,p);c.stroke(p)}c.restore()}
+// arm from shoulder to paw in the otter's own space
+function arm(sx,sy,px,py,bend,w=44){const dx=px-sx,dy=py-sy,m=Math.hypot(dx,dy)||1;
+  return brush([[sx,sy,w+8],[mix(sx,px,.5)-dy/m*bend,mix(sy,py,.5)+dx/m*bend,w-3],[px,py,w+1]],10)}
+const toLocal=(o,p)=>{const x=p[0]-o.x,y=p[1]+176-o.y,c=Math.cos(o.r),s=Math.sin(o.r);return[x*c+y*s,-x*s+y*c-176]};
+function otter(c,o,kind,flat,t){
+  c.save();c.translate(o.x,o.y-176);c.rotate(o.r);c.translate(0,176);
+  const tw=o.tail*7;
+  c.fillStyle=flat?'#000':INK;
+  // body runs into the tail: the hook of the t
+  c.fill(brush([[0,-238,64],[0,-190,74],[-1,-130,82],[0,-80,78],[7,-46,62],[26,-25,49],[52,-21+tw*.3,39],[75,-35+tw*.7,25],[88,-56+tw,11]],10));
+  // hind feet
+  c.fill(brush([[-22,-62,30],[-33,-36,25],[-37,-17,20]],6));
+  // free arm
+  if(kind=='A')c.fill(arm(-14,-176,-55,-176,2)); if(kind=='B')c.fill(arm(14,-176,58,-176,-2));
+  // holding arm
+  if(kind!='T'){const p=toLocal(o,o.paw);c.fill(arm(kind=='A'?14:-14,-176,p[0],p[1],kind=='A'?-3:3))}
+  if(!flat){ // belly
+    const br=1+.03*cyc(t,2,o.x);c.fillStyle=INK2;c.beginPath();c.ellipse(-1,-112,23*br,46,0,0,TAU);c.fill()}
+  if(kind=='T'){ // the parcel is the crossbar
+    c.fillStyle=flat?'#000':RED;c.beginPath();c.roundRect(-80,-211,160,72,7);c.fill();
+    if(!flat){c.fillStyle=RED2;c.beginPath();c.roundRect(-80,-151,160,12,[0,0,7,7]);c.fill();
+      c.strokeStyle=CREAM;c.lineWidth=6.5;c.lineCap='butt';c.beginPath();c.moveTo(-80,-176);c.lineTo(80,-176);c.moveTo(0,-211);c.lineTo(0,-139);c.stroke();
+      c.lineWidth=5.5;c.lineCap='round';c.beginPath();c.moveTo(0,-176);c.bezierCurveTo(-8,-204,-36,-198,-24,-184);c.bezierCurveTo(-18,-177,-6,-176,0,-176);c.bezierCurveTo(8,-204,36,-198,24,-184);c.bezierCurveTo(18,-177,6,-176,0,-176);c.stroke();
+      c.fillStyle=INK;c.fill(brush([[-30,-128,30],[-50,-136,30],[-48,-158,30]],8));c.fill(brush([[30,-128,30],[50,-136,30],[48,-158,30]],8))}
+  }
+  // head
+  c.translate(0,-262);c.rotate((kind=='A'?.05:kind=='B'?-.05:-.06)+o.look*.07+cyc(t,1,o.x)*.02);
+  c.fillStyle=flat?'#000':INK;
+  c.beginPath();c.ellipse(-37,-21,13,13,0,0,TAU);c.ellipse(37,-21,13,13,0,0,TAU);c.fill();
+  c.beginPath();c.ellipse(0,0,47,42,0,0,TAU);c.fill();
+  if(!flat){const lk=o.look*2.5;
+    c.fillStyle=INK2;c.beginPath();c.ellipse(-37,-21,5.5,5.5,0,0,TAU);c.ellipse(37,-21,5.5,5.5,0,0,TAU);c.fill();
+    c.fillStyle=CREAM;c.beginPath();c.ellipse(-12+lk,13,16,13,.1,0,TAU);c.ellipse(12+lk,13,16,13,-.1,0,TAU);c.ellipse(lk,22,13,10,0,0,TAU);c.fill();
+    c.fillStyle=INK;c.beginPath();c.ellipse(lk,4.5,9,6.2,0,0,TAU);c.fill();
+    c.strokeStyle=INK;c.lineWidth=2.6;c.lineCap='round';c.beginPath();c.moveTo(lk,9);c.lineTo(lk,15);c.moveTo(lk-8,16);c.quadraticCurveTo(lk-4,20.5,lk,15);c.quadraticCurveTo(lk+4,20.5,lk+8,16);c.stroke();
+    c.strokeStyle=CREAM;c.fillStyle=CREAM;c.lineWidth=3.6;
+    for(const s of[-1,1]){const ex=s*22+lk*.6,ey=-9,e=o.eye;
+      if(e<.15){c.beginPath();c.moveTo(ex-7,ey);c.quadraticCurveTo(ex,ey+7,ex+7,ey);c.stroke()}
+      else{c.beginPath();c.ellipse(ex,ey,6.5,6.5*e,0,0,TAU);c.fill();c.fillStyle=INK;c.beginPath();c.ellipse(ex+lk*.9,ey,3.4,3.6*e,0,0,TAU);c.fill();c.fillStyle=CREAM}}
+  }
+  c.restore()}
+function clasp(c,O){ // B's fingers close over A's paw
+  if(!O.touch)return;const[x,y]=O.C;c.save();c.translate(x,y);c.rotate((O.A.r+O.B.r)/2);
+  c.fillStyle=INK;c.beginPath();c.ellipse(0,0,25,25,0,0,TAU);c.fill();
+  c.strokeStyle='#9a6040';c.lineWidth=4;c.lineCap='round';
+  for(const i of[-1,0,1]){c.beginPath();c.moveTo(-9,i*10-1);c.quadraticCurveTo(-1,i*10+1.5,7,i*10-1);c.stroke()}
+  c.restore()}
+function scene(c,t,flat){const O=otters(t);c.fillStyle=flat?'#000':INK;
+  for(const o of letters(t))glyph(c,G[o.ch],o,1,G[o.ch].w/2,-100);
+  c.globalAlpha=flat?.45:1;for(const o of small(t))if(o.ch!=' ')glyph(c,g[o.ch],o,LS,g[o.ch].w/2,-100);c.globalAlpha=1;
+  otter(c,O.TT,'T',flat,t);otter(c,O.A,'A',flat,t);otter(c,O.B,'B',flat,t);if(!flat)clasp(c,O);
+  return O}
+
+/* ---------- water ---------- */
+const gl=wc.getContext('webgl',{preserveDrawingBuffer:true,antialias:false});if(gl)gl.getExtension('OES_standard_derivatives');
+const FS=`#extension GL_OES_standard_derivatives : enable
+precision highp float;uniform vec2 R;uniform float T;uniform vec3 C;uniform sampler2D M;uniform vec4 E[2];
+float h(vec2 p){p.x=mod(p.x,10.);return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float aa(float e,float v,float w){return smoothstep(e-w,e+w,v);}
+void main(){
+ vec2 s=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R.y*720.;
+ vec2 w=C.xy+(s-vec2(640.,360.))/C.z; float px=1.4/C.z;
+ float a=T*6.2831853/5.;
+ vec2 wob=vec2(sin(w.y*.021+a)+sin(w.x*.013-w.y*.017+a*2.),cos(w.x*.018+a)+sin(w.x*.026+w.y*.011-a*2.));
+ vec2 uv=s/vec2(1280.,720.);
+ vec4 m=texture2D(M,uv);
+ // flat, cut-paper water: long shapes sliding left with the current, one tile per loop
+ vec2 q=vec2(w.x/256.+T*2.,w.y/40.)+wob*vec2(.05,.13); q.y+=.55*sin(w.x*.0098175+a*2.);
+ float f=n(q)*.66+n(q*vec2(1.,2.)+vec2(3.,17.))*.34;
+ vec3 deep=vec3(.436,.762,.714),base=vec3(.486,.798,.748),lite=vec3(.560,.846,.792),foam=vec3(.800,.949,.898);
+ float fw=clamp(fwidth(f)*.8,.002,.05);
+ vec3 c=mix(deep,base,aa(.33,f,fw)); c=mix(c,lite,aa(.66,f,fw)); 
+ // light from the upper bank
+ c*=1.03-.10*smoothstep(-.1,1.3,length(uv-vec2(.35,.2)));
+ // shadow on the riverbed, bent by the surface
+ vec2 so=(vec2(16.,30.)+wob*3.)*C.z/vec2(1280.,720.)*.9;
+ float sh=texture2D(M,uv-so).r; c=mix(c,c*vec3(.60,.76,.78),aa(.42,sh,.16)*.75);
+ // ripples that follow the outline of whatever is floating
+ float d=sqrt(max(0.,-log(max(m.g,.0001))));
+ float near=smoothstep(1.72,.95,d);
+ float r=sin(d*13.-a*6.);
+ c=mix(c,foam,aa(.52,r,.16)*near*.62);
+ // waterline
+ c=mix(c,foam,aa(.10,m.r,.07)*.85);
+ // rings from each bump
+ for(int i=0;i<2;i++){float k=T-E[i].z;if(k>0.&&k<1.3){float D=length((w-E[i].xy)*vec2(1.,1.12)+wob*1.5),rad=150.*(1.-exp(-k*2.3))+14.;
+   float wd=(5.*(1.-k/1.3)+.4)*E[i].w;float L=1.-smoothstep(wd-px,wd+px,abs(D-rad));
+   float L2=1.-smoothstep(wd*.5-px,wd*.5+px,abs(D-rad*.66));
+   c=mix(c,vec3(.90,.985,.95),max(L,L2*.7)*smoothstep(1.3,.7,k)*.9);}}
+ gl_FragColor=vec4(c,1.);}`;
+let U={};
+function initGL(){const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(p,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(p,'p'),2,gl.FLOAT,false,0,0);
+  for(const u of['R','T','C','M','E'])U[u]=gl.getUniformLocation(p,u);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
+  gl.viewport(0,0,wc.width,wc.height);gl.uniform2f(U.R,wc.width,wc.height);
+  const P=(x,y,T,a)=>[LEFT+x*S,BASE+y*S,T,a];
+  gl.uniform4fv(U.E,new Float32Array([P((X.A+X.B)/2,-176,TC,1),P(X.T-88,-176,TH,1),[0,0,99,0]].slice(0,2).flat()))}
+const N=MW*MH;let ba=new Float32Array(N),bb=new Float32Array(N);const out=new Uint8Array(N*4);
+function box(s,d,r){ // sliding box blur, radius may be fractional-free int
+  const k=1/(2*r+1);
+  for(let y=0;y<MH;y++){let o=y*MW,a=0;for(let i=-r;i<=r;i++)a+=s[o+clamp(i,0,MW-1)];for(let x=0;x<MW;x++){d[o+x]=a*k;a+=s[o+Math.min(MW-1,x+r+1)]-s[o+Math.max(0,x-r)]}}
+  for(let x=0;x<MW;x++){let a=0;for(let i=-r;i<=r;i++)a+=d[clamp(i,0,MH-1)*MW+x];for(let y=0;y<MH;y++){s[y*MW+x]=a*k;a+=d[Math.min(MH-1,y+r+1)*MW+x]-d[Math.max(0,y-r)*MW+x]}}}
+function water(t,cam){
+  mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,MW,MH);world(mx,cam,.25);scene(mx,t,true);
+  const D=mx.getImageData(0,0,MW,MH).data;for(let i=0;i<N;i++)ba[i]=D[i*4+3]/255;
+  const wide=cam.z;box(ba,bb,1);box(ba,bb,1);for(let i=0;i<N;i++)out[i*4]=ba[i]*255;
+  // blend two integer radii so the ripples scale smoothly with the camera
+  const rf=2.6+2.1*wide,r0=Math.floor(rf),fr=rf-r0,sv=ba.slice();
+  for(let j=0;j<3;j++)box(ba,bb,r0);const lo=ba.slice();ba.set(sv);for(let j=0;j<3;j++)box(ba,bb,r0+1);
+  for(let i=0;i<N;i++){out[i*4+1]=mix(lo[i],ba[i],fr)*255;out[i*4+3]=255}
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,MW,MH,0,gl.RGBA,gl.UNSIGNED_BYTE,out);
+  gl.uniform1f(U.T,t);gl.uniform3f(U.C,cam.x,cam.y,cam.z);gl.drawArrays(gl.TRIANGLES,0,3)}
+
+function seek(t){t=clamp(+t||0,0,DUR);if(t>=DUR)t=0;const cam=camera(t);
+  if(gl)water(t,cam);
+  cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);world(cx,cam,DPR);scene(cx,t,false)}
+window.seek=seek;
+if(gl)initGL();
+window.ready=(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{seek(0)});
+
+/* ---------- page ---------- */
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`scale(${k}) translate(-50%,-50%)`}
+addEventListener('resize',fit);fit();
+const clean=new URLSearchParams(location.search).has('clean'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+const ui=document.getElementById('ui');
+if(clean)ui.remove();
+else{const pp=document.getElementById('pp'),sc=document.getElementById('sc');let on=false,t=0,last=0;
+  const icon=()=>{pp.innerHTML=on?'<svg width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M1 0h4v14H1zM9 0h4v14H9z"/></svg>':'<svg width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M2 0l12 7-12 7z"/></svg>';pp.setAttribute('aria-label',on?'Pause':'Play')};
+  const show=()=>{seek(t);sc.value=t};
+  const loop=n=>{if(!on)return;t=(t+Math.min(.1,(n-last)/1000))%DUR;last=n;show();requestAnimationFrame(loop)};
+  const play=v=>{if(v===on)return;on=v;icon();if(on){last=performance.now();requestAnimationFrame(loop)}};
+  pp.onclick=()=>play(!on);sc.oninput=()=>{play(false);t=+sc.value;show()};
+  addEventListener('keydown',e=>{if(e.code=='Space'){e.preventDefault();play(!on)}});
+  addEventListener('keyup',e=>{if(e.code=='Space')e.preventDefault()});
+  const start=()=>{if(calm.matches){play(false);t=4.2;icon();show()}else play(true)};
+  calm.addEventListener('change',start);window.ready.then(start)}
+</script>
+</body>
+</html>

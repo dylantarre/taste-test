@@ -1,0 +1,225 @@
+<!doctype html>
+<!-- NOTE: The idea: the river is the otter. A parcel drifts down a meandering river into a lake; the lake opens its eyes, curls round the parcel and becomes the O, and the rest of the river curls, bend by bend, into "tterpost". A side stream does the same for the line. On the way out the otter tosses the parcel back upstream.
+Harness rules (logo-design, by kaankiziltug): one idea you can say in a sentence; identify, don't explain; avoid the category's clichés (blue, arrows, pins, speeding boxes); drawn letters rather than a font, all on one construction (circles + straight stems, one stroke, no spurs, ends that thin like the tail); overshoot on round letters, optical spacing, thinner bars; counters treated as shapes (the parcel is the O's counter); symbol and type locked by shared edges (O spans ascender to descender, the line sits between O and p); two flat colours plus one accent, works in one colour, no gradients.
+Skipped: discovery questions, three-concept sheet and checkpoint, delivery kit, mockup board, the harness's scripts and logo library. River bends use the sine-generated curve real meanders follow. -->
+<html lang="en"><head><meta charset="utf-8"><title>Otterpost</title>
+<style>
+html,body{margin:0;height:100%;background:#c9e6a4;overflow:hidden}
+#c{position:fixed;inset:0;margin:auto;display:block}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px 16px;opacity:.75}
+#ui[hidden]{display:none}
+#ui button{width:34px;height:34px;border:0;border-radius:50%;background:#0b3a40;color:#c9e6a4;cursor:pointer;padding:0;display:grid;place-items:center}
+#ui button:focus-visible,#ui input:focus-visible{outline:3px solid #f4502a;outline-offset:2px}
+#ui input{flex:1;accent-color:#0b3a40;height:18px}
+</style></head><body>
+<canvas id="c" role="img" aria-label="Otterpost. Parcels by river."></canvas>
+<div id="ui" hidden><button id="pp" aria-label="Pause"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path id="pi" d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg></button><input id="sc" type="range" min="0" max="5" step=".001" value="0" aria-label="Time"></div>
+<script>
+let INK='#0b3a40';const DEEP='#0b3a40',LAND='#c9e6a4',BANK='#9cc873',CUR='#8fd3bd',WATER='#17777a',RED='#f4502a';
+const PI=Math.PI,D=PI/180,cv=document.getElementById('c'),g=cv.getContext('2d');
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,k)=>a+(b-a)*k,seg=(t,a,b)=>clamp((t-a)/(b-a));
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,ss=x=>x*x*(3-2*x),out=x=>1-Math.pow(1-x,3);
+// settle: heavy ease with one soft overshoot
+const settle=(x,o=1)=>{x=clamp(x);const e=io(clamp(x/.68));return e+o*.075*Math.sin(clamp((x-.5)/.5)*2*PI)*(1-x)*1.6*(x>.5?1:0)};
+const back=x=>{x=clamp(x);const c=2.1;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+
+/* ---------- lettering: every glyph is one line made of straights and arcs ---------- */
+function path(x,y,h,segs,N){ // l: straight, a: arc(radius,sweep deg), k: corner
+  h*=D;let L=0;for(const s of segs)L+=s[0]=='l'?s[1]:s[0]=='a'?s[1]*Math.abs(s[2])*D:0;
+  const P=[],th=[];let marks=[],acc=0,cx=x,cy=y,ch=h;
+  for(const s of segs){if(s[0]=='k'){ch+=s[1]*D;continue}
+    const len=s[0]=='l'?s[1]:s[1]*Math.abs(s[2])*D;marks.push({s,x:cx,y:cy,h:ch,a:acc,len});
+    if(s[0]=='l'){cx+=Math.cos(ch)*len;cy+=Math.sin(ch)*len}else{const w=Math.sign(s[2]),r=s[1],ox=cx-Math.sin(ch)*r*w,oy=cy+Math.cos(ch)*r*w;ch+=s[2]*D;cx=ox+Math.sin(ch)*r*w;cy=oy-Math.cos(ch)*r*w}
+    acc+=len}
+  const at=d=>{let m=marks[marks.length-1];for(const q of marks)if(d<=q.a+q.len+1e-6){m=q;break}const e=d-m.a,s=m.s;
+    if(s[0]=='l')return[m.x+Math.cos(m.h)*e,m.y+Math.sin(m.h)*e,m.h];
+    const w=Math.sign(s[2]),r=s[1],h2=m.h+w*e/r;return[m.x-Math.sin(m.h)*r*w+Math.sin(h2)*r*w,m.y+Math.cos(m.h)*r*w-Math.cos(h2)*r*w,h2]};
+  for(let i=0;i<=N;i++){P.push(at(L*i/N));if(i<N)th.push(at(L*(i+.5)/N)[2])}
+  return{P,th,L,N}}
+const cen=P=>{let x=0,y=0;for(const p of P){x+=p[0];y+=p[1]}return[x/P.length,y/P.length]};
+
+const BASE=398,W=35,R=48.5,XT=BASE-W/2-2*R+1; // x band centreline
+const MY=BASE-W/2-R, OC=[0,354], OR=93, OW=48, DESC=474;
+const taper=(a,b,e=.62)=>u=>{let k=1;if(a)k*=mix(e,1,ss(clamp(u/a)));if(b)k*=mix(e,1,ss(clamp((1-u)/b)));return k};
+const G=[];let X=0;
+const add=(n,p,w,prof)=>G.push({n,...p,w,prof});
+const LEFT=72; OC[0]=LEFT+OR+OW/2;
+add('O',path(OC[0]+OR*Math.cos(-97*D),OC[1]+OR*Math.sin(-97*D),173,[['a',OR,-330]],240),OW,u=>u<.5?mix(.86,1.06,ss(u*2)):mix(1.06,.40,Math.pow((u-.5)*2,1.7)));
+const TT=DESC-240+W/2+4, HK=33;
+const tee=x=>path(x,TT,90,[['l',BASE-W/2-HK-TT],['a',HK,-90],['l',6]],150);
+const x1=OC[0]+OR+OW/2+42, x2=x1+76;
+add('t',tee(x1),W,taper(0,.2,.84));add('t',tee(x2),W,taper(0,.2,.84));
+const ex=x2+48+13+W/2+R+4;
+add('e',path(ex-R+4,MY+1,0,[['l',2*R-4],['k',-90],['a',R,-296]],220),W,u=>mix(.84,1,ss(clamp((u-.27)/.2)))*mix(.8,1,ss(clamp((1-u)/.2))));
+const rx=ex+R+W+15;
+add('r',path(rx,BASE-W/2,-90,[['l',BASE-W/2-XT-38],['a',38,98],['l',6]],130),W,taper(0,.3,.84));
+const px=rx+38+W+16;
+add('p',path(px,DESC-W/2,-90,[['l',DESC-W/2-MY],['a',R,360]],240),W,u=>1);
+const ox=px+2*R+W+R+11;
+add('o',path(ox,MY-R,180,[['a',R,-360]],200),W,u=>1);
+const sr=25.2,sx=ox+R+W+44;
+{const q=23.4,l=19;add('s',path(sx+27,XT+10,209,[['a',46,-29],['l',4],['a',q,-156],['l',l],['a',q,156],['l',4],['a',46,29]],200),W-2.5,taper(.2,.2,.86))}
+const x3=sx+27+W+29;add('t',tee(x3),W,taper(0,.2,.84));
+const RIGHT=x3+HK+9+12;
+const BARY=XT+3,BW=W*.86;
+
+/* the line, same construction at stream width */
+const T=[],Tx=[];{ const w=7.2,r=10.8,b=DESC-w/2-3,m=b-r,asc=b-33,sp=10.9;let x=x1-32;
+  const put=(p,adv,extra)=>{T.push({...p,w,prof:u=>1});if(extra)Tx.push({i:T.length-1,...extra});x+=adv};
+  const TR=.35;let q;
+  const P=(q=x+w/2,put(path(q,b,-90,[['l',b-asc],['k',90],['l',8],['a',9.3,180],['l',8]],40),8+9.3+w+sp-6));
+  q=x+r+w/2;put(path(q+r,m,90,[['a',r,360],['l',r]],40),2*r+w+sp-5);
+  q=x+w/2;put(path(q,b,-90,[['l',13],['a',8.6,100]],20),9+w+sp-7);
+  q=x+r+w/2;put(path(q+r*Math.cos(45*D),m-r*Math.sin(45*D),225,[['a',r,-270]],30),2*r+w+sp-8.5);
+  q=x+r+w/2;put(path(q-r,m,0,[['l',2*r],['k',-90],['a',r,-315]],40),2*r+w+sp-6);
+  q=x+w/2;put(path(q,asc,90,[['l',b-asc]],20),w+sp-5.5);
+  q=x+4+w/2;put(path(q+6.6,m-r+2,205,[['a',9,-25],['l',1],['a',5.4,-180],['l',2],['a',5.4,180],['l',1],['a',9,25]],36),12+w+sp+5);
+  q=x+w/2;put(path(q,asc,90,[['l',m-asc],['a',r,-360]],50),2*r+w+sp-7.5);
+  q=x+w/2;put(path(q,b-2*r,65.5,[['l',2*r/Math.sin(65.5*D)]],20),19.7+w+sp+3,{line:[q+19.7,b-2*r,q+4.9,b+10.7]});
+  q=x+w/2;put(path(q,b,-90,[['l',13],['a',8.6,100]],20),9+w+sp-6);
+  q=x+w/2;put(path(q,b-2*r,90,[['l',2*r]],20),w+sp-6.5,{dot:[q,asc+.5,5]});
+  q=x+w/2;put(path(q,b-2*r,65.5,[['l',2*r/Math.sin(65.5*D)],['k',-131],['l',2*r/Math.sin(65.5*D)]],30),19.7+w+sp-7);
+  q=x+r+w/2;put(path(q-r,m,0,[['l',2*r],['k',-90],['a',r,-315]],40),2*r+w+sp-5);
+  q=x+w/2;put(path(q,b,-90,[['l',13],['a',8.6,100]],20),9+w+4,{dot:[q+13.5,b-1,5]});
+  window.lineEnd=q+18;
+}
+const prep=A=>{let s=0;for(const e of A){e.c=cen(e.P);e.s0=s;s+=e.L}return s};
+const LT=prep(G),TT_=prep(T);
+
+/* ---------- river: sine-generated meander, theta(s)=w*sin(2*pi*s/L) ---------- */
+const RIV=2480,HX=190,HY=372,RW=86;
+function river(t){ // sampled at the letters' own sample points
+  const a=2*PI*t/5,om=1.36+.05*Math.sin(a*2),ph=-PI/2-.28+.10*Math.sin(a),wl=690;let x=HX,y=HY;
+  return G.map((e,i)=>{const L=e.L/LT*RIV,s0=e.s0/LT*RIV,ds=L/e.N,P=[[x,y]],th=[];
+    for(let k=0;k<e.N;k++){const s=s0+(k+.5)*ds,h=om*(.86+.14*Math.cos(s*.0031+.6))*Math.sin(2*PI*s/wl+ph);th.push(h);x+=Math.cos(h)*ds;y+=Math.sin(h)*ds;P.push([x,y])}
+    return{P,th,L,c:cen(P)}})}
+function trickle(t){const x0=x1-16,len=(lineEnd-x0)*1.10;let x=x0-6,y=DESC-19;return T.map(e=>{const L=e.L/TT_*len,ds=L/e.N,P=[[x,y]],th=[];
+  for(let k=0;k<e.N;k++){const s=(e.s0/TT_*len)+(k+.5)*ds,h=.62*Math.sin(2*PI*s/92-1.6-t*1.5);th.push(h);x+=Math.cos(h)*ds;y+=Math.sin(h)*ds;P.push([x,y])}return{P,th,L,c:cen(P)}})}
+// Bend, don't tween: blend headings and re-integrate, so the line curls like a real strip.
+function bend(a,b,m,mp){const N=b.N,ds=mix(a.L,b.L,mp)/N,P=[[0,0]];let x=0,y=0;
+  for(let k=0;k<N;k++){const h=mix(a.th[k],b.th[k],m);x+=Math.cos(h)*ds;y+=Math.sin(h)*ds;P.push([x,y])}
+  const c=cen(P),tx=mix(a.c[0],b.c[0],mp),ty=mix(a.c[1],b.c[1],mp),f=clamp(m)**3,ex=1-clamp(Math.abs(m-1)*6);
+  for(let k=0;k<=N;k++){const p=P[k];p[0]+=tx-c[0];p[1]+=ty-c[1];if(ex>0){p[0]=mix(p[0],b.P[k][0],ex);p[1]=mix(p[1],b.P[k][1],ex)}}
+  return P}
+function strip(P,wf,col,extra=0){g.strokeStyle=col;g.lineCap=g.lineJoin='round';const N=P.length-1;let i=0;
+  while(i<N){const w=wf(i/N);let j=i+1;g.beginPath();g.moveTo(P[i][0],P[i][1]);g.lineTo(P[j][0],P[j][1]);
+    while(j<N&&Math.abs(wf(j/N)-w)<.02){j++;g.lineTo(P[j][0],P[j][1])}
+    g.lineWidth=Math.max(.1,w+extra);g.stroke();i=j}}
+const line=(x,y,X,Y,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()};
+const dot=(x,y,r,c)=>{if(r<=0)return;g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const ell=(x,y,a,b,c)=>{if(a<=0||b<=0)return;g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()};
+
+/* ---------- timing ---------- */
+const OUT=4.5;
+function morph(i,t){
+  if(t>=OUT){const x=io(seg(t,OUT+.006*(8-i),OUT+.44+.006*(8-i)));return{m:1-x,p:1-x}}
+  if(i==0){const a=ss(seg(t,.86,1.12))*(1-ss(seg(t,1.12,1.36)));const x=seg(t,1.1,2.0);const q=t>4.3?-.0:0;return{m:settle(x)-.05*a,p:io(seg(t,1.2,1.8))}}
+  const s=1.30+i*.09,x=seg(t,s,s+.98);return{m:settle(x,.9),p:settle(seg(t,s,s+.9),.35)}}
+
+
+function parcel(x,y,r,s){g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);g.fillStyle=RED;g.beginPath();g.roundRect(-37,-37,74,74,7);g.fill();
+  g.fillStyle=LAND;g.fillRect(-37,-3.2,74,6.4);g.fillRect(-3.2,-37,6.4,74);g.restore()}
+
+function head(x,y,rot,s,o,neck){ // nose points down in local space
+  g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);
+  const gap=o.gap*7.5;
+  if(gap>.05){for(const d of[-1,1])dot(d*41*o.ear,-15,9.5*o.ear+gap,LAND);ell(0,-6,48+gap,30+gap,LAND);g.restore();neck();g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s)}
+  for(const d of[-1,1]){const e=o.ear*(1+(d>0?o.tw:0));dot(d*mix(28,41,o.ear),mix(-4,-16,e),9.5*mix(.6,1,o.ear),INK)}
+  ell(0,0,48,34,INK);
+  // broad pale muzzle, big flat nose, whiskers: otter, not bear
+  if(o.face>0){const f=o.face;g.save();g.translate(0,11);g.scale(f,f);g.translate(0,-11);
+    ell(-11,12,16.5,12.5,LAND);ell(11,12,16.5,12.5,LAND);ell(0,17,13,11,LAND);
+    g.fillStyle=INK;g.beginPath();g.moveTo(-13,-1);g.quadraticCurveTo(0,-6,13,-1);g.quadraticCurveTo(13,7,0,11.5);g.quadraticCurveTo(-13,7,-13,-1);g.fill();
+    line(0,10,0,16.5,2.8,INK);g.beginPath();g.moveTo(-10,16.5);g.quadraticCurveTo(-4,22.5,0,16.5);g.quadraticCurveTo(4,22.5,10,16.5);g.lineWidth=2.8;g.stroke();
+    for(const d of[-1,1]){line(d*31,6,d*42,3.5,2.4,LAND);line(d*32,12,d*41,12.5,2.4,LAND)}g.restore()}
+  const e=o.eye;for(const d of[-1,1])if(o.lid>0)ell(d*22,-11,4.6*o.lid,Math.max(1.3,5*e)*o.lid,LAND);
+  g.restore()}
+
+let still=false;
+function draw(t){
+  const S=cv.width/1280;g.setTransform(S,0,0,S,0,0);g.fillStyle=LAND;g.fillRect(0,0,1280,720);
+  const Rv=river(t),bre=Math.sin(2*PI*(t-3)/1.5)*seg(t,2.6,3)*(1-seg(t,4.2,4.5));
+  const M=G.map((_,i)=>morph(i,t)),squeeze=ss(seg(t,4.3,4.5))*(1-ss(seg(t,4.5,4.64)));
+  const C=G.map((e,i)=>{const P=bend(Rv[i],e,M[i].m,M[i].p);if(i==0){const k=1+bre*.008-squeeze*.045,q=clamp(M[0].p),dx=260*q*(1-q);for(const p of P){p[0]=OC[0]+dx+(p[0]-OC[0])*k;p[1]=OC[1]+(p[1]-OC[1])*k}}return P});
+  // leaving, the letters relax straight back into the river bed
+  if(t>=OUT)for(let i=1;i<9;i++)C[i]=G[i].P.map((q,k)=>[mix(Rv[i].P[k][0],q[0],M[i].p),mix(Rv[i].P[k][1],q[1],M[i].p)]);
+  // neighbours cling to each other until the gap is too wide, then let go
+  for(let i=1;i<9;i++){if(t>=OUT&&i>1)break;const A=C[i-1],B=C[i],n=A.length-1,z=B.length-1,dx=B[0][0]-A[n][0],dy=B[0][1]-A[n][1],w=.5*Math.exp(-((Math.hypot(dx,dy)/(t<OUT?95:200))**4))*(1-ss(t<OUT?seg(M[i].p,.12,.5):seg(M[i].p,.3,.85)));if(w<.002)continue;
+    for(let k=0;k<=n;k++){const f=(k/n)**1.6*w;A[k][0]+=dx*f;A[k][1]+=dy*f}for(let k=0;k<=z;k++){const f=(1-k/z)**1.6*w;B[k][0]-=dx*f;B[k][1]-=dy*f}}
+  const wf=G.map((e,i)=>{const m=clamp(M[i].p),a=e.s0/LT,b=e.L/LT;return u=>mix(RW*(1+.13*Math.sin((a+u*b)*RIV*2*PI/345+.6)),e.w,m)*mix(1,e.prof(u),m)});
+  const ck=t<OUT?ss(seg(t,.95,1.75)):1-ss(seg(t,4.55,4.92)),mc=(a,b)=>'rgb('+[1,3,5].map(q=>Math.round(mix(parseInt(a.substr(q,2),16),parseInt(b.substr(q,2),16),ck)))+')';INK=mc(WATER,DEEP);
+  const hm=clamp(M[0].p),hp=C[0][0],hs=mix(1.62,1.2,hm);
+  const hd=t<OUT?io(seg(t,1.12,1.72)):1-io(seg(t,4.5,4.88));
+  // head heading: nose leads the line, then turns to face us over the parcel
+  const th0=Math.atan2(C[0][0][1]-C[0][5][1],C[0][0][0]-C[0][5][0]);
+  let lead=th0-PI/2;while(lead<-PI/2)lead+=2*PI;while(lead>1.5*PI)lead-=2*PI;
+  const rot=mix(lead,-7*D,hd)+.05*bre*.4+squeeze*.08;
+  // banks: map water-lining that rides out as ripples
+  const b=M.map((q,i)=>1-ss(clamp(q.p*1.15)));
+  for(const[o,w]of[[82,3.2],[46,4.6]]){for(const pass of[0,1]){C.forEach((P,i)=>{const k=b[i];if(k<=.001)return;const off=(o+pass*0)*k;strip(P,wf[i],pass?LAND:BANK,(off*2+(pass?0:w*2*Math.min(1,k*2)))-0)});
+    if(hm<1){const r=(o+(pass?0:w)*Math.min(1,b[0]*2))*b[0];if(b[0]>.001){ell2(hp,rot,48*hs+r,34*hs+r,pass?LAND:BANK)}}}}
+  // splash ring where the parcel lands
+  const pp=Rv,landS=parcelS(0),lp=along(pp,landS);
+  // water
+  C.forEach((P,i)=>strip(P,wf[i],INK));
+  if(hm<1)ell2(hp,rot,48*hs,34*hs,INK);
+  // bars
+  const bar=(i,x,X,a)=>{const tt=t<OUT?back(seg(t,a,a+.42)):1-ss(seg(t,4.5,4.62));if(tt<=0.02)return;const f=clamp(tt*4);line(x-20*tt,BARY,mix(x,X,tt),BARY,BW*f,INK)};
+  bar(1,x1,x2+31,2.12);bar(8,x3,x3+31,2.56);
+  // current lines
+  const tot=RIV,n=15,sp=tot/n;
+  for(let j=0;j<n;j++){let s=((j*sp-t*sp*2)%tot+tot)%tot,len=90+((j*37)%5)*26,lane=[-.27,.24,.30,-.2,.17][j%5];
+    let i=0;while(i<8&&s>(G[i+1].s0/LT*RIV))i++;const L=G[i].L/LT*RIV,u0=(s-G[i].s0/LT*RIV)/L,u1=u0+len/L;
+    const k=1-ss(clamp(Math.abs(M[i].m)*2.6));if(k<.02)continue;const P=C[i],N=P.length-1,a=Math.round(u0*N),z=Math.min(N,Math.round(u1*N));if(z-a<2)continue;
+    if(i==0&&u0<.06)continue;g.strokeStyle=CUR;g.lineWidth=3.6*k;g.lineCap='round';g.beginPath();
+    for(let q=a;q<=z;q++){const A=P[Math.max(0,q-1)],B=P[Math.min(N,q+1)],h=Math.atan2(B[1]-A[1],B[0]-A[0]),o=lane*RW;const x=P[q][0]-Math.sin(h)*o,y=P[q][1]+Math.cos(h)*o;q==a?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}
+  // splash
+  const spk=seg(t,0,.55);if(spk<1){const r=26+out(spk)*46;g.strokeStyle=CUR;g.lineWidth=5*(1-spk);g.beginPath();g.arc(lp[0],lp[1],r*.9,0,7);if(spk>0)g.stroke()}
+  // parcel
+  const cx=OC[0]-1+260*hm*(1-hm),cy=OC[1]+12;let px,py,pr,ps;
+  if(t<OUT){const a=along(Rv,parcelS(Math.min(t,1.3)),C),k=io(seg(t,1.08,1.62)),hop=Math.sin(PI*seg(t,1.08,1.72));
+    const bob=.10*Math.sin(t*2*PI*1.0)*(1-k);px=mix(a[0],cx,k);py=mix(a[1],cy,k)-hop*46;pr=mix(PR0+a[2]*.55-RH0+bob,0,k)+.10*Math.sin(PI*2*seg(t,1.62,2.1))*(1-seg(t,1.62,2.1));
+    ps=mix(.80,.98,k)+hop*.22-.06*Math.sin(PI*seg(t,1.70,1.92));py+=bre*1.2;
+    const land=Math.sin(PI*seg(t,0,.22))*.06;ps-=land;px-=0;ps-=squeeze*.05;py+=squeeze*3}
+  else{const k=seg(t,4.54,5),e=k*k*(3-2*k)*.35+k*.65,hop=4*k*(1-k),a=lp;px=mix(cx,a[0],e);py=mix(cy,a[1],e)-hop*150;pr=mix(0,PR0+a[2]*.55-RH0+2*PI,e);ps=mix(.93,.80,k)+hop*.42}
+  const fly=t>OUT,sh=()=>parcel(px,py,pr,ps);
+  if(!fly)sh();
+  // head
+  const wake=t<OUT?1:1-seg(t,4.6,4.85);
+  const bl=(a)=>1-Math.sin(PI*seg(t,a,a+.2));
+  const o={gap:t<OUT?ss(seg(t,1.55,1.9)):1-ss(seg(t,4.5,4.6)),
+    ear:t<OUT?clamp(back(seg(t,.66,.98)),0,1.3):1-ss(seg(t,4.62,4.86)),
+    face:t<OUT?clamp(back(seg(t,.82,1.14)),0,1.2):1-ss(seg(t,4.5,4.64)),
+    lid:t<OUT?ss(seg(t,.52,.62)):1-ss(seg(t,4.6,4.68)),
+    eye:(t<OUT?ss(seg(t,.70,.84)):1-ss(seg(t,4.55,4.72)))*bl(1.02)*bl(2.15)*bl(3.62),
+    tw:-.35*Math.sin(PI*2*seg(t,3.95,4.2))*(1-seg(t,3.95,4.2))};
+  // paws
+  const pw=t<OUT?back(seg(t,1.6,1.95)):1-ss(seg(t,4.48,4.58));
+  if(pw>.02)for(const d of[-1,1]){const x=cx+d*19-4,y0=OC[1]-55,y1=y0+pw*38+bre*1.2;g.save();g.beginPath();g.rect(x-20,cy-37,40,60);g.clip();line(x,y0,x+d*1.5,y1,18+8,LAND);g.restore();line(x,y0,x+d*1.5,y1,18,INK)}
+  head(hp[0],hp[1],rot,hs,o,()=>{const P=C[0],f=wf[0],n=P.length-1,z=Math.round(n*.13);strip(P.slice(0,z+1),u=>f(u*z/n),INK)});
+  if(fly)sh();
+  // side stream -> line
+  const run=t<OUT?ss(seg(t,1.98,2.42)):1-ss(seg(t,4.57,4.7));
+  if(run>0){const Tr=trickle(t);T.forEach((e,i)=>{const s=2.3+i*.018,m=t<OUT?settle(seg(t,s,s+.46),.8):1-io(seg(t,4.5,4.66));let P=e.P.map((p,k)=>[mix(Tr[i].P[k][0],p[0],m),mix(Tr[i].P[k][1],p[1],m)]);
+      const u=clamp(run*T.length-i);if(u<=0)return;if(u<1)P=P.slice(0,Math.max(2,Math.ceil(u*P.length)));strip(P,()=>e.w,INK)});
+    for(const e of Tx){const s=2.3+e.i*.018,k=t<OUT?back(seg(t,s+.3,s+.52)):1-seg(t,4.5,4.56);if(k<=.02)continue;if(e.dot)dot(e.dot[0],e.dot[1],e.dot[2]*k,INK);else{const l=e.line;line(l[0],l[1],mix(l[0],l[2],k),mix(l[1],l[3],k),7.2*clamp(k*3),INK)}}}
+}
+function ell2(p,r,a,b,c){g.save();g.translate(p[0],p[1]);g.rotate(r);ell(0,0,a,b,c);g.restore()}
+function along(Rv,s,C){let i=0;while(i<8&&s>G[i+1].s0/LT*RIV)i++;const L=G[i].L/LT*RIV,f=clamp((s-G[i].s0/LT*RIV)/L)*G[i].N,k=Math.min(G[i].N-1,Math.floor(f)),Q=C?C[i]:Rv[i].P,A=Q[k],B=Q[k+1],q=f-k;
+  return[mix(A[0],B[0],q),mix(A[1],B[1],q),mix(Rv[i].th[Math.max(0,k-1)],Rv[i].th[Math.min(G[i].N-1,k+1)],.5)]}
+const parcelS=t=>1010-t*560-0*t*t;
+const PR0=.12,RH0=0;
+window.seek=t=>draw(still?3.4:((t%5)+5)%5);
+
+/* ---------- player ---------- */
+const clean=new URLSearchParams(location.search).has('clean');
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720),d=devicePixelRatio||1;cv.style.width=1280*k+'px';cv.style.height=720*k+'px';cv.width=Math.round(1280*k*d);cv.height=Math.round(720*k*d)}
+let now=0;fit();seek(0);window.ready=Promise.resolve();addEventListener('resize',()=>{fit();seek(now)});
+if(!clean){still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still)seek(0);else{const ui=document.getElementById('ui'),sc=document.getElementById('sc'),pp=document.getElementById('pp'),pi=document.getElementById('pi');ui.hidden=false;let play=true,last=0;
+    const tog=()=>{play=!play;pi.setAttribute('d',play?'M2 1h3.5v12H2zM8.5 1H12v12H8.5z':'M2 0l11 7-11 7z');pp.setAttribute('aria-label',play?'Pause':'Play')};
+    pp.onclick=tog;sc.oninput=()=>{if(play)tog();now=+sc.value;seek(now)};
+    addEventListener('keydown',e=>{if(e.code=='Space'){e.preventDefault();tog()}});
+    pp.addEventListener('keyup',e=>{if(e.code=='Space')e.preventDefault()});
+    requestAnimationFrame(function f(ts){const d=Math.min(.1,(ts-(last||ts))/1000);last=ts;if(play){now=(now+d)%5;sc.value=now;seek(now)}requestAnimationFrame(f)})}}
+</script></body></html>
