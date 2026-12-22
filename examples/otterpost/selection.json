@@ -1,0 +1,116 @@
+{
+ "ask": null,
+ "jobs": [
+  "motion",
+  "video",
+  "logo"
+ ],
+ "seed": 12,
+ "classification": {
+  "classifier": "manual",
+  "weights": {
+   "landing": 0.0,
+   "website": 0.0,
+   "product": 0.0,
+   "dashboard": 0.0,
+   "mobile": 0.0,
+   "component": 0.0,
+   "slides": 0.0,
+   "diagram": 0.0,
+   "logo": 1.0,
+   "icon": 0.0,
+   "brand": 0.0,
+   "video": 1.0,
+   "motion": 1.0,
+   "poster": 0.0,
+   "graphic": 0.0,
+   "email": 0.0,
+   "review": 0.0,
+   "fix": 0.0,
+   "illustration": 0.0,
+   "3d": 0.0,
+   "social": 0.0,
+   "chart": 0.0,
+   "document": 0.0,
+   "pixel": 0.0,
+   "tui": 0.0
+  },
+  "existing": 0.1,
+  "expressive": 3.0,
+  "note": ""
+ },
+ "picks": [
+  {
+   "slug": "video-shotcraft",
+   "slot": "fit",
+   "why": "fits video, motion; quality 5",
+   "model": "claude"
+  },
+  {
+   "slug": "hyperframes",
+   "slot": "fit",
+   "why": "fits video, motion; quality 5",
+   "model": "claude"
+  },
+  {
+   "slug": "emil-apple",
+   "slot": "fit",
+   "why": "fits motion; quality 4",
+   "model": "claude"
+  },
+  {
+   "slug": "stageshow",
+   "slot": "fit",
+   "why": "fits motion; quality 5",
+   "model": "claude"
+  },
+  {
+   "slug": "logo-design",
+   "slot": "fit",
+   "why": "fits logo; quality 5",
+   "model": "claude"
+  },
+  {
+   "slug": "cinetic",
+   "slot": "fit",
+   "why": "fits video, motion; quality 5",
+   "model": "claude"
+  },
+  {
+   "slug": "scrolltide-shaders",
+   "slot": "modern",
+   "why": "new since 2026-12-03; fits motion",
+   "model": "claude"
+  },
+  {
+   "slug": "pixelfx",
+   "slot": "modern",
+   "why": "new since 2026-10-30; fits motion",
+   "model": "claude"
+  },
+  {
+   "slug": "brand-identity",
+   "slot": "gem",
+   "why": "611 stars but quality 5; fits logo",
+   "model": "claude"
+  },
+  {
+   "slug": "world-taste",
+   "slot": "gem",
+   "why": "451 stars but quality 5; fits motion, video",
+   "model": "claude"
+  },
+  {
+   "slug": "kubai-icons",
+   "slot": "wild",
+   "why": "unexpected: a icon harness on this job",
+   "model": "claude"
+  },
+  {
+   "slug": "craft",
+   "slot": "wild",
+   "why": "unexpected: a component harness on this job",
+   "model": "claude"
+  }
+ ]
+}

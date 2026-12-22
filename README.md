@@ -6,7 +6,7 @@
 
 ### One brief. A dozen AI design skills. Pick the winner blind.
 
-Taste Test is a skill for Claude Code and Codex. It sends your design brief to about 12 of 165 curated design skills at once, including Anthropic's frontend-design, Impeccable, Taste Skill, Hallmark, and unslop, then shows every result side by side so you choose by eye instead of by star count. It works for websites, dashboards, slides, posters, logos, terminal apps, and more.
+Taste Test is a skill for Claude Code and Codex. It sends your design brief to about 12 of 165 curated design skills at once, including Anthropic's frontend-design, Impeccable, Taste Skill, Hallmark, and unslop, then shows every result side by side so you choose by eye instead of by star count. It works for websites, dashboards, slides, posters, logos, motion, terminal apps, and more.
 
 [![GitHub stars](https://img.shields.io/github/stars/dylantarre/taste-test?style=flat&color=f5b544&label=stars)](https://github.com/dylantarre/taste-test/stargazers)
 [![Design skills](https://img.shields.io/badge/design_skills-165-0b111d)](#the-165-skills)
@@ -40,6 +40,12 @@ A landing page for a fictional two-person coffee roastery.
 <a href="https://dylantarre.github.io/taste-test/?blind=0"><img src="assets/hero.webp" alt="Twelve landing pages for the same coffee subscription, each labeled with the skill that designed it" width="100%"></a>
 
 **[Take this one as a blind test](https://dylantarre.github.io/taste-test/?blind=1)** before you look at the names, or [browse the live pages](https://dylantarre.github.io/taste-test/?blind=0).
+
+### A logo animation
+
+A five-second logo reveal for a fictional company that delivers parcels by river. All 12 ran on Claude and are drawn in code. [Read the brief](examples/otterpost/BRIEF.md).
+
+<a href="assets/example-motion.webp"><img src="assets/example-motion.webp" alt="Twelve looping logo animations for Otterpost, from a pixel otter curling into the letter O to a river that spells the name from above, each labeled with the skill that designed it" width="100%"></a>
 
 ### A dashboard
 
