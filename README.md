@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://dylantarre.github.io/taste-test/"><img src="assets/hero.webp" alt="Twelve design skills each designed the same coffee-subscription landing page, shown as a grid of twelve very different pages" width="100%"></a>
+<a href="https://dylantarre.github.io/taste-test/"><img src="assets/cover.webp" alt="Taste Test. One brief. Twelve designs. Pick blind. One banana cut into twelve slices, each drawn in a different style" width="100%"></a>
 
 # Taste Test
 
