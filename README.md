@@ -43,7 +43,7 @@ A landing page for a fictional two-person coffee roastery.
 
 ### A logo animation
 
-A five-second logo reveal for a fictional company that delivers parcels by river. All 12 ran on Claude and are drawn in code. [Read the brief](examples/otterpost/BRIEF.md).
+A five-second logo reveal for a fictional company that delivers parcels by river. All 12 ran on Claude Opus 5.6 and are drawn in code. [Read the brief](examples/otterpost/BRIEF.md).
 
 <a href="https://dylantarre.github.io/taste-test/motion/"><img src="assets/example-motion.webp" alt="Twelve looping logo animations for Otterpost, from a pixel otter curling into the letter O to a river that spells the name from above, each labeled with the skill that designed it" width="100%"></a>
 

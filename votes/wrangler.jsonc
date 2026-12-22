@@ -1,0 +1,11 @@
+{
+  "name": "taste-test-votes",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-03-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": { "ORIGIN": "https://dylantarre.github.io" },
+  "d1_databases": [{ "binding": "DB", "database_name": "taste-test-votes", "database_id": "29c846ac-aaf5-4b8a-8d52-a50ae8a22484" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "7101", "simple": { "limit": 10, "period": 60 } }]
+}
