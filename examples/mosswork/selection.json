@@ -1,0 +1,114 @@
+{
+ "ask": null,
+ "jobs": [
+  "slides"
+ ],
+ "seed": 12,
+ "classification": {
+  "classifier": "manual",
+  "weights": {
+   "landing": 0.0,
+   "website": 0.0,
+   "product": 0.0,
+   "dashboard": 0.0,
+   "mobile": 0.0,
+   "component": 0.0,
+   "slides": 1.0,
+   "diagram": 0.0,
+   "logo": 0.0,
+   "icon": 0.0,
+   "brand": 0.0,
+   "video": 0.0,
+   "motion": 0.0,
+   "poster": 0.0,
+   "graphic": 0.0,
+   "email": 0.0,
+   "review": 0.0,
+   "fix": 0.0,
+   "illustration": 0.0,
+   "3d": 0.0,
+   "social": 0.0,
+   "chart": 0.0,
+   "document": 0.0,
+   "pixel": 0.0,
+   "tui": 0.0
+  },
+  "existing": 0.1,
+  "expressive": 3.0,
+  "note": ""
+ },
+ "picks": [
+  {
+   "slug": "guizang-ppt",
+   "slot": "fit",
+   "why": "fits slides; quality 5",
+   "model": "claude"
+  },
+  {
+   "slug": "frontend-slides",
+   "slot": "fit",
+   "why": "fits slides; quality 4",
+   "model": "claude"
+  },
+  {
+   "slug": "kami",
+   "slot": "fit",
+   "why": "fits slides; quality 4",
+   "model": "claude"
+  },
+  {
+   "slug": "visual-explainer",
+   "slot": "fit",
+   "why": "fits slides; quality 4",
+   "model": "claude"
+  },
+  {
+   "slug": "hire-your-mck",
+   "slot": "fit",
+   "why": "fits slides; quality 4",
+   "model": "claude"
+  },
+  {
+   "slug": "huashu",
+   "slot": "fit",
+   "why": "fits slides; quality 4",
+   "model": "claude"
+  },
+  {
+   "slug": "evident-charts",
+   "slot": "modern",
+   "why": "new since 2026-09-25; fits slides",
+   "model": "claude"
+  },
+  {
+   "slug": "design-diversity",
+   "slot": "gem",
+   "why": "390 stars but quality 4; fits slides",
+   "model": "claude"
+  },
+  {
+   "slug": "slide-wright",
+   "slot": "gem",
+   "why": "75 stars but quality 4; fits slides",
+   "model": "claude"
+  },
+  {
+   "slug": "web-design-engineer",
+   "slot": "fit",
+   "why": "fits slides; quality 4",
+   "model": "claude"
+  },
+  {
+   "slug": "sprite-stacking",
+   "slot": "wild",
+   "why": "unexpected: a graphic harness on this job",
+   "model": "claude"
+  },
+  {
+   "slug": "auteur",
+   "slot": "wild",
+   "why": "unexpected: a landing harness on this job",
+   "model": "claude"
+  }
+ ]
+}

@@ -6,7 +6,7 @@
 
 ### One brief. A dozen AI design skills. Pick the winner blind.
 
-Taste Test is a skill for Claude Code and Codex. It sends your design brief to about 12 of 165 curated design skills at once, including Anthropic's frontend-design, Impeccable, Taste Skill, Hallmark, and unslop, then shows every result side by side so you choose by eye instead of by star count.
+Taste Test is a skill for Claude Code and Codex. It sends your design brief to about 12 of 165 curated design skills at once, including Anthropic's frontend-design, Impeccable, Taste Skill, Hallmark, and unslop, then shows every result side by side so you choose by eye instead of by star count. It works for websites, dashboards, slides, posters, logos, terminal apps, and more.
 
 [![GitHub stars](https://img.shields.io/github/stars/dylantarre/taste-test?style=flat&color=f5b544&label=stars)](https://github.com/dylantarre/taste-test/stargazers)
 [![Design skills](https://img.shields.io/badge/design_skills-165-0b111d)](#the-165-skills)
@@ -31,9 +31,39 @@ There are hundreds of design skills for coding agents now. Each one has a strong
 
 ## See it
 
+Every example is one brief, designed 12 ways. Click a grid to see it full size.
+
+### A website
+
+A landing page for a fictional two-person coffee roastery.
+
+<a href="https://dylantarre.github.io/taste-test/?blind=0"><img src="assets/hero.webp" alt="Twelve landing pages for the same coffee subscription, each labeled with the skill that designed it" width="100%"></a>
+
+**[Take this one as a blind test](https://dylantarre.github.io/taste-test/?blind=1)** before you look at the names, or [browse the live pages](https://dylantarre.github.io/taste-test/?blind=0).
+
+### A dashboard
+
+An operations screen for a fictional ferry line. One boat is late, 212 people are waiting, and the manager has to decide what to do. All 12 ran on Claude. [Read the brief](examples/pelican-ferries/BRIEF.md).
+
+<a href="assets/example-dashboard.webp"><img src="assets/example-dashboard.webp" alt="Twelve dashboards for the same ferry line, from a cut-paper harbor to a black and amber departure board, each labeled with the skill that designed it" width="100%"></a>
+
+### A pitch slide
+
+One slide for a fictional company that grows packing foam from mushroom roots. All 12 ran on Claude. [Read the brief](examples/mosswork/BRIEF.md).
+
+<a href="assets/example-slide.webp"><img src="assets/example-slide.webp" alt="Twelve pitch slides with the same headline, Packing foam that's gone in 45 days, each labeled with the skill that designed it" width="100%"></a>
+
+### A poster
+
+The search for this project's own cover. Seven came from skills and five from agents working without one, including the banana that won.
+
+<a href="assets/example-poster.webp"><img src="assets/example-poster.webp" alt="Twelve Taste Test cover posters, including a sliced banana, a blindfolded octopus, pixel hearts, and a sushi cat, each labeled with the skill or model that designed it" width="100%"></a>
+
+### Blind mode
+
 <a href="https://dylantarre.github.io/taste-test/?blind=1"><img src="assets/blind-test.webp" alt="The Taste Test gallery in blind mode: designs labeled Design A, Design B, and so on, with a Pick button under each" width="100%"></a>
 
-The demo is one brief, a landing page for a fictional two-person coffee roastery, sent through 12 routed skills plus one design made with no skill. **[Take the blind test](https://dylantarre.github.io/taste-test/?blind=1)** before you look at the names, or [browse them with names](https://dylantarre.github.io/taste-test/?blind=0).
+The gallery hides every name until you pick a favorite.
 
 ## Install
 
