@@ -1,37 +1,55 @@
 <div align="center">
 
-<a href="https://dylantarre.github.io/taste-test/"><img src="assets/cover.webp" alt="Taste Test. One brief. Twelve designs. Pick blind. One banana cut into twelve slices, each drawn in a different style" width="100%"></a>
+<a href="https://dylantarre.github.io/taste-test/"><img src="assets/cover.webp" alt="Taste Test. One banana cut into slices, each drawn in a different design style" width="100%"></a>
 
 # Taste Test
 
-### One brief. A dozen AI design skills. Pick the winner blind.
+### The best design skills for coding agents, in one place.
 
-Taste Test is a skill for Claude Code and Codex. It sends your design brief to about 12 of 165 curated design skills at once, including Anthropic's frontend-design, Impeccable, Taste Skill, Hallmark, and unslop, then shows every result side by side so you choose by eye instead of by star count. It works for websites, dashboards, slides, posters, logos, motion, terminal apps, and more.
+Design skills from Anthropic, OpenAI, Google, Vercel, HeyGen, GreenSock, Remotion, and LottieFiles sit next to ones by Paul Bakaus, Emil Kowalski, Addy Osmani, Jakub Krehel, and Meng To, plus small projects with a few dozen stars that deserve far more. Every one was read, scored, and pinned. Tell your agent what you're designing, and Taste Test runs the ones that fit side by side, so you pick by eye instead of by star count.
 
 [![GitHub stars](https://img.shields.io/github/stars/dylantarre/taste-test?style=flat&color=f5b544&label=stars)](https://github.com/dylantarre/taste-test/stargazers)
-[![Design skills](https://img.shields.io/badge/design_skills-165-0b111d)](#the-165-skills)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-d97757)](#install)
 [![Codex skill](https://img.shields.io/badge/Codex-skill-10a37f)](#install)
 [![Checks](https://github.com/dylantarre/taste-test/actions/workflows/check.yml/badge.svg)](https://github.com/dylantarre/taste-test/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3b82f6)](LICENSE)
 
-**[Take the blind test →](https://dylantarre.github.io/taste-test/?blind=1)** &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [The 165 skills](#the-165-skills) &nbsp;·&nbsp; [Safety](#safety)
+**[Browse the library](#the-library)** &nbsp;·&nbsp; [See them side by side](#see-them-side-by-side) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Safety](#safety)
 
 </div>
 
-## Why
+## What's in the library
 
-There are hundreds of design skills for coding agents now. Each one has a strong opinion about type, color, layout, and what "AI slop" looks like, and the only way to know which opinion fits your project is to see it. Taste Test makes that cheap: one brief goes in, and a gallery of real, working pages comes out.
+**Websites and apps.** Impeccable, Taste Skill, Hallmark, Anthropic's frontend-design, Google's Gemini frontend design, Meng To's skills, scroll-craft, and huashu-design, with smaller finds like auteur, hue, and Diego Fernandes's craft.
 
-- **Matched to the brief.** The router combines specialists, recent additions and smaller discoveries. Most comparisons also include a few wildcards from related disciplines.
-- **Each skill on its own model.** Every pick runs in its own subagent on the newest model in its family: Claude, GPT through Codex, or Gemini, whichever the skill was written for, plus a swap or two for surprise.
-- **A control group.** Your agent also designs one to three pages with no skill at all, so you can see what each skill actually adds.
-- **Blind mode.** The gallery can shuffle the designs and hide their names until you pick a favorite. Famous names stop doing the choosing.
-- **Reviewed and pinned.** All 165 skills were read and scored, risky files were dropped, and every file is pinned to an upstream commit and checked against a SHA-256 before it reaches your disk.
+**Motion and video.** Emil Kowalski's design engineering, HeyGen's HyperFrames, cinetic, video-shotcraft, GreenSock's GSAP skills, Remotion, LottieFiles motion-design, and transitions.dev.
 
-## See it
+**Slides, charts, and documents.** guizang-ppt, frontend-slides, PPT Master, diagram-design, Kami, Anatomy, Evident Charts, and Tufte Data Visualization.
 
-Every example is one brief, designed 12 ways. Click a grid to see it full size or try it live.
+**Logos, posters, and brand.** logo-design-skill, Anthropic's canvas-design, Kubai Icons, Guizang Social Cards, Mondo poster design, and Brand Identity.
+
+**Illustration, 3D, and pixel art.** pixelfx, Papercraft, Pixelcore, Anidoodle, World Taste, Stageshow, and Plotter.
+
+**Terminal apps.** Steve Francia's CLI Style, TUI Design Craft, and Awesome TUI Design.
+
+**Reviews and fixes.** unslop, Vercel's Web Interface Guidelines, Jakub Krehel's make-interfaces-feel-better, UI UX Pro Max, awesome-design-md, and Gridlines.
+
+**[See every skill, who made it, and what its work looks like →](#the-library)**
+
+## Why a library
+
+Each design skill has a strong opinion about type, color, layout, and what "AI slop" looks like, and the only way to know which opinion fits your project is to see it. Finding the good ones, checking they're safe, and trying them one at a time takes days. Taste Test does that part.
+
+- **Big names and hidden gems.** Popular skills sit next to small projects that scored just as well in review, so the router can surprise you.
+- **Matched to the job.** Ask for a dashboard and you get dashboard specialists, plus a wildcard or two from a neighboring discipline.
+- **Each skill on its own model.** Every pick runs in its own subagent on the newest Claude, GPT, or Gemini model, whichever the skill was written for.
+- **A control.** Your agent also designs with no skill at all, so you can see what each skill actually adds.
+- **Blind mode.** The gallery hides the names until you pick. Famous names stop doing the choosing.
+- **Reviewed and pinned.** Every skill was read and scored, risky files were dropped, and every file is checked against a pinned upstream commit before it reaches your disk.
+
+## See them side by side
+
+Each example is one brief, sent to the skills that fit it. Click a grid to see it full size or try it live.
 
 ### A website
 
@@ -43,7 +61,7 @@ A landing page for a fictional two-person coffee roastery.
 
 ### A logo animation
 
-A five-second logo reveal for a fictional company that delivers parcels by river. All 12 ran on Claude Opus 5.6 and are drawn in code. [Read the brief](examples/otterpost/BRIEF.md).
+A five-second logo reveal for a fictional company that delivers parcels by river. Every one ran on Claude Opus 5.6 and is drawn in code. [Read the brief](examples/otterpost/BRIEF.md).
 
 <a href="https://dylantarre.github.io/taste-test/motion/"><img src="assets/example-motion.webp" alt="Twelve looping logo animations for Otterpost, from a pixel otter curling into the letter O to a river that spells the name from above, each labeled with the skill that designed it" width="100%"></a>
 
@@ -51,13 +69,13 @@ A five-second logo reveal for a fictional company that delivers parcels by river
 
 ### A dashboard
 
-An operations screen for a fictional ferry line. One boat is late, 212 people are waiting, and the manager has to decide what to do. All 12 ran on Claude. [Read the brief](examples/pelican-ferries/BRIEF.md).
+An operations screen for a fictional ferry line. One boat is late, 212 people are waiting, and the manager has to decide what to do. Every one ran on Claude. [Read the brief](examples/pelican-ferries/BRIEF.md).
 
 <a href="assets/example-dashboard.webp"><img src="assets/example-dashboard.webp" alt="Twelve dashboards for the same ferry line, from a cut-paper harbor to a black and amber departure board, each labeled with the skill that designed it" width="100%"></a>
 
 ### A pitch slide
 
-One slide for a fictional company that grows packing foam from mushroom roots. All 12 ran on Claude. [Read the brief](examples/mosswork/BRIEF.md).
+One slide for a fictional company that grows packing foam from mushroom roots. Every one ran on Claude. [Read the brief](examples/mosswork/BRIEF.md).
 
 <a href="assets/example-slide.webp"><img src="assets/example-slide.webp" alt="Twelve pitch slides with the same headline, Packing foam that's gone in 45 days, each labeled with the skill that designed it" width="100%"></a>
 
@@ -96,7 +114,7 @@ cp -R taste-test/skills/taste-test ~/.claude/skills/   # Claude Code
 cp -R taste-test/skills/taste-test ~/.codex/skills/    # Codex
 ```
 
-On first use, the skill downloads the 165 design skills it routes between (about 124 MB, into `~/.taste-test`). To do that ahead of time, run `python3 -I fetch.py` from the skill's folder. It needs `git` and Python 3.9 or newer.
+On first use, the skill downloads the library (about 124 MB, into `~/.taste-test`). To do that ahead of time, run `python3 -I fetch.py` from the skill's folder. It needs `git` and Python 3.9 or newer.
 
 **Optional:** set `OPENROUTER_API_KEY` and the router asks [Jev](https://openrouter.ai/typesafe/jev-1.13) to classify each brief, for a fraction of a cent. Without a key, it uses keywords.
 
@@ -161,9 +179,9 @@ flowchart LR
 
 A routed run of 12 costs about 1.1 to 1.8 million tokens and takes a few minutes in parallel. `--size 6` halves it.
 
-## The 165 skills
+## The library
 
-The catalog covers 25 job tags across 160 repositories. Each skill appears once below, under its primary use. Click a group for the popularity ranking. The first three tags are shown.
+Every skill below was read in full and scored from 2 (generic advice) to 5 (distinctive, well-executed guidance). The library holds 165 of them from 160 repositories. Each one appears once, under its primary use, ranked by popularity, with a line on what its work looks like.
 
 Run `python3 compare.py list` for one combined ranking. Popularity uses repository stars and recorded installs, giving installs more weight when many skills share a repository. Use `--sort stars` for a straight star count, or filter by job with `--job social`, `--job 3d`, `--job chart`, `--job document`, `--job pixel`, `--job illustration` or `--job tui`.
 
