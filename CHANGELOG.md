@@ -3,7 +3,7 @@
 ## Unreleased
 
 - A second live blind test at `/motion/`: 12 logo animations from one brief, with a link for sharing your pick. Blind picks are counted as totals only, with the counter in `votes/`.
-- The README shows all 12 designs for six kinds of work: a website, a logo animation, a dashboard, a data table, a pitch slide, and a poster. The animation, dashboard, table, and slide briefs are in `examples/`.
+- The README shows designs side by side for seven kinds of work: a website, a logo animation, a dashboard, a data table, a settings screen, a pitch slide, and a poster. The animation, dashboard, table, settings, and slide briefs are in `examples/`.
 - Keyword routing recognizes plain product pages, such as user management, permissions, and filtered lists.
 - 165 curated design skills across 160 repositories, up from 90. The 75 additions include seven terminal specialists and the first email specialist.
 - Seven new job tags cover terminal apps, social posts, illustrations, 3D scenes, charts, documents and pixel art. Terminal briefs stay with terminal specialists.

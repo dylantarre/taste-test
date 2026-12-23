@@ -1,0 +1,74 @@
+{
+ "ask": "a settings screen for notifications, profile, sign-in, and privacy, with switches and menus",
+ "jobs": null,
+ "seed": 23,
+ "classification": {
+  "classifier": "keywords",
+  "weights": {
+   "landing": 0.0,
+   "website": 0.0,
+   "product": 0.9,
+   "dashboard": 0.0,
+   "mobile": 0.0,
+   "component": 0.0,
+   "slides": 0.0,
+   "diagram": 0.0,
+   "logo": 0.0,
+   "icon": 0.0,
+   "brand": 0.0,
+   "video": 0.0,
+   "motion": 0.0,
+   "poster": 0.0,
+   "illustration": 0.0,
+   "3d": 0.0,
+   "social": 0.0,
+   "chart": 0.0,
+   "document": 0.0,
+   "pixel": 0.0,
+   "tui": 0.0,
+   "email": 0.0,
+   "graphic": 0.0
+  },
+  "existing": 0.1,
+  "expressive": 3.0,
+  "note": ""
+ },
+ "picks": [
+  {
+   "slug": "frontend-design",
+   "slot": "added",
+   "why": "requested",
+   "model": "claude"
+  },
+  {
+   "slug": "hallmark",
+   "slot": "added",
+   "why": "requested",
+   "model": "claude"
+  },
+  {
+   "slug": "animal-island",
+   "slot": "added",
+   "why": "requested",
+   "model": "claude"
+  },
+  {
+   "slug": "nothing-design",
+   "slot": "added",
+   "why": "requested",
+   "model": "claude"
+  },
+  {
+   "slug": "impeccable",
+   "slot": "fit",
+   "why": "fits product; quality 5",
+   "model": "claude"
+  },
+  {
+   "slug": "tactile-design",
+   "slot": "modern",
+   "why": "new since 2026-11-01; fits product",
+   "model": "claude"
+  }
+ ]
+}

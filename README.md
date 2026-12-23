@@ -83,6 +83,16 @@ Here is the save that fails, on a phone:
 
 <a href="assets/example-table-failed.webp"><img src="assets/example-table-failed.webp" alt="Twelve versions of the same error under Amir Haddad's name, each saying the change to Viewer wasn't saved and offering to try again" width="100%"></a>
 
+### A settings screen
+
+A night nurse at a fictional hospital wants swap requests to stop during sleep, and on-call pages to still get through. There are fifteen notification choices, two of them locked on by the hospital, and a save that gets refused. Every one ran on Claude Opus 5.6, six with a skill and one without. All seven passed the same 33 checks on a laptop and a phone, and one had an error message that ran off the side of a very narrow phone. [Read the brief](examples/wardlark/BRIEF.md).
+
+<a href="assets/example-settings.webp"><img src="assets/example-settings.webp" alt="Seven settings screens with the same notification choices, from a black screen with a dot-matrix clock to a green one with a small brown bird, each labeled with the skill that designed it" width="100%"></a>
+
+Here is the same screen with notifications paused, on a phone:
+
+<a href="assets/example-settings-paused.webp"><img src="assets/example-settings-paused.webp" alt="Seven versions of the paused screen, each keeping on-call push and text on while the other choices are struck through, dimmed, or covered by a hospital curtain" width="100%"></a>
+
 ### A pitch slide
 
 One slide for a fictional company that grows packing foam from mushroom roots. Every one ran on Claude. [Read the brief](examples/mosswork/BRIEF.md).
@@ -441,7 +451,7 @@ Design skills are instructions your agent will follow, so Taste Test treats them
 <details>
 <summary><b>What does a run cost?</b></summary>
 
-About 90,000 to 150,000 tokens per skill, so 1.1 to 1.8 million tokens for a routed run of 12, plus your independent designs. A working app page with many states costs more: the data table above took over 200,000 per skill. `--size 6` is a cheaper first pass. The optional Jev call costs a fraction of a cent.
+About 90,000 to 150,000 tokens per skill, so 1.1 to 1.8 million tokens for a routed run of 12, plus your independent designs. A working app page with many states costs more: the data table above took over 200,000 per skill, and the settings screen nearly 300,000 and about half an hour. `--size 6` is a cheaper first pass. The optional Jev call costs a fraction of a cent.
 </details>
 
 <details>
@@ -490,6 +500,6 @@ Made by [Dylan Tarre](https://www.dylantarre.com). Taste Test is MIT licensed. T
 
 **If Taste Test helped you find a direction, a star helps other people find it.** ⭐
 
-<a href="https://star-history.com/#dylantarre/taste-test&Date"><img src="https://api.star-history.com/svg?repos=dylantarre/taste-test&type=Date" alt="Star history for dylantarre/taste-test" width="600"></a>
+<a href="https://star-history.com/#dylantarre/taste-test&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=dylantarre/taste-test&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=dylantarre/taste-test&type=Date&theme=light" alt="Star history for dylantarre/taste-test" width="600"></picture></a>
 
 </div>
