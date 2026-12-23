@@ -73,6 +73,16 @@ An operations screen for a fictional ferry line. One boat is late, 212 people ar
 
 <a href="assets/example-dashboard.webp"><img src="assets/example-dashboard.webp" alt="Twelve dashboards for the same ferry line, from a cut-paper harbor to a black and amber departure board, each labeled with the skill that designed it" width="100%"></a>
 
+### A data table
+
+The boring one: a 48-person team list for a fictional library's shared inbox, with an expired invite, two people named Andrew Lee, and a save that fails. Every one ran on Claude Opus 5.6, eleven with a skill and one without. All twelve passed the same 41 checks on a laptop and a phone, and six had a small flaw on a phone, such as filters that run off the side. [Read the brief](examples/nettlebay/BRIEF.md).
+
+<a href="assets/example-table.webp"><img src="assets/example-table.webp" alt="Twelve team lists with the same 48 people, from bright paper slips on a blue field to a ballpoint ledger with tally marks, each labeled with the skill that designed it" width="100%"></a>
+
+Here is the save that fails, on a phone:
+
+<a href="assets/example-table-failed.webp"><img src="assets/example-table-failed.webp" alt="Twelve versions of the same error under Amir Haddad's name, each saying the change to Viewer wasn't saved and offering to try again" width="100%"></a>
+
 ### A pitch slide
 
 One slide for a fictional company that grows packing foam from mushroom roots. Every one ran on Claude. [Read the brief](examples/mosswork/BRIEF.md).
@@ -431,7 +441,7 @@ Design skills are instructions your agent will follow, so Taste Test treats them
 <details>
 <summary><b>What does a run cost?</b></summary>
 
-About 90,000 to 150,000 tokens per skill, so 1.1 to 1.8 million tokens for a routed run of 12, plus your independent designs. `--size 6` is a cheaper first pass. The optional Jev call costs a fraction of a cent.
+About 90,000 to 150,000 tokens per skill, so 1.1 to 1.8 million tokens for a routed run of 12, plus your independent designs. A working app page with many states costs more: the data table above took over 200,000 per skill. `--size 6` is a cheaper first pass. The optional Jev call costs a fraction of a cent.
 </details>
 
 <details>

@@ -80,6 +80,6 @@ Follow the target repository's conventions. Build the chosen direction in the re
 
 - Fidelity beats polish: if a design looks generic, check that its subagent actually read the skill's files. A comparison only works when each design shows its skill's opinion.
 - When a skill's rules contradict the brief (fonts, radius, colors), the brief wins and the note says what was overridden.
-- Cost: about 90–150k tokens and two to three minutes per skill, so a routed run of 12 is about 1.1–1.8M tokens.
+- Cost: about 90–150k tokens and two to three minutes per skill, so a routed run of 12 is about 1.1–1.8M tokens. A working app page with many states can take over 200k per skill, so tell the user to expect 2.5M or more.
 - Review scores come from reading each skill on 2026-12-21. Popular skills that scored 2 (generic advice) stay in the catalog but are rarely picked.
 - Licenses stay with each skill's authors: `show` prints each one, and some are not open source. Taste Test only points at them.

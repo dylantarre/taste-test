@@ -79,8 +79,13 @@ JEV_JOBS = {
 KEYWORDS = {
     "landing": r"landing|launch page|marketing page|home ?page|hero|waitlist|pricing page|sign-?up page",
     "website": r"website|\bsite\b|portfolio|\bblog\b|docs site|multi-page",
-    "product": r"\bapp\b|saas|settings|editor|onboarding|\bforms?\b|checkout|\bflow\b|screen|\btool\b|workspace|inbox",
-    "dashboard": r"dashboard|admin|analytics|metrics|\bkpis?\b|\btables?\b|monitor",
+    "product": (r"\bapp\b|saas|settings|editor|onboarding|\bforms?\b|checkout|\bflow\b|screen|\btool\b|workspace|inbox|"
+                r"\b(?:user|team|account|member|order|content) management\b|\bpermissions\b|\baccess control\b|"
+                r"\b(?:accounts?|profile|billing|members?|users?|roles?|log-?in|sign-?in|search results) pages?\b|"
+                r"\blists? of\b.{0,40}\b(?:filters?|sort(?:ing|able)?|search)\b"),
+    "dashboard": (r"dashboard|admin|analytics|metrics|\bkpis?\b|\btables?\b|monitor|\bdata[ -]?grids?\b|"
+                  r"\b(?:user|team|account|member|order|content) management\b|"
+                  r"\blists? of\b.{0,40}\b(?:filters?|sort(?:ing|able)?|bulk)\b"),
     "mobile": r"mobile|\bios\b|android|iphone|phone app|watch ?os",
     "component": r"component|button|\bcard\b|modal|dropdown|nav ?bar|widget|toast|picker|tooltip",
     "slides": r"slides?|\bdeck\b|presentation|keynote|\bppt\b",

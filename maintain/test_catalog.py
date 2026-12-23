@@ -62,6 +62,18 @@ class Routing(unittest.TestCase):
         self.assertFalse(compare.classify_keywords("pixel-perfect dashboard")[0]["pixel"])
         self.assertFalse(compare.classify_keywords("poster for a 3D animation")[0]["motion"])
 
+    def test_plain_product_pages(self):
+        for ask in ("a team settings page with a members table", "a user management page", "a permissions page",
+                    "a list of invoices with filters", "a login page", "an account page", "a data grid"):
+            with self.subTest(ask=ask):
+                weights = compare.classify_keywords(ask)[0]
+                self.assertTrue(weights["product"] or weights["dashboard"])
+                self.assertFalse(weights["landing"])
+        for ask in ("a poster of the band members", "landing page for a user management startup", "a permission slip PDF"):
+            with self.subTest(ask=ask):
+                weights = compare.classify_keywords(ask)[0]
+                self.assertFalse(weights["product"] or weights["dashboard"])
+
     def test_size_and_overlap(self):
         for job in compare.JOBS:
             cls = compare.classify("", [job], False)
